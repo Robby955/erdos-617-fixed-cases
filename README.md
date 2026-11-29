@@ -12,9 +12,9 @@ The Lean proof starts with an arbitrary coloring at the improved cutoff and prod
 
 ## Research update · 28 November 2026
 
-A working proof for eighteen colors is under review. Starting from an arbitrary coloring of the complete graph on 325 vertices, it reduces the problem to three possible configurations. In each, the count of edges in one color exceeds its permitted maximum by one. The finite exclusions have exact integer certificates. The complete eighteen-color argument still needs independent mathematical review and end-to-end formalization.
+An internal audit found no gap in the working proof for eighteen colors. It starts from an arbitrary coloring of the complete graph on 325 vertices and rules out the last three configurations by one edge each. All 24,282 integer certificates replayed, and a separately written enumeration accounted for every case they cover. Independent mathematical review and end-to-end Lean formalization are pending.
 
-At twenty colors, one branch leaves 99 vertices with at most 1,065 edges of the selected color. The working lower bound has risen from 1,048 to 1,059. At the upper budget the minimum degree in that color must be twenty, and the five chosen roots can have total degree excess only six or seven. Reaching 1,066 would settle this branch. The twenty-color case and the general conjecture remain open in this work.
+At twenty colors, deleting a vertex of degree 21 in the selected color and its neighbors from a particular 121-vertex configuration leaves 99 vertices with at most 1,065 edges of that color. The new lower bound on those same vertices is 1,066. This excludes the configuration and leaves the full twenty-color case open. The finite exclusions have exact integer certificates. The lemma bounding how many edges can enter one row was also checked by Lean, Lean4Lean and Nanoda.
 
 ## July fixed-case releases
 
