@@ -10,6 +10,12 @@ Erdős and Gyárfás asked whether every edge coloring of $K_{r^2+1}$ with $r$ c
 
 The Lean proof starts with an arbitrary coloring at the improved cutoff and produces the missing-color witness. It also proves that only finitely many orders can be counterexamples. [Theorem in Lean](cutoff/proof/ThirdPruningCutoff.lean) · [Proof and independent-kernel replay instructions](cutoff/proof/third-pruning.md)
 
+## Research update · 28 November 2026
+
+A working proof for eighteen colors is under review. Starting from an arbitrary coloring of the complete graph on 325 vertices, it reduces the problem to three possible configurations. In each, the count of edges in one color exceeds its permitted maximum by one. The finite exclusions have exact integer certificates. The complete eighteen-color argument still needs independent mathematical review and end-to-end formalization.
+
+At twenty colors, one branch leaves 99 vertices with at most 1,065 edges of the selected color. The working lower bound has risen from 1,048 to 1,059. At the upper budget the minimum degree in that color must be twenty, and the five chosen roots can have total degree excess only six or seven. Reaching 1,066 would settle this branch. The twenty-color case and the general conjecture remain open in this work.
+
 ## July fixed-case releases
 
 Robert Sneiderman’s July papers cover $r=5,6,7,8,9$. [Release for five through eight](https://github.com/Robby955/erdos-617-fixed-cases/releases/tag/fixed-r5-r8-2026-07-20) · [Release for nine](https://github.com/Robby955/erdos-617-fixed-cases/releases/tag/fixed-r9-2026-07-21)
