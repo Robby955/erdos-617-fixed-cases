@@ -1,0 +1,16 @@
+A residual 1 two-point 0.994489846141
+B residual 485069/500000 two-point 0.995783264206
+C residual 56703/62500 two-point 0.996384681704
+D residual 198779/250000 two-point 0.995206877917
+E residual 40213/62500 two-point 0.992571099108
+F residual 240903/500000 two-point 0.994284561509
+G residual 34329/100000 two-point 0.994311685238
+H residual 4773/20000 two-point 0.994025154838
+I residual 987/6250 two-point 0.995784226226
+J residual 19551/200000 two-point 0.993219543681
+K residual 9823/200000 two-point 0.996990736521
+L residual 3167/200000 two-point 0.994971878778
+Required deficit: 200057/200000 positive Bernstein pieces: 60
+Largest two-point estimate: 5593658152918615262236/5610541751306171315625
+Constant denominator misses all 72 Q and M allowances in these tables.
+INDEPENDENT_ARITHMETIC_OK

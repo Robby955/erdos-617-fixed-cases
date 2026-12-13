@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>A cutoff of 2.98 million for Erdős 617</title>
+<style>
+body{max-width:49rem;margin:0 auto;padding:clamp(1em,3vw,2.8em);color:#182939;font:18px/1.6 Georgia,serif}
+h1,h2,nav{font-family:system-ui,sans-serif;line-height:1.24;letter-spacing:-.02em}h1{font-size:1.72em}h2{font-size:1.26em;margin-top:2em}
+a{color:#075a70;text-underline-offset:.17em}
+nav{font-size:.84em;color:#617181;display:flex;gap:1.4em;flex-wrap:wrap}
+article{margin-top:2em;border-top:1px solid #ccd5db}
+article>h1:first-child{margin-top:1.2em}
+.math.display{overflow-x:auto;display:block;padding:.65em 0}math[display=block]{min-width:max-content}
+table{display:block;overflow-x:auto;border-spacing:0;border-collapse:collapse;width:100%;margin:1.5em 0;font:14px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+th,td{padding:.48em .64em;border-bottom:1px solid #dee5e9;text-align:right}th{background:#eaf2f4}th:first-child,td:first-child{text-align:left}
+@media print{nav{display:none}article{break-before:page}body{font-size:11pt;padding:0}table{font-size:8pt;break-inside:avoid}th,td{padding:.35em}h2{break-after:avoid}}
+</style>
+<body><nav><a href="#proof">Proof</a><a href="#partition">Partition lemma</a><a href="Solution.lean">Lean statements</a><a href="README.md">Reproduction</a></nav><article id="proof"><h1 id="proof-a-cutoff-of-2.98-million-for-erdős-617">A cutoff of 2.98 million for Erdős 617</h1>
+<p>Robert Sneiderman · 13 December 2026 · <a href="Solution.lean">Lean theorem</a> · <a href="README.md">Replay instructions</a></p>
+<p><strong>Theorem.</strong> If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> is an integer at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mspace width="0.167em"></mspace><mn>980</mn><mspace width="0.167em"></mspace><mn>000</mn></mrow><annotation encoding="application/x-tex">2\,980\,000</annotation></semantics></math>, then in every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>-edge-coloring of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">K_{r^2+1}</annotation></semantics></math> some <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r+1</annotation></semantics></math> vertices miss a color.</p>
+<p>The proof follows <a href="https://github.com/1337isnot1337/solved-conjectures/blob/600008a40f9d618cc0627f9271f0be5ce72ed2e6/research/bounty-continuation-2026-11-21/erdos617/cutoff.md">Cinna Davis and OpenAI GPT-6.3 Astra</a>, building on <a href="https://github.com/jacklarmer/erdos-617/blob/7e4ea144cb951fffea8f8f923d44999d8ae58ebc/cutoff8.md">jacklarmer’s pivot method</a>. The <a href="https://github.com/Robby955/erdos-617-fixed-cases/releases/tag/cutoff-2026-12-13">25-million argument</a> uses one threshold for every pivot configuration. Here a failed test tells us how much of the total deficit has already been spent. We use the remainder to bound the assignment error, the discarded mass and the sum of reciprocal weights. The same potential controls crossing and contact costs, and two disjoint lists share one loss from discarding vertices. We keep the variable denominator in the reciprocal estimate and use three sets of coefficients in the <a href="#partition">partition lemma</a>. All terminating decimals are exact. The <a href="verify.py">arithmetic check</a> uses rationals. The Lean proof is independent of that script.</p>
+<h2 id="proof-normalization-and-pivot-rows">1. Normalization and pivot rows</h2>
+<p>Suppose otherwise. A set of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r+1</annotation></semantics></math> vertices independent in one color misses that color. A clique of that size in one color misses every other color. Thus each color graph has independence and clique numbers at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=r^2+1</annotation></semantics></math>. A sparsest color has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>e</mi><mo>≤</mo><mi>r</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">2e\le rn</annotation></semantics></math>. Here is the <a href="Cutoff298/Pivot.lean">argument used in Lean</a> for the sparse-color step, following the method of <a href="https://arxiv.org/abs/2609.00210">Abiad, Kumar and Pragada</a>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> for the sparsest graph. Maximize</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><munder><mo>∑</mo><mi>x</mi></munder><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msub><mi>w</mi><mi>x</mi></msub><mo>−</mo><msubsup><mi>w</mi><mi>x</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">}</mo><mo>∈</mo><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>J</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><msub><mi>w</mi><mi>x</mi></msub><msub><mi>w</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">
+r\sum_x(2w_x-w_x^2)-2\sum_{\{x,y\}\in E(J)}w_xw_y
+</annotation></semantics></math></p>
+<p>over the unit cube. At a positive coordinate, maximizing the single quadratic gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><msub><mi>w</mi><mi>x</mi></msub><mo>+</mo><msub><mo>∑</mo><mrow><mi>y</mi><mo>∼</mo><mi>x</mi></mrow></msub><msub><mi>w</mi><mi>y</mi></msub><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">rw_x+\sum_{y\sim x}w_y=r</annotation></semantics></math>. Multiplying by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>x</mi></msub><annotation encoding="application/x-tex">w_x</annotation></semantics></math> and summing shows that the maximum is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><msub><mo>∑</mo><mi>x</mi></msub><msub><mi>w</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">r\sum_x w_x</annotation></semantics></math>. Testing all coordinates equal to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math> gives at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>n</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">rn/2</annotation></semantics></math>.</p>
+<p>Choose a largest independent set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> of positive-weight vertices, maximizing its weight among ties. Every positive vertex lies in a closed neighborhood of a center in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>. The positive vertices covered only by a particular center <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> form a clique, since otherwise two of them replace <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. Each such positive vertex has weight at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math> by the tie rule. If there were no clique of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r-1</annotation></semantics></math> positive vertices would be covered only by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. Count the full weight of each closed neighborhood and add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math> per positive vertex covered only by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. This counts at least twice every positive weight, at cost at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>+</mo><msub><mo>∑</mo><mrow><mi>y</mi><mo>∼</mo><mi>i</mi></mrow></msub><msub><mi>w</mi><mi>y</mi></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">w_i+\sum_{y\sim i}w_y+(r-1)w_i=r</annotation></semantics></math> per center. Hence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><mn>2</mn><msub><mo>∑</mo><mi>x</mi></msub><msub><mi>w</mi><mi>x</mi></msub><mo>≤</mo><mi>r</mi><mo stretchy="false" form="prefix">|</mo><mi>I</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n\le2\sum_x w_x\le r|I|\le r^2</annotation></semantics></math>, a contradiction.</p>
+<p>Fix a monochromatic clique of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> with vertices <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>i</mi></msub><annotation encoding="application/x-tex">f_i</annotation></semantics></math>. Each outside point sees every other color on its edges to the clique. Only one of these colors can repeat and then only twice. Choose a different color with the fewest such repeats, and call its graph <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>. The number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> of repeats in this color is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>r</mi><mn>2</mn></msup><mo>−</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⌋</mo><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">\lfloor(r^2-r+1)/(r-1)\rfloor=r</annotation></semantics></math>.</p>
+<p>The support of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> consists of those <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub><mo>∈</mo><mi>N</mi><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">f_i\in N[x]</annotation></semantics></math> in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>. The pivots form an independent set. Each support has size one or two, with exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> doubles. The vertices supported on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>i</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{i\}</annotation></semantics></math> form a clique <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math> containing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>i</mi></msub><annotation encoding="application/x-tex">f_i</annotation></semantics></math>, since a nonadjacent pair could replace <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>i</mi></msub><annotation encoding="application/x-tex">f_i</annotation></semantics></math>.</p>
+<p>Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1</mn><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">\rho=1/r</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ρ</mi><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">u(U)=\rho|U|</annotation></semantics></math>, and multiply pair counts by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ρ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\rho^2</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">W(U)</annotation></semantics></math> for unordered internal nonedges and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mo>*</mo></msub><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>,</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e_*(U,B)</annotation></semantics></math> for edges across disjoint sets, both normalized. Put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Phi(U)=2u(U)-u(U)^2+2W(U)</annotation></semantics></math>. For every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+W(U)\ge(1-\rho)(u(U)-1).
+</annotation></semantics></math></p>
+<p>Indeed each other color has at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">|U|-r</annotation></semantics></math> edges, by deleting a vertex per edge. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>l</mi><mo>+</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">u(U)=l+z</annotation></semantics></math> with integer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">l\ge1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|z|\le1</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>l</mi><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Phi(U)\ge l-z^2+2\max(z,0)-\rho(l+1)^2.
+</annotation></semantics></math></p>
+<p>For each other color apply the two integer tangents to the Turán bound, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>l</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>r</mi><mi>z</mi><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r\binom l2+rz(l-1)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>l</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>r</mi><mi>z</mi><mi>l</mi></mrow><annotation encoding="application/x-tex">r\binom l2+rzl</annotation></semantics></math>, and substitute the larger one.</p>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a_i=1-u(C_i)\ge0</annotation></semantics></math>. Then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>ρ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_i a_i=(t-1)\rho&lt;1</annotation></semantics></math>. Applying the first bound to two rows gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mo>*</mo></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>i</mi></msub><mo>,</mo><msub><mi>C</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>a</mi><mi>i</mi></msub><msub><mi>a</mi><mi>j</mi></msub><mo>+</mo><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>a</mi><mi>i</mi></msub><mo>−</mo><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e_*(C_i,C_j)\le a_i a_j+\rho(1-a_i-a_j)</annotation></semantics></math>.</p>
+<h2 id="proof-assigning-doubles">2. Assigning doubles</h2>
+<p>Use the first row of the following table for which at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> indices have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>&gt;</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">a_i&gt;a</annotation></semantics></math>. The column <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math> bounds the sum of the deficits at the indices with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">a_i\le a</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> for the upper bound on the final number of heavy indices and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> for the number used in the contact estimate. Put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn><mspace width="0.167em"></mspace><mn>980</mn><mspace width="0.167em"></mspace><mn>000</mn></mrow><annotation encoding="application/x-tex">\rho_0=1/2\,980\,000</annotation></semantics></math>.</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr>
+<th>Case</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0.003318</td>
+<td>8</td>
+<td>0.011631</td>
+<td>93</td>
+<td>42</td>
+<td>0.016849</td>
+<td>0.0033184</td>
+<td>0.219812</td>
+<td>0.000011345</td>
+<td>1</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0.00331</td>
+<td>27</td>
+<td>0.01231</td>
+<td>108</td>
+<td>41</td>
+<td>0.017628</td>
+<td>0.0033104</td>
+<td>0.220967</td>
+<td>0.000011292</td>
+<td>0.970138</td>
+</tr>
+<tr>
+<td>C</td>
+<td>0.003298</td>
+<td>61</td>
+<td>0.013485</td>
+<td>135</td>
+<td>39</td>
+<td>0.019453</td>
+<td>0.0032984</td>
+<td>0.22315</td>
+<td>0.000011213</td>
+<td>0.907248</td>
+</tr>
+<tr>
+<td>D</td>
+<td>0.003298</td>
+<td>107</td>
+<td>0.014858</td>
+<td>174</td>
+<td>36</td>
+<td>0.022897</td>
+<td>0.0032984</td>
+<td>0.227307</td>
+<td>0.000011213</td>
+<td>0.795116</td>
+</tr>
+<tr>
+<td>E</td>
+<td>0.003298</td>
+<td>156</td>
+<td>0.016909</td>
+<td>215</td>
+<td>33</td>
+<td>0.027383</td>
+<td>0.0032984</td>
+<td>0.232241</td>
+<td>0.000011213</td>
+<td>0.643408</td>
+</tr>
+<tr>
+<td>F</td>
+<td>0.003298</td>
+<td>198</td>
+<td>0.022423</td>
+<td>242</td>
+<td>29</td>
+<td>0.036784</td>
+<td>0.0032984</td>
+<td>0.2408</td>
+<td>0.000011213</td>
+<td>0.481806</td>
+</tr>
+<tr>
+<td>G</td>
+<td>0.00327</td>
+<td>230</td>
+<td>0.019294</td>
+<td>281</td>
+<td>36</td>
+<td>0.05883</td>
+<td>0.0032704</td>
+<td>0.235068</td>
+<td>0.000011029</td>
+<td>0.34329</td>
+</tr>
+<tr>
+<td>H</td>
+<td>0.003105</td>
+<td>256</td>
+<td>0.022395</td>
+<td>300</td>
+<td>34</td>
+<td>0.089669</td>
+<td>0.0031054</td>
+<td>0.23957</td>
+<td>0.000009977</td>
+<td>0.23865</td>
+</tr>
+<tr>
+<td>I</td>
+<td>0.002865</td>
+<td>277</td>
+<td>0.022182</td>
+<td>322</td>
+<td>40</td>
+<td>0.081987</td>
+<td>0.0028654</td>
+<td>0.234652</td>
+<td>0.000008544</td>
+<td>0.15792</td>
+</tr>
+<tr>
+<td>J</td>
+<td>0.00256</td>
+<td>296</td>
+<td>0.023884</td>
+<td>337</td>
+<td>35</td>
+<td>0.075101</td>
+<td>0.0025604</td>
+<td>0.23364</td>
+<td>0.00000689</td>
+<td>0.097755</td>
+</tr>
+<tr>
+<td>K</td>
+<td>0.00208</td>
+<td>312</td>
+<td>0.028531</td>
+<td>347</td>
+<td>29</td>
+<td>0.068669</td>
+<td>0.0020804</td>
+<td>0.232388</td>
+<td>0.000004662</td>
+<td>0.049115</td>
+</tr>
+<tr>
+<td>L</td>
+<td>0.00124</td>
+<td>325</td>
+<td>0.032496</td>
+<td>355</td>
+<td>26</td>
+<td>0.060491</td>
+<td>0.0012404</td>
+<td>0.232685</td>
+<td>0.000001874</td>
+<td>0.015835</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why a row always applies.</strong> Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>j</mi></msub><mo>,</mo><msub><mi>N</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">t_j,N_j</annotation></semantics></math> for the thresholds and caps in table order, starting at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j=1</annotation></semantics></math>, and set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>0</mn></msub><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">N_0=-1</annotation></semantics></math>. The thresholds are nonincreasing. If test <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> fails, at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>j</mi></msub><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N_j+1</annotation></semantics></math> deficits exceed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>j</mi></msub><annotation encoding="application/x-tex">t_j</annotation></semantics></math>. In decreasing order of deficit, the entries at ranks <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">N_{j-1}+2</annotation></semantics></math> through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>j</mi></msub><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N_j+1</annotation></semantics></math> then contribute at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mi>j</mi></msub><mo>−</mo><msub><mi>N</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>t</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">(N_j-N_{j-1})t_j</annotation></semantics></math>. These blocks are disjoint. Failure of all twelve tests would imply</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&gt;</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>a</mi><mi>i</mi></msub><mo>≥</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>12</mn></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mi>j</mi></msub><mo>−</mo><msub><mi>N</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>t</mi><mi>j</mi></msub><mo>=</mo><mfrac><mn>200057</mn><mn>200000</mn></mfrac><mo>&gt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+1&gt;\sum_i a_i\ge\sum_{j=1}^{12}(N_j-N_{j-1})t_j
+=\frac{200057}{200000}&gt;1.
+</annotation></semantics></math></p>
+<p>At the first success <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, every earlier block consists of deficits strictly above the current threshold. Hence</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><msub><mi>t</mi><mi>j</mi></msub></mrow></munder><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><msub><mi mathvariant="normal">Δ</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><munder><mo>∑</mo><mrow><mi>ℓ</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mi>ℓ</mi></msub><mo>−</mo><msub><mi>N</mi><mrow><mi>ℓ</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>t</mi><mi>ℓ</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_{a_i\le t_j}a_i\le\Delta_j
+=1-\sum_{\ell&lt;j}(N_\ell-N_{\ell-1})t_\ell.
+</annotation></semantics></math></p>
+<p>The <a href="Cutoff298/Selector.lean">Lean proof</a> avoids sorting. It tracks <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(t)=\sum_i\min(t,a_i)</annotation></semantics></math>. After failure at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> with cap <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>, for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>s</mi><mo>≤</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">0\le s\le t</annotation></semantics></math> we have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(s)\le F(t)-(N+1)(t-s)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mi>s</mi></mrow></msub><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">\sum_{a_i\le s}a_i\le F(t)-(N+1)t</annotation></semantics></math>. These estimates also work when two successive thresholds are equal. Deficits equal to the threshold stay on the light side of the test.</p>
+<p>Start with the indices satisfying <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>&gt;</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">a_i&gt;a</annotation></semantics></math>, or one arbitrary index if there are none. Among supersets <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> of this seed, maximize the mass of doubles supported inside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> minus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">|</mo><mi>H</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">m|H|</annotation></semantics></math>. Comparing with the seed bounds the number of additional indices by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mn>1</mn><mi>/</mi><mi>m</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor 1/m\rfloor</annotation></semantics></math>, since all doubles have mass at most one. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>H</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mi>N</mi><mo>+</mo><mo stretchy="false" form="prefix">⌊</mo><mn>1</mn><mi>/</mi><mi>m</mi><mo stretchy="false" form="postfix">⌋</mo><mo>=</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">1\le k=|H|\le N+\lfloor1/m\rfloor=K</annotation></semantics></math>. Call the indices outside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> light. Adding any one of them cannot improve the score, so the mass of doubles joining it to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>. There are at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> light indices. Two light cliques have edge mass at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mi>ρ</mi><mo>≤</mo><mi>g</mi><mo>&lt;</mo><msup><mi>w</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">a^2+\rho\le g&lt;w^2</annotation></semantics></math>.</p>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>i</mi></msub><mo>∩</mo><mi>N</mi><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c_i(x)=u(C_i\cap N[x])</annotation></semantics></math>. At a light clique, outside points of mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> each missing mass at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≤</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">z\le V</annotation></semantics></math> satisfy</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>z</mi><mo>−</mo><mi>ρ</mi><mi>/</mi><mn>2</mn><mo>−</mo><mi>q</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>a</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>q</mi><mo>≤</mo><msub><mi>a</mi><mi>i</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>z</mi><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+q(1-z-\rho/2-q/2)\le(1-\rho)a_i,\qquad q\le a_i/(1-z-p).
+</annotation></semantics></math></p>
+<p>The first bound counts missing pairs after adjoining those points, allowing every new pair to be missing. It holds for every subset. A subset of mass in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>a</mi><mo>,</mo><mn>2</mn><mi>a</mi><mo>+</mo><mi>ρ</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(2a,2a+\rho]</annotation></semantics></math> violates it since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>V</mi><mo>−</mo><mi>a</mi><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">2a(1-V-a-\rho)&gt;a</annotation></semantics></math>. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≤</mo><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">q\le2a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>ρ</mi><mo>≤</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">a+\rho\le p</annotation></semantics></math> gives the second bound.</p>
+<p>Allow <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>r</mi><msub><mi>a</mi><mi>i</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor ra_i/(1-w-p)\rfloor</annotation></semantics></math> extra vertices at light index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. Assign each light-light double to a support index where it misses mass less than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>. Otherwise the two sets it misses have product mass at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mn>2</mn></msup><mo>&gt;</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">w^2&gt;g</annotation></semantics></math> and contain a nonadjacent pair across the rows. The double, that pair and the untouched pivots give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r+1</annotation></semantics></math> independent vertices. The allowance suffices by the preceding bound. Then consider light-heavy doubles at each light index in increasing order of missed mass, filling the allowance and stopping before the missed mass exceeds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>i</mi></msub><annotation encoding="application/x-tex">P_i</annotation></semantics></math> for all assigned vertices, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_i=u(P_i)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>i</mi></msub><mo>=</mo><msub><mi>C</mi><mi>i</mi></msub><mo>∪</mo><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">B_i=C_i\cup P_i</annotation></semantics></math>.</p>
+<p>The remaining set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> has mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">k+d</annotation></semantics></math>, where</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>ρ</mi><mo>+</mo><munder><mo>∑</mo><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">t</mi></mrow></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mo>−</mo><mi>η</mi><mo>≤</mo><mi>d</mi><mo>≤</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>η</mi><mo>&gt;</mo><mi mathvariant="normal">Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>w</mi><mo>−</mo><mi>p</mi></mrow></mfrac><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+d=\rho+\sum_{\mathrm{light}}(a_i-p_i),\qquad -\eta\le d\le1,\qquad \eta&gt;\Delta\left(\frac1{1-w-p}-1\right).
+</annotation></semantics></math></p>
+<p>The allowance gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>≤</mo><msub><mi>a</mi><mi>i</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_i\le a_i/(1-w-p)</annotation></semantics></math>. The light indices are a subset of those with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">a_i\le a</annotation></semantics></math>, so their deficits sum to at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>. This gives the lower bound using Section 4. The upper bound follows from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≤</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">t\le r</annotation></semantics></math>. Each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">y\in Y</annotation></semantics></math> has at most one light support <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">i(y)</annotation></semantics></math>. When present, put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>y</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>a</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>−</mo><msub><mi>c</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b_y=1-a_{i(y)}-c_{i(y)}(y)</annotation></semantics></math>. All doubles missing at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> fit, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>y</mi></msub><mo>≥</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">b_y\ge w</annotation></semantics></math>. The mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>i</mi></msub><annotation encoding="application/x-tex">m_i</annotation></semantics></math> of points in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">i(y)=i</annotation></semantics></math> is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>m</mi><mi>i</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum m_i\le1</annotation></semantics></math> since they are doubles.</p>
+<h2 id="proof-reciprocals">3. Reciprocals</h2>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≤</mo><mi>z</mi><mo>≤</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">w\le z\le V</annotation></semantics></math> the mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_i(z)</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">i(y)=i</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>y</mi></msub><mo>≤</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">b_y\le z</annotation></semantics></math> satisfies</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>a</mi><mi>i</mi></msub><mfrac><mrow><mi>z</mi><mo>+</mo><mi>p</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>z</mi><mo>−</mo><mi>p</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F_i(z)\le a_i\frac{z+p}{1-z-p}.
+</annotation></semantics></math></p>
+<p>If nonzero, the allowance was filled with points missing at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>. Its mass is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math>, since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">ra_i</annotation></semantics></math> is integral. Apply the preceding subset bound to the union and subtract <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math>.</p>
+<p>For each row let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\psi(x)=(x-v)/(1-x-p)</annotation></semantics></math>. In the base case keep all points. In either extension case discard points with defined <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">i(y)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>y</mi></msub><mo>≤</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">b_y\le T</annotation></semantics></math>. For retained points write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>y</mi></msub><mo>=</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mi>y</mi></msub><mo>−</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t_y=1/(b_y-v)</annotation></semantics></math> when defined and zero otherwise. The table gives upper bounds on the discarded mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>j</mi></msub><annotation encoding="application/x-tex">D_j</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>i</mi></msub><mo>=</mo><mi>ρ</mi><msub><mo>∑</mo><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>i</mi></mrow></msub><msub><mi>t</mi><mi>y</mi></msub><mo>≤</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">M_i=\rho\sum_{i(y)=i}t_y\le M</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>M</mi><mi>i</mi></msub><mo>≤</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">\sum M_i\le Q</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">\log(\psi(V)/\psi(T))\le L</annotation></semantics></math>.</p>
+<p>The subscript <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">j=0,1,2</annotation></semantics></math> counts prescribed points. We use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>j</mi></msub><mo>=</mo><mi>j</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">v_j=j\lambda</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> the light contact threshold from Section 5. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>j</mi></msub><mo>,</mo><msub><mi>Q</mi><mi>j</mi></msub><mo>,</mo><msub><mi>M</mi><mi>j</mi></msub><mo>,</mo><msub><mi>L</mi><mi>j</mi></msub><mo>,</mo><msub><mi>T</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">D_j,Q_j,M_j,L_j,T_j</annotation></semantics></math> for its columns. In particular <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>j</mi></msub><annotation encoding="application/x-tex">M_j</annotation></semantics></math> in a numerical bound is the common cap on the weights of individual light indices.</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Case</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>j</mi></msub><annotation encoding="application/x-tex">v_j</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>j</mi></msub><annotation encoding="application/x-tex">T_j</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>j</mi></msub><annotation encoding="application/x-tex">D_j</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mi>j</mi></msub><annotation encoding="application/x-tex">Q_j</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>j</mi></msub><annotation encoding="application/x-tex">M_j</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>j</mi></msub><annotation encoding="application/x-tex">L_j</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0</td>
+<td>0</td>
+<td>0.016849</td>
+<td>0</td>
+<td>7.5511</td>
+<td>0.06288</td>
+<td>2.800601</td>
+</tr>
+<tr>
+<td>A</td>
+<td>1</td>
+<td>0.078322</td>
+<td>0.098965</td>
+<td>0.113938</td>
+<td>13.1996</td>
+<td>0.10255</td>
+<td>2.069441</td>
+</tr>
+<tr>
+<td>A</td>
+<td>2</td>
+<td>0.156644</td>
+<td>0.179012</td>
+<td>0.222988</td>
+<td>22.8732</td>
+<td>0.2075</td>
+<td>1.089361</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0</td>
+<td>0</td>
+<td>0.017628</td>
+<td>0</td>
+<td>7.3905</td>
+<td>0.06549</td>
+<td>2.761331</td>
+</tr>
+<tr>
+<td>B</td>
+<td>1</td>
+<td>0.078248</td>
+<td>0.099046</td>
+<td>0.110623</td>
+<td>12.9284</td>
+<td>0.10646</td>
+<td>2.072001</td>
+</tr>
+<tr>
+<td>B</td>
+<td>2</td>
+<td>0.156496</td>
+<td>0.179129</td>
+<td>0.216488</td>
+<td>22.3124</td>
+<td>0.21415</td>
+<td>1.099341</td>
+</tr>
+<tr>
+<td>C</td>
+<td>0</td>
+<td>0</td>
+<td>0.019453</td>
+<td>0</td>
+<td>7.0639</td>
+<td>0.06982</td>
+<td>2.673601</td>
+</tr>
+<tr>
+<td>C</td>
+<td>1</td>
+<td>0.078116</td>
+<td>0.09932</td>
+<td>0.103747</td>
+<td>12.3598</td>
+<td>0.11285</td>
+<td>2.071271</td>
+</tr>
+<tr>
+<td>C</td>
+<td>2</td>
+<td>0.156232</td>
+<td>0.179517</td>
+<td>0.202964</td>
+<td>21.1922</td>
+<td>0.22423</td>
+<td>1.110541</td>
+</tr>
+<tr>
+<td>D</td>
+<td>0</td>
+<td>0</td>
+<td>0.022897</td>
+<td>0</td>
+<td>6.5284</td>
+<td>0.0742</td>
+<td>2.530911</td>
+</tr>
+<tr>
+<td>D</td>
+<td>1</td>
+<td>0.078203</td>
+<td>0.100545</td>
+<td>0.092136</td>
+<td>11.3242</td>
+<td>0.11881</td>
+<td>2.050691</td>
+</tr>
+<tr>
+<td>D</td>
+<td>2</td>
+<td>0.156406</td>
+<td>0.181223</td>
+<td>0.179914</td>
+<td>19.3097</td>
+<td>0.23116</td>
+<td>1.107931</td>
+</tr>
+<tr>
+<td>E</td>
+<td>0</td>
+<td>0</td>
+<td>0.027383</td>
+<td>0</td>
+<td>5.9129</td>
+<td>0.08105</td>
+<td>2.375281</td>
+</tr>
+<tr>
+<td>E</td>
+<td>1</td>
+<td>0.078802</td>
+<td>0.103543</td>
+<td>0.076966</td>
+<td>9.9807</td>
+<td>0.12796</td>
+<td>1.980441</td>
+</tr>
+<tr>
+<td>E</td>
+<td>2</td>
+<td>0.157604</td>
+<td>0.185002</td>
+<td>0.14926</td>
+<td>17.219</td>
+<td>0.24614</td>
+<td>1.062131</td>
+</tr>
+<tr>
+<td>F</td>
+<td>0</td>
+<td>0</td>
+<td>0.036784</td>
+<td>0</td>
+<td>5.2168</td>
+<td>0.10041</td>
+<td>2.117841</td>
+</tr>
+<tr>
+<td>F</td>
+<td>1</td>
+<td>0.078369</td>
+<td>0.117971</td>
+<td>0.066492</td>
+<td>7.867</td>
+<td>0.14976</td>
+<td>1.561951</td>
+</tr>
+<tr>
+<td>F</td>
+<td>2</td>
+<td>0.156738</td>
+<td>0.187301</td>
+<td>0.113457</td>
+<td>14.5452</td>
+<td>0.28488</td>
+<td>1.080151</td>
+</tr>
+<tr>
+<td>G</td>
+<td>0</td>
+<td>0</td>
+<td>0.05883</td>
+<td>0</td>
+<td>4.8191</td>
+<td>0.08746</td>
+<td>1.593371</td>
+</tr>
+<tr>
+<td>G</td>
+<td>1</td>
+<td>0.078042</td>
+<td>0.095655</td>
+<td>0.037689</td>
+<td>8.8583</td>
+<td>0.14659</td>
+<td>2.355861</td>
+</tr>
+<tr>
+<td>G</td>
+<td>2</td>
+<td>0.156084</td>
+<td>0.189238</td>
+<td>0.081842</td>
+<td>14.2498</td>
+<td>0.25942</td>
+<td>0.926521</td>
+</tr>
+<tr>
+<td>H</td>
+<td>0</td>
+<td>0</td>
+<td>0.089669</td>
+<td>0</td>
+<td>4.4587</td>
+<td>0.09719</td>
+<td>1.163321</td>
+</tr>
+<tr>
+<td>H</td>
+<td>1</td>
+<td>0.076186</td>
+<td>0.121833</td>
+<td>0.034074</td>
+<td>6.8447</td>
+<td>0.1465</td>
+<td>1.419671</td>
+</tr>
+<tr>
+<td>H</td>
+<td>2</td>
+<td>0.152372</td>
+<td>0.189564</td>
+<td>0.056954</td>
+<td>12.4522</td>
+<td>0.26964</td>
+<td>0.916031</td>
+</tr>
+<tr>
+<td>I</td>
+<td>0</td>
+<td>0</td>
+<td>0.081987</td>
+<td>0</td>
+<td>4.4613</td>
+<td>0.09816</td>
+<td>1.234051</td>
+</tr>
+<tr>
+<td>I</td>
+<td>1</td>
+<td>0.073453</td>
+<td>0.082387</td>
+<td>0.014718</td>
+<td>8.1522</td>
+<td>0.17296</td>
+<td>3.074851</td>
+</tr>
+<tr>
+<td>I</td>
+<td>2</td>
+<td>0.146906</td>
+<td>0.187535</td>
+<td>0.03714</td>
+<td>11.9455</td>
+<td>0.26276</td>
+<td>0.829931</td>
+</tr>
+<tr>
+<td>J</td>
+<td>0</td>
+<td>0</td>
+<td>0.075101</td>
+<td>0</td>
+<td>4.4125</td>
+<td>0.1057</td>
+<td>1.323561</td>
+</tr>
+<tr>
+<td>J</td>
+<td>1</td>
+<td>0.069384</td>
+<td>0.075501</td>
+<td>0.008278</td>
+<td>7.6756</td>
+<td>0.18699</td>
+<td>3.478531</td>
+</tr>
+<tr>
+<td>J</td>
+<td>2</td>
+<td>0.138768</td>
+<td>0.18583</td>
+<td>0.022691</td>
+<td>10.8139</td>
+<td>0.25891</td>
+<td>0.761781</td>
+</tr>
+<tr>
+<td>K</td>
+<td>0</td>
+<td>0</td>
+<td>0.068669</td>
+<td>0</td>
+<td>4.3739</td>
+<td>0.12577</td>
+<td>1.412921</td>
+</tr>
+<tr>
+<td>K</td>
+<td>1</td>
+<td>0.062827</td>
+<td>0.068929</td>
+<td>0.003755</td>
+<td>6.6338</td>
+<td>0.19945</td>
+<td>3.518131</td>
+</tr>
+<tr>
+<td>K</td>
+<td>2</td>
+<td>0.125654</td>
+<td>0.183831</td>
+<td>0.011217</td>
+<td>9.4685</td>
+<td>0.27152</td>
+<td>0.668351</td>
+</tr>
+<tr>
+<td>L</td>
+<td>0</td>
+<td>0</td>
+<td>0.060491</td>
+<td>0</td>
+<td>4.3226</td>
+<td>0.14161</td>
+<td>1.549951</td>
+</tr>
+<tr>
+<td>L</td>
+<td>1</td>
+<td>0.054311</td>
+<td>0.060748</td>
+<td>0.001047</td>
+<td>5.8083</td>
+<td>0.19801</td>
+<td>3.524311</td>
+</tr>
+<tr>
+<td>L</td>
+<td>2</td>
+<td>0.108622</td>
+<td>0.190151</td>
+<td>0.003749</td>
+<td>8.0782</td>
+<td>0.26332</td>
+<td>0.473871</td>
+</tr>
+</tbody>
+</table>
+<p>Apply the cumulative bound at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> for discards. For the reciprocal sum, truncate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>y</mi></msub><annotation encoding="application/x-tex">b_y</annotation></semantics></math> below at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> and raise the truncation to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>, stopping at every intermediate value of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>y</mi></msub><annotation encoding="application/x-tex">b_y</annotation></semantics></math>. For consecutive stops <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>&lt;</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">l&lt;u</annotation></semantics></math> write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo>−</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d=1/(l-v)-1/(u-v)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>v</mi><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">c=1-v-p</annotation></semantics></math>. The decrease in the sum for row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">F_i(l)d</annotation></semantics></math>. The <a href="Cutoff298/Sharp.lean">finite step estimate</a> keeps the denominator <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>l</mi><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">1-l-p</annotation></semantics></math> until after using the identity</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>l</mi><mo>+</mo><mi>p</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>l</mi><mo>−</mo><mi>p</mi></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mo>=</mo><mfrac><mrow><mi>v</mi><mo>+</mo><mi>p</mi></mrow><mi>c</mi></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mo>+</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mo>≤</mo><mfrac><mrow><mi>v</mi><mo>+</mo><mi>p</mi></mrow><mi>c</mi></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mo>+</mo><mfrac><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{l+p}{1-l-p}\,d
+=\frac{v+p}{c}\,d+\frac{1-\psi(l)/\psi(u)}{c^2}
+\le\frac{v+p}{c}\,d+\frac{\log(\psi(u)/\psi(l))}{c^2}.
+</annotation></semantics></math></p>
+<p>The inequality uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>x</mi><mo>≤</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\log x\le x-1</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=\psi(l)/\psi(u)&gt;0</annotation></semantics></math>. Both terms telescope. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> the remaining sum is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>−</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">m_i/(V-v)</annotation></semantics></math>, which gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>i</mi></msub><mo>≤</mo><mfrac><msub><mi>m</mi><mi>i</mi></msub><mrow><mi>V</mi><mo>−</mo><mi>v</mi></mrow></mfrac><mo>+</mo><mfrac><msub><mi>a</mi><mi>i</mi></msub><mrow><mn>1</mn><mo>−</mo><mi>v</mi><mo>−</mo><mi>p</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mi>L</mi><mrow><mn>1</mn><mo>−</mo><mi>v</mi><mo>−</mo><mi>p</mi></mrow></mfrac><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>+</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mrow><mi>T</mi><mo>−</mo><mi>v</mi></mrow></mfrac><mo>−</mo><mfrac><mn>1</mn><mrow><mi>V</mi><mo>−</mo><mi>v</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M_i\le\frac{m_i}{V-v}+\frac{a_i}{1-v-p}
+\left[\frac{L}{1-v-p}+(v+p)\left(\frac1{T-v}-\frac1{V-v}\right)\right].
+</annotation></semantics></math></p>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> for the coefficient of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math> in this bound. Summing over light rows uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>m</mi><mi>i</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_i m_i\le1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\sum_i a_i\le\Delta</annotation></semantics></math>. Thus our table checks</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>j</mi></msub><mo>≥</mo><mfrac><mn>1</mn><mrow><mi>V</mi><mo>−</mo><mi>v</mi></mrow></mfrac><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>J</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>M</mi><mi>j</mi></msub><mo>≥</mo><mfrac><mi>m</mi><mrow><mi>V</mi><mo>−</mo><mi>v</mi></mrow></mfrac><mo>+</mo><mi>a</mi><mi>J</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>D</mi><mi>j</mi></msub><mo>≥</mo><mi mathvariant="normal">Δ</mi><mfrac><mrow><mi>T</mi><mo>+</mo><mi>p</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>T</mi><mo>−</mo><mi>p</mi></mrow></mfrac><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> for </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>D</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Q_j\ge\frac1{V-v}+\Delta J,\quad
+M_j\ge\frac m{V-v}+aJ,\quad
+D_j\ge\Delta\frac{T+p}{1-T-p}\quad(j=1,2\text{ for }D_j).
+</annotation></semantics></math></p>
+<p>In the base case <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D_0=0</annotation></semantics></math>. Each row satisfies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>M</mi><mo>≤</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">hM\le Q</annotation></semantics></math>.</p>
+<h2 id="proof-pair-costs-and-contacts">4. Pair costs and contacts</h2>
+<p>For distinct retained <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">y,z</annotation></semantics></math> define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mrow><mi>y</mi><mi>z</mi></mrow></msub><mo>=</mo><msub><mi>t</mi><mi>y</mi></msub><msub><mi>c</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>t</mi><mi>z</mi></msub><msub><mi>c</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>g</mi><msub><mi>t</mi><mi>y</mi></msub><msub><mi>t</mi><mi>z</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\omega_{yz}=t_y c_{i(y)}(z)+t_z c_{i(z)}(y)+g t_y t_z.
+</annotation></semantics></math></p>
+<p>Omit terms involving an undefined index. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi><mo>=</mo><msup><mi>ρ</mi><mn>2</mn></msup><msub><mo>∑</mo><mrow><mi>y</mi><mo>&lt;</mo><mi>z</mi></mrow></msub><msub><mi>ω</mi><mrow><mi>y</mi><mi>z</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Omega=\rho^2\sum_{y&lt;z}\omega_{yz}</annotation></semantics></math>, with any ordering, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub><mo>=</mo><msub><mi>e</mi><mo>*</mo></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>i</mi></msub><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g_i=e_*(C_i,Y)</annotation></semantics></math> using all of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>. Including extra nonnegative terms gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi><mo>≤</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>M</mi><mi>i</mi></msub><msub><mi>g</mi><mi>i</mi></msub><mo>+</mo><mi>g</mi><msup><mi>Q</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Omega\le\sum_i M_i g_i+gQ^2/2.
+</annotation></semantics></math></p>
+<p>In the base row, every independent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>⊆</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">I\subseteq Y</annotation></semantics></math> satisfies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>I</mi><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">|I|-\omega(I)\le k</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\omega(I)</annotation></semantics></math> is the <strong>unscaled</strong> sum on unordered pairs in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>. Use the pivot in every light row absent from the supports of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>. For each remaining light row designate one supporting witness <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">y\in I</annotation></semantics></math>, distinct across rows, and choose uniformly and independently in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>\</mo><mi>N</mi><mo stretchy="false" form="prefix">[</mo><mi>y</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">C_{i(y)}\setminus N[y]</annotation></semantics></math>. Untouched pivots have no conflicts. A changed row conflicts with another <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>∈</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">z\in I</annotation></semantics></math> with probability at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>y</mi></msub><msub><mi>c</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t_yc_{i(y)}(z)</annotation></semantics></math>. Two changed rows conflict with probability at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><msub><mi>t</mi><mi>y</mi></msub><msub><mi>t</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">gt_yt_z</annotation></semantics></math>. Thus the expected number of conflicts is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\omega(I)</annotation></semantics></math>. Deleting at most one endpoint per conflict leaves at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> independent vertices, which proves the bound.</p>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>k</mi><mo>+</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\Phi(Y)=k+\beta</annotation></semantics></math>. The <a href="#partition">deterministic partition lemma</a> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>≤</mo><mn>4</mn><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">\beta\le4\Omega</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> light indices <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>, put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>S</mi></msub><mo>=</mo><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow></msub><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">A_S=\sum_{i\in S}a_i</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>j</mi></msub><mo>=</mo><msub><mi>ρ</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>j</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E_j=\rho_0(K+1+j)^2</annotation></semantics></math>. The two potential bounds on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> and on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>∪</mo><msub><mo>⋃</mo><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow></msub><msub><mi>C</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Y\cup\bigcup_{i\in S}C_i</annotation></semantics></math> give</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup><mo>−</mo><msub><mi>E</mi><mn>0</mn></msub><mo>≤</mo><mi>β</mi><mo>,</mo><mspace width="2.0em"></mspace><mn>2</mn><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>g</mi><mi>i</mi></msub><mo>≤</mo><mi>β</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>−</mo><msub><mi>A</mi><mi>S</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><msub><mi>E</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+2\max(d,0)-d^2-E_0\le\beta,\qquad
+2\sum_{i\in S}g_i\le\beta+(d-A_S)^2+E_j .
+</annotation></semantics></math></p>
+<p>Indeed each clique adds at most one before subtracting twice its contacts. We need only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≤</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">j\le h</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>−</mo><msub><mi>A</mi><mi>S</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">d-A_S\in[-1,1]</annotation></semantics></math> since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>+</mo><mi>h</mi><mi>a</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta+ha\le1</annotation></semantics></math>.</p>
+<p>In each reciprocal estimate, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>i</mi></msub><mo>≤</mo><mi>Q</mi><mi>/</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">M_i\le Q/h</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>M</mi><mi>i</mi></msub><mo>≤</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">\sum M_i\le Q</annotation></semantics></math>. Moving weight to larger contacts bounds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>M</mi><mi>i</mi></msub><msub><mi>g</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sum_i M_i g_i</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>/</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">Q/h</annotation></semantics></math> times the sum of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> largest contacts. In the base case, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>2</mn><msub><mi>Q</mi><mn>0</mn></msub><mi>/</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">u=2Q_0/h</annotation></semantics></math> and pair cost <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Ω</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\Omega_0</annotation></semantics></math>, we get</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>≤</mo><mn>4</mn><msub><mi mathvariant="normal">Ω</mi><mn>0</mn></msub><mo>≤</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mo>+</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>d</mi><mn>2</mn></msup><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>−</mo><mi>h</mi><mi>a</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>E</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>2</mn><mi>g</mi><msubsup><mi>Q</mi><mn>0</mn><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\beta\le4\Omega_0\le u(\beta+\max(d^2,(d-ha)^2)+E_h)+2gQ_0^2.
+</annotation></semantics></math></p>
+<p>The following bounds use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> for the lower and upper bounds on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> for the upper bound on the total nonedge mass in the partition.</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Case</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mo>+</mo></msub><annotation encoding="application/x-tex">p_+</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mo>−</mo></msub><annotation encoding="application/x-tex">p_-</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0.020717</td>
+<td>-0.003395</td>
+<td>0.019892</td>
+<td>0.017536</td>
+<td>0.0175361</td>
+<td>0.038254</td>
+<td>0.00759</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0.020882</td>
+<td>-0.004423</td>
+<td>0.02001</td>
+<td>0.017614</td>
+<td>0.0176141</td>
+<td>0.038497</td>
+<td>0.007609</td>
+</tr>
+<tr>
+<td>C</td>
+<td>0.021254</td>
+<td>-0.006659</td>
+<td>0.020352</td>
+<td>0.017859</td>
+<td>0.0178591</td>
+<td>0.039114</td>
+<td>0.007683</td>
+</tr>
+<tr>
+<td>D</td>
+<td>0.021523</td>
+<td>-0.010741</td>
+<td>0.021197</td>
+<td>0.018589</td>
+<td>0.0185891</td>
+<td>0.040113</td>
+<td>0.007991</td>
+</tr>
+<tr>
+<td>E</td>
+<td>0.020665</td>
+<td>-0.016084</td>
+<td>0.022209</td>
+<td>0.01971</td>
+<td>0.0197101</td>
+<td>0.040376</td>
+<td>0.008606</td>
+</tr>
+<tr>
+<td>F</td>
+<td>0.020318</td>
+<td>-0.020228</td>
+<td>0.022462</td>
+<td>0.019881</td>
+<td>0.0198811</td>
+<td>0.0402</td>
+<td>0.00865</td>
+</tr>
+<tr>
+<td>G</td>
+<td>0.022855</td>
+<td>-0.027209</td>
+<td>0.020332</td>
+<td>0.02444</td>
+<td>0.0244401</td>
+<td>0.047296</td>
+<td>0.014274</td>
+</tr>
+<tr>
+<td>H</td>
+<td>0.024605</td>
+<td>-0.031009</td>
+<td>0.019951</td>
+<td>0.024889</td>
+<td>0.0248891</td>
+<td>0.049495</td>
+<td>0.014914</td>
+</tr>
+<tr>
+<td>I</td>
+<td>0.026367</td>
+<td>-0.035705</td>
+<td>0.018839</td>
+<td>0.027861</td>
+<td>0.0278611</td>
+<td>0.054229</td>
+<td>0.018442</td>
+</tr>
+<tr>
+<td>J</td>
+<td>0.029186</td>
+<td>-0.039189</td>
+<td>0.020857</td>
+<td>0.02817</td>
+<td>0.0281701</td>
+<td>0.057357</td>
+<td>0.017742</td>
+</tr>
+<tr>
+<td>K</td>
+<td>0.032109</td>
+<td>-0.04167</td>
+<td>0.024547</td>
+<td>0.027694</td>
+<td>0.0276941</td>
+<td>0.059804</td>
+<td>0.015421</td>
+</tr>
+<tr>
+<td>L</td>
+<td>0.034588</td>
+<td>-0.043726</td>
+<td>0.026723</td>
+<td>0.02681</td>
+<td>0.0268101</td>
+<td>0.061399</td>
+<td>0.013449</td>
+</tr>
+</tbody>
+</table>
+<p>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>≤</mo><mi>d</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta\le d\le1</annotation></semantics></math>, bound the maximum from above by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>d</mi><mn>2</mn></msup><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mi>a</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\max(d^2,(ha)^2)</annotation></semantics></math>. For either <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">Z=d^2</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mi>a</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">Z=(ha)^2</annotation></semantics></math> the quantity</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>d</mi><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup><mo>−</mo><msub><mi>E</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>+</mo><msub><mi>E</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><mi>g</mi><msubsup><mi>Q</mi><mn>0</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">
+(1-u)(2d-d^2-E_0)-u(Z+E_h)-2gQ_0^2
+</annotation></semantics></math></p>
+<p>is concave and strictly positive at both endpoints, contradicting the lower bound on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>. Now <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>d</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mi>η</mi></mrow><annotation encoding="application/x-tex">|d|\le\eta</annotation></semantics></math>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>η</mi><mo>+</mo><mi>h</mi><mi>a</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><msub><mi>E</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">C=(\eta+ha)^2+E_h</annotation></semantics></math>. For cases A–F, G–H and I–L respectively, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo>,</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(P,\epsilon)</annotation></semantics></math> be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>11</mn><mo>,</mo><mn>.04</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(11,.04)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>11.4</mn><mo>,</mo><mn>.05</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(11.4,.05)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>12</mn><mo>,</mo><mn>.0625</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(12,.0625)</annotation></semantics></math>. These are the coefficient on unordered pairs and the permitted error in the partition lemma. The table satisfies</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo>≤</mo><mi>−</mi><msup><mi>η</mi><mn>2</mn></msup><mo>−</mo><msub><mi>E</mi><mn>0</mn></msub><mo>,</mo><mspace width="1.0em"></mspace><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>+</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>2</mn><mi>g</mi><msubsup><mi>Q</mi><mn>0</mn><mn>2</mn></msubsup><mo>≤</mo><mi>B</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>P</mi><mi>u</mi><mi>/</mi><mn>4</mn><mo>&lt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\ell\le-\eta^2-E_0,\quad u(B+C)+2gQ_0^2\le B,\quad Pu/4&lt;1.
+</annotation></semantics></math></p>
+<p>Consequently <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo>≤</mo><mi>β</mi><mo>≤</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">\ell\le\beta\le B</annotation></semantics></math> and</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi mathvariant="normal">Ω</mi><mn>0</mn></msub><mo>−</mo><mi>β</mi><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mi>u</mi><mi>/</mi><mn>4</mn><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>ℓ</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mi>u</mi><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mi>C</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>g</mi><msubsup><mi>Q</mi><mn>0</mn><mn>2</mn></msubsup><mo>≤</mo><mn>2</mn><mi>U</mi><mo>≤</mo><mi>ϵ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P\Omega_0-\beta\le(Pu/4-1)\ell+(Pu/4)C+(P/2)gQ_0^2\le2U\le\epsilon.
+</annotation></semantics></math></p>
+<p>Put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>−</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\tau=(B-\beta)/2\ge0</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">j=1,2,h</annotation></semantics></math> we use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>G</mi><mi>j</mi></msub><mo>≥</mo><mi>B</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>η</mi><mo>+</mo><mi>j</mi><mi>a</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><msub><mi>E</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">2G_j\ge B+(\eta+ja)^2+E_j</annotation></semantics></math>. The sum of any <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> contacts is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>j</mi></msub><mo>−</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">G_j-\tau</annotation></semantics></math>. For fewer contacts this follows by padding with other indices. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mi>j</mi></msub><mo>≥</mo><msub><mi>Q</mi><mi>j</mi></msub><msub><mi>G</mi><mi>h</mi></msub><mi>/</mi><mi>h</mi><mo>+</mo><mi>g</mi><msubsup><mi>Q</mi><mi>j</mi><mn>2</mn></msubsup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">O_j\ge Q_jG_h/h+gQ_j^2/2</annotation></semantics></math>, the weighted bound above therefore gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Ω</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>O</mi><mi>j</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>Q</mi><mi>j</mi></msub><mi>/</mi><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">\Omega_j\le O_j-(Q_j/h)\tau</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">j=1,2</annotation></semantics></math>.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>1</mn></msub><annotation encoding="application/x-tex">G_1</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>2</mn></msub><annotation encoding="application/x-tex">G_2</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>h</mi></msub><annotation encoding="application/x-tex">G_h</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>O</mi><mn>1</mn></msub><annotation encoding="application/x-tex">O_1</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>O</mi><mn>2</mn></msub><annotation encoding="application/x-tex">O_2</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0.01175</td>
+<td>0.011867</td>
+<td>0.025862</td>
+<td>0.009117</td>
+<td>0.017053</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0.012328</td>
+<td>0.012451</td>
+<td>0.026041</td>
+<td>0.009156</td>
+<td>0.016983</td>
+</tr>
+<tr>
+<td>C</td>
+<td>0.013627</td>
+<td>0.01376</td>
+<td>0.026546</td>
+<td>0.00927</td>
+<td>0.016943</td>
+</tr>
+<tr>
+<td>D</td>
+<td>0.016104</td>
+<td>0.016251</td>
+<td>0.027904</td>
+<td>0.009497</td>
+<td>0.017058</td>
+</tr>
+<tr>
+<td>E</td>
+<td>0.019293</td>
+<td>0.01945</td>
+<td>0.029893</td>
+<td>0.0096</td>
+<td>0.017261</td>
+</tr>
+<tr>
+<td>F</td>
+<td>0.0215</td>
+<td>0.021665</td>
+<td>0.030368</td>
+<td>0.008586</td>
+<td>0.016418</td>
+</tr>
+<tr>
+<td>G</td>
+<td>0.023946</td>
+<td>0.024131</td>
+<td>0.037014</td>
+<td>0.009541</td>
+<td>0.015771</td>
+</tr>
+<tr>
+<td>H</td>
+<td>0.025663</td>
+<td>0.025855</td>
+<td>0.037278</td>
+<td>0.007739</td>
+<td>0.014427</td>
+</tr>
+<tr>
+<td>I</td>
+<td>0.027461</td>
+<td>0.027657</td>
+<td>0.041465</td>
+<td>0.008735</td>
+<td>0.012993</td>
+</tr>
+<tr>
+<td>J</td>
+<td>0.030215</td>
+<td>0.030413</td>
+<td>0.040828</td>
+<td>0.009157</td>
+<td>0.013018</td>
+</tr>
+<tr>
+<td>K</td>
+<td>0.033295</td>
+<td>0.033485</td>
+<td>0.040393</td>
+<td>0.009343</td>
+<td>0.013398</td>
+</tr>
+<tr>
+<td>L</td>
+<td>0.035388</td>
+<td>0.035553</td>
+<td>0.040079</td>
+<td>0.008986</td>
+<td>0.012514</td>
+</tr>
+</tbody>
+</table>
+<h2 id="proof-primary-rows-and-credits">5. Primary rows and credits</h2>
+<p>Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≤</mo><mi>η</mi><mo>&lt;</mo><mn>.04</mn></mrow><annotation encoding="application/x-tex">d\le\eta&lt;.04</annotation></semantics></math>, the partition lemma applies with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>2</mn><mi>U</mi><mo>≤</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\delta=2U\le\epsilon</annotation></semantics></math>. It gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> parts of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> with total internal nonedge mass at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>. Minimize this mass over all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-partitions, allowing empty parts. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>j</mi></msub><annotation encoding="application/x-tex">H_j</annotation></semantics></math> for the resulting parts, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>j</mi></msub><mo>=</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>H</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z_j=u(H_j)-1</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>j</mi></msub><mo>=</mo><mi>W</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>H</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mu_j=W(H_j)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mo>∑</mo><msub><mi>μ</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\mu=\sum\mu_j</annotation></semantics></math>. Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><munder><mo>∑</mo><mi>j</mi></munder><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>j</mi></msub><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>μ</mi><mo>≤</mo><mi>U</mi><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mi>j</mi></munder><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msub><mi>z</mi><mi>j</mi></msub><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>U</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>η</mi><mo>≤</mo><msub><mi>p</mi><mo>−</mo></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(1-\rho)\sum_j\max(z_j,0)\le\mu\le U,\qquad
+\sum_j\max(-z_j,0)\le U/(1-\rho)+\eta\le p_-.
+</annotation></semantics></math></p>
+<p>Indeed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>z</mi><mi>j</mi></msub><mo>=</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">\sum z_j=d</annotation></semantics></math>. Also <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>p</mi><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">U/(1-\rho)\le p_+</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>p</mi><mo>−</mo></msub><mo>≤</mo><msub><mi>z</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>p</mi><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">-p_-\le z_j\le p_+</annotation></semantics></math>, and every <strong>pair</strong> of distinct rows has total mass at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><msub><mi>p</mi><mo>−</mo></msub></mrow><annotation encoding="application/x-tex">2-p_-</annotation></semantics></math>. All parts are nonempty. The edge mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> between different parts satisfies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>X</mi><mo>=</mo><mn>2</mn><mi>μ</mi><mo>−</mo><mi>β</mi><mo>−</mo><mo>∑</mo><msubsup><mi>z</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">2X=2\mu-\beta-\sum z_j^2</annotation></semantics></math>, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≤</mo><mi>U</mi><mo>−</mo><mi>B</mi><mi>/</mi><mn>2</mn><mo>+</mo><mi>τ</mi><mo>≤</mo><msub><mi>X</mi><mn>0</mn></msub><mo>+</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">X\le U-B/2+\tau\le X_0+\tau</annotation></semantics></math>.</p>
+<p>The primary rows are these parts and the light <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>i</mi></msub><annotation encoding="application/x-tex">B_i</annotation></semantics></math>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(x)</annotation></semantics></math> be the missing mass in the primary row of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, excluding <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>i</mi></msub><annotation encoding="application/x-tex">B_i</annotation></semantics></math> it is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>+</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&lt;</mo><mi>σ</mi></mrow><annotation encoding="application/x-tex">V+p_i&lt;\sigma</annotation></semantics></math>. In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>j</mi></msub><annotation encoding="application/x-tex">H_j</annotation></semantics></math> moving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> to any other part would remove <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\rho A(x)</annotation></semantics></math> and add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math> times the missing mass there. Hence every other part has missing mass at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(x)</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<p>At each primary row other than its own, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> is an arrival if it has contact at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> with a light clique, or at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mo>*</mo></msub><mo>=</mo><mi>σ</mi><mo>+</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">H_*=\sigma+\gamma</annotation></semantics></math> with a heavy part. In the light case give it credit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ξ</mi></mrow><annotation encoding="application/x-tex">c_i(x)-\xi</annotation></semantics></math>, and in the heavy case give it credit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>c</mi><mi>j</mi><mo>′</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">c&#39;_j(x)-\gamma</annotation></semantics></math> where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>c</mi><mi>j</mi><mo>′</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo stretchy="false" form="postfix">]</mo><mo>∩</mo><msub><mi>H</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c&#39;_j(x)=u(N[x]\cap H_j)</annotation></semantics></math>. Give zero credit otherwise. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(x)</annotation></semantics></math> be its total credit.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mo>*</mo></msub><annotation encoding="application/x-tex">H_*</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">q_0</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0.078322</td>
+<td>0.038836</td>
+<td>0.223462</td>
+<td>0.065044</td>
+<td>0.288506</td>
+<td>0.077533</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0.078248</td>
+<td>0.038711</td>
+<td>0.224613</td>
+<td>0.064915</td>
+<td>0.289528</td>
+<td>0.077278</td>
+</tr>
+<tr>
+<td>C</td>
+<td>0.078116</td>
+<td>0.038468</td>
+<td>0.226788</td>
+<td>0.065048</td>
+<td>0.291836</td>
+<td>0.07678</td>
+</tr>
+<tr>
+<td>D</td>
+<td>0.078203</td>
+<td>0.038233</td>
+<td>0.230961</td>
+<td>0.06546</td>
+<td>0.296421</td>
+<td>0.076286</td>
+</tr>
+<tr>
+<td>E</td>
+<td>0.078802</td>
+<td>0.038128</td>
+<td>0.236243</td>
+<td>0.0653</td>
+<td>0.301543</td>
+<td>0.076045</td>
+</tr>
+<tr>
+<td>F</td>
+<td>0.078369</td>
+<td>0.037499</td>
+<td>0.244636</td>
+<td>0.061979</td>
+<td>0.306615</td>
+<td>0.07472</td>
+</tr>
+<tr>
+<td>G</td>
+<td>0.078042</td>
+<td>0.037245</td>
+<td>0.238822</td>
+<td>0.076404</td>
+<td>0.315226</td>
+<td>0.074055</td>
+</tr>
+<tr>
+<td>H</td>
+<td>0.076186</td>
+<td>0.035809</td>
+<td>0.243393</td>
+<td>0.077224</td>
+<td>0.320617</td>
+<td>0.070981</td>
+</tr>
+<tr>
+<td>I</td>
+<td>0.073453</td>
+<td>0.034053</td>
+<td>0.238182</td>
+<td>0.087497</td>
+<td>0.325679</td>
+<td>0.067573</td>
+</tr>
+<tr>
+<td>J</td>
+<td>0.069384</td>
+<td>0.032729</td>
+<td>0.236816</td>
+<td>0.092144</td>
+<td>0.32896</td>
+<td>0.065026</td>
+</tr>
+<tr>
+<td>K</td>
+<td>0.062827</td>
+<td>0.031586</td>
+<td>0.234911</td>
+<td>0.095325</td>
+<td>0.330236</td>
+<td>0.062854</td>
+</tr>
+<tr>
+<td>L</td>
+<td>0.054311</td>
+<td>0.039725</td>
+<td>0.234257</td>
+<td>0.09676</td>
+<td>0.331017</td>
+<td>0.079286</td>
+</tr>
+</tbody>
+</table>
+<p>For a light row, any subset of arrivals of mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> satisfies</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>+</mo><msub><mi>a</mi><mi>i</mi></msub><mo>−</mo><mi>ρ</mi><mi>/</mi><mn>2</mn><mo>−</mo><mi>s</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">
+s(\lambda+a_i-\rho/2-s/2)\le(1-\rho)a_i
+</annotation></semantics></math></p>
+<p>by adjoining it to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math>. If the total arrival mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> exceeded <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">q_0</annotation></semantics></math>, take a subset with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>0</mn></msub><mo>&lt;</mo><mi>s</mi><mo>≤</mo><msub><mi>q</mi><mn>0</mn></msub><mo>+</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">q_0&lt;s\le q_0+\rho</annotation></semantics></math>. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&lt;</mo><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">s&lt;1-\rho</annotation></semantics></math>, the inequality is weakest at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">a_i=a</annotation></semantics></math>. This contradicts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>+</mo><mi>a</mi><mo>−</mo><mi>ρ</mi><mo>−</mo><msub><mi>q</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">q_0(\lambda+a-\rho-q_0/2)&gt;a</annotation></semantics></math>. Each arrival misses mass at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>a</mi><mi>i</mi></msub><mo>−</mo><msub><mi>c</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">1-a_i-c_i(x)+p_i</annotation></semantics></math> in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>i</mi></msub><annotation encoding="application/x-tex">B_i</annotation></semantics></math>. Charge half its possible missing mass to other arrivals, namely <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(q-\rho)/2</annotation></semantics></math>. The resulting sum is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">1-\rho</annotation></semantics></math> minus its credit because</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn><mo>+</mo><mi>a</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>a</mi><mo>+</mo><mi>ρ</mi><mi>/</mi><mn>2</mn><mo>≤</mo><mi>ξ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+q_0/2+a/(1-w-p)-a+\rho/2\le\xi.
+</annotation></semantics></math></p>
+<p>At a heavy part with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msub><mi>z</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">z=z_j</annotation></semantics></math>, the analogous bound is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>H</mi><mo>*</mo></msub><mo>−</mo><mi>z</mi><mo>−</mo><mi>ρ</mi><mi>/</mi><mn>2</mn><mo>−</mo><mi>s</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>μ</mi><mi>j</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mi>z</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+s(H_*-z-\rho/2-s/2)\le\mu_j-(1-\rho)z.
+</annotation></semantics></math></p>
+<p>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>+</mo><mi>q</mi><mi>/</mi><mn>2</mn><mo>+</mo><mi>ρ</mi><mi>/</mi><mn>2</mn><mo>&gt;</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">z+q/2+\rho/2&gt;\gamma</annotation></semantics></math>, take a subset just above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>γ</mi><mo>−</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">2(\gamma-z)-\rho</annotation></semantics></math> by at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>. This threshold is positive since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>γ</mi><mo>−</mo><msub><mi>p</mi><mo>+</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">2(\gamma-p_+)&gt;\rho</annotation></semantics></math>. The left side is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>γ</mi><mo>−</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo>−</mo><mi>ρ</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2(\gamma-z)-\rho)(\sigma-\rho/2)</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≥</mo><mi>−</mi><mi>η</mi></mrow><annotation encoding="application/x-tex">z\ge-\eta</annotation></semantics></math> this exceeds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">U-(1-\rho)z</annotation></semantics></math> by the endpoint test</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>γ</mi><mo>+</mo><mi>η</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo>−</mo><mi>ρ</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mi>U</mi><mo>+</mo><mi>η</mi></mrow><annotation encoding="application/x-tex">
+(2(\gamma+\eta)-\rho)(\sigma-\rho/2)&gt;U+\eta
+</annotation></semantics></math></p>
+<p>and the slope comparison <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>σ</mi><mo>&lt;</mo><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">2\sigma&lt;1-\rho</annotation></semantics></math>. For smaller <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> the other parts consume at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>η</mi><mo>−</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1-\rho)(-\eta-z)</annotation></semantics></math> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>, so the right side is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>+</mo><mi>η</mi></mrow><annotation encoding="application/x-tex">U+\eta</annotation></semantics></math>. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>+</mo><mi>q</mi><mi>/</mi><mn>2</mn><mo>+</mo><mi>ρ</mi><mi>/</mi><mn>2</mn><mo>≤</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">z+q/2+\rho/2\le\gamma</annotation></semantics></math>. Adding the half-charge for other arrivals to the missing mass in this part again gives at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">1-\rho</annotation></semantics></math> minus its credit.</p>
+<p>Apply the first nonedge bound to each primary row enlarged by its arrivals and sum. The primary rows have total mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>+</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">r+\rho</annotation></semantics></math>. Their total internal nonedge mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mn>0</mn></msub><annotation encoding="application/x-tex">W_0</annotation></semantics></math> satisfies</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mo>≥</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mi>ρ</mi><mo>+</mo><mi>ρ</mi><munder><mo>∑</mo><mi>x</mi></munder><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ W_0\ge(1-\rho)\rho+\rho\sum_x F(x).
+</annotation></semantics></math></p>
+<h2 id="proof-extending-prescribed-points">6. Extending prescribed points</h2>
+<p>Call <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> deficient if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(x)&lt;A(x)</annotation></semantics></math>. First prescribe one deficient point in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>σ</mi></mrow><annotation encoding="application/x-tex">A(x)\ge\sigma</annotation></semantics></math> and require a representative of every row. Next prescribe two nonadjacent deficient points in the same primary row and require all rows except that one. In either case an independent choice together with the prescribed set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r+1</annotation></semantics></math> members.</p>
+<p>Use the corresponding table row from Section 3. In each required heavy part choose independently and uniformly from retained vertices outside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">[</mo><mi>R</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">N[R]</annotation></semantics></math>. Let each such mass be at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D&gt;0</annotation></semantics></math> and each distinct pair of masses have sum at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>+</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">D+E</annotation></semantics></math> where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>≥</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">E\ge D</annotation></semantics></math>. Their product is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">DE</annotation></semantics></math>, by expanding <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(x-D)(y-D)\ge0</annotation></semantics></math> for the two masses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> consist of the required light support indices of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>. Its size is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>R</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|R|</annotation></semantics></math>, since a member of a light primary row has the exempt index in its support in the two-point case. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">i\in S</annotation></semantics></math> choose independently and uniformly in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>i</mi></msub><mo>\</mo><mi>N</mi><mo stretchy="false" form="prefix">[</mo><mi>R</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">C_i\setminus N[R]</annotation></semantics></math>, of mass at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>.</p>
+<p>Elsewhere use the pivot unless a chosen heavy representative has that light support. In this case designate one such representative <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> as witness. Choose independently in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>\</mo><mi>N</mi><mo stretchy="false" form="prefix">[</mo><mi>y</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">C_{i(y)}\setminus N[y]</annotation></semantics></math> after blocking, for each prescribed point, up to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>λ</mi><mi>r</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor \lambda r\rfloor</annotation></semantics></math> of its neighbors there. Fix these blocked sets in advance, taking all available up to the quota. The list mass is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>y</mi></msub><mo>−</mo><mi>v</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b_y-v&gt;0</annotation></semantics></math>. Put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>λ</mi><mo>−</mo><mi>ξ</mi><mo>−</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\theta=\lambda-\xi-10^{-6}</annotation></semantics></math>. The tables give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>θ</mi><mo>&lt;</mo><mi>σ</mi></mrow><annotation encoding="application/x-tex">0&lt;\theta&lt;\sigma</annotation></semantics></math>. At each light index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>F</mi><mi>i</mi><mo>*</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_i^*(x)</annotation></semantics></math> be the credit of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> at that row, zero if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> is not an arrival. The residual contact is zero when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">c_i(x)\le\lambda</annotation></semantics></math>. Otherwise it is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>λ</mi><mo>+</mo><mi>ρ</mi><mo>≤</mo><msubsup><mi>F</mi><mi>i</mi><mo>*</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">c_i(x)-\lambda+\rho\le F_i^*(x)-\theta</annotation></semantics></math>, since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≤</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\rho\le10^{-6}</annotation></semantics></math>.</p>
+<p>Consequently the sum of the residual contacts of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> is at most</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> light</mtext></mrow></mrow></munder><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>F</mi><mi>i</mi><mo>*</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>θ</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>θ</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>:</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_{i\text{ light}}\max(F_i^*(x)-\theta,0)\le
+\max(F(x)-\theta,0)=:B(x).
+</annotation></semantics></math></p>
+<p>If any term on the left is positive, that term alone accounts for the deduction of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>. The remaining terms are bounded by the corresponding credits. When all terms vanish the same bound holds. This <a href="Cutoff298/Residual.lean">deduction</a> uses only one allowance per prescribed point, regardless of how many light rows are used.</p>
+<p>The probability of any conflict is at most</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>X</mi><mo>+</mo><mi mathvariant="normal">Ω</mi></mrow><mrow><mi>D</mi><mi>E</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>D</mi></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>g</mi><mi>i</mi></msub><mo>+</mo><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mi>g</mi><mi>Q</mi></mrow><mi>f</mi></mfrac><mo>+</mo><mi>M</mi><munder><mo>∑</mo><mrow><mi>x</mi><mo>∈</mo><mi>R</mi></mrow></munder><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mfrac><mi>g</mi><msup><mi>f</mi><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{X+\Omega}{DE}
++\frac1{D}\left(\frac{\sum_{i\in S}g_i+|S|gQ}{f}
++M\sum_{x\in R}B(x)\right)+\binom{|S|}{2}\frac{g}{f^2}.
+</annotation></semantics></math></p>
+<p>Indeed each heavy candidate has selection probability at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mi>/</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">\rho/D</annotation></semantics></math>, each distinct pair at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ρ</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\rho^2/(DE)</annotation></semantics></math>, including zero for a common part. Condition on the heavy choices. Heavy-heavy conflicts cost <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> after scaling. Witness rows avoid their own witnesses and the remaining conflicts with heavy choices and other witness rows are covered by the selected pair costs. A row in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> against heavy choices uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>i</mi></msub><annotation encoding="application/x-tex">g_i</annotation></semantics></math>, and against witness rows uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>/</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">g/f</annotation></semantics></math> times the selected witness weights. Their expected total is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>/</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">Q/D</annotation></semantics></math>, or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>/</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">M/D</annotation></semantics></math> for a fixed index, the latter paying for the residual contacts. Two rows in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> cost at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>/</mi><msup><mi>f</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">g/f^2</annotation></semantics></math>. Unchanged pivots have no conflicts. The estimate never assumes independence after witness designation.</p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>R</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">j=|R|</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi><mo>,</mo><mi>Q</mi><mo>,</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">\Omega,Q,M</annotation></semantics></math> use the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>th estimate. Section 4 bounds the numerator <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>+</mo><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">X+\Omega</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>0</mn></msub><mo>+</mo><msub><mi>O</mi><mi>j</mi></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>Q</mi><mi>j</mi></msub><mi>/</mi><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">X_0+O_j+(1-Q_j/h)\tau</annotation></semantics></math>, whereas the contact sum is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>j</mi></msub><mo>−</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">G_j-\tau</annotation></semantics></math>. Whenever <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>Q</mi><mi>j</mi></msub><mi>/</mi><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mi>f</mi><mo>≤</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">(1-Q_j/h)f\le E</annotation></semantics></math>, the terms involving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> have nonpositive sum. This is the <a href="Cutoff298/CaseAOne.lean">balance step</a>.</p>
+<p><strong>One point.</strong> Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B(x)\le F(x)</annotation></semantics></math>. Put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>σ</mi></mrow><annotation encoding="application/x-tex">z=A(x)\ge\sigma</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mo>−</mo></msub><mo>−</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">b=1-p_- -\gamma</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>−</mo><mi>ξ</mi></mrow><annotation encoding="application/x-tex">c=1-a-\xi</annotation></semantics></math>. Contacts in other heavy parts are at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>+</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">z+\gamma</annotation></semantics></math>, and in light cliques at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>+</mo><mi>ξ</mi></mrow><annotation encoding="application/x-tex">z+\xi</annotation></semantics></math>, by deficiency and the thresholds. Before discards, the move bound gives mass at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> in every heavy list, and the size bound gives at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>−</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">b-z</annotation></semantics></math> in every part other than its own. Discarding removes mass at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mn>1</mn></msub><annotation encoding="application/x-tex">D_1</annotation></semantics></math> from <strong>two lists combined</strong>, since the lists are disjoint. Thus take</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>z</mi><mo>−</mo><msub><mi>D</mi><mn>1</mn></msub><mo>,</mo><mspace width="1.0em"></mspace><mi>E</mi><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>,</mo><mi>b</mi><mo>−</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>f</mi><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>,</mo><mi>c</mi><mo>−</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D=z-D_1,\quad E=\max(z,b-z),\qquad f=\max(w,c-z).
+</annotation></semantics></math></p>
+<p>The bound for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> uses the available list at its light support when present. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>Q</mi><mn>1</mn></msub><mo>&lt;</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">0&lt;Q_1&lt;h</annotation></semantics></math>, the difference <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>Q</mi><mn>1</mn></msub><mi>/</mi><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">E-(1-Q_1/h)f</annotation></semantics></math> is minimized at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">b/2</annotation></semantics></math>, where it is nonnegative. The resulting probability is bounded by</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mi>X</mi><mn>0</mn></msub><mo>+</mo><msub><mi>O</mi><mn>1</mn></msub></mrow><mrow><mi>D</mi><mi>E</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mn>1</mn></msub><mo>+</mo><msub><mi>Q</mi><mn>1</mn></msub><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>f</mi><mo>+</mo><msub><mi>M</mi><mn>1</mn></msub><mi>z</mi></mrow><mi>D</mi></mfrac><mo>&lt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{X_0+O_1}{DE}+
+\frac{(G_1+Q_1g)/f+M_1z}{D}&lt;1.
+</annotation></semantics></math></p>
+<p>Subtract one and multiply by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>. On each interval between the switches, the result is affine plus positive multiples of reciprocals of positive affine functions, hence convex. Check the four endpoints <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>,</mo><mi>b</mi><mi>/</mi><mn>2</mn><mo>,</mo><mi>c</mi><mo>−</mo><mi>w</mi><mo>,</mo><mn>1</mn><mo>+</mo><msub><mi>p</mi><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">\sigma,b/2,c-w,1+p_+</annotation></semantics></math> in that order. Since an independent choice of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r+1</annotation></semantics></math> is impossible, every deficient point has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mi>σ</mi></mrow><annotation encoding="application/x-tex">A(x)&lt;\sigma</annotation></semantics></math>.</p>
+<p><strong>Two points.</strong> The first step gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mi>σ</mi></mrow><annotation encoding="application/x-tex">F(x)&lt;\sigma</annotation></semantics></math> for each prescribed point. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>σ</mi><mo>−</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">B(x)\le\sigma-\theta</annotation></semantics></math>. Now each contact in another heavy part is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mo>*</mo></msub><annotation encoding="application/x-tex">H_*</annotation></semantics></math> and in a required light clique at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>+</mo><mi>ξ</mi></mrow><annotation encoding="application/x-tex">\sigma+\xi</annotation></semantics></math>. The combined mass bound in Section 5 and the common discard set give</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mo>−</mo></msub><mo>−</mo><mn>2</mn><msub><mi>H</mi><mo>*</mo></msub><mo>−</mo><msub><mi>D</mi><mn>2</mn></msub><mo>,</mo><mspace width="1.0em"></mspace><mi>E</mi><mo>=</mo><mn>1</mn><mo>−</mo><mn>2</mn><msub><mi>H</mi><mo>*</mo></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>f</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo>+</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D=1-p_- -2H_*-D_2,\quad E=1-2H_*,\qquad f=1-a-2(\sigma+\xi).
+</annotation></semantics></math></p>
+<p>Indeed each list starts with mass at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>p</mi><mo>−</mo></msub></mrow><annotation encoding="application/x-tex">1-p_-</annotation></semantics></math>, two start with at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><msub><mi>p</mi><mo>−</mo></msub></mrow><annotation encoding="application/x-tex">2-p_-</annotation></semantics></math> in total, and the two prescribed points cost at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>H</mi><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">2H_*</annotation></semantics></math> per list. The numerical checks give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>f</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>Q</mi><mn>2</mn></msub><mi>/</mi><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mi>f</mi><mo>≤</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">D&gt;0,\ f&gt;0,\ (1-Q_2/h)f\le E</annotation></semantics></math> and</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mi>X</mi><mn>0</mn></msub><mo>+</mo><msub><mi>O</mi><mn>2</mn></msub></mrow><mrow><mi>D</mi><mi>E</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mn>2</mn></msub><mo>+</mo><mn>2</mn><msub><mi>Q</mi><mn>2</mn></msub><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>f</mi><mo>+</mo><mn>2</mn><msub><mi>M</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo>−</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>D</mi></mfrac><mo>+</mo><mfrac><mi>g</mi><msup><mi>f</mi><mn>2</mn></msup></mfrac><mo>&lt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{X_0+O_2}{DE}+
+\frac{(G_2+2Q_2g)/f+2M_2(\sigma-\theta)}{D}+
+\frac{g}{f^2}&lt;1.
+</annotation></semantics></math></p>
+<p>Across all twelve cases, the largest of the four one-point endpoint values is below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.996</mn><annotation encoding="application/x-tex">0.996</annotation></semantics></math>, and the largest two-point value is below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.997</mn><annotation encoding="application/x-tex">0.997</annotation></semantics></math>. With the same parameters, replacing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>M</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo>−</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2M_2(\sigma-\theta)</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>M</mi><mn>2</mn></msub><mi>σ</mi></mrow><annotation encoding="application/x-tex">2M_2\sigma</annotation></semantics></math> makes the displayed bound exceed one in every case. <a href="audit/Endpoints.lean">Endpoint calculations</a> check both expressions. The <a href="verify.py">rational check</a> reduces each logarithm to arguments in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1,2]</annotation></semantics></math> by dividing out powers of two. It bounds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">\log x</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>63</mn></msubsup><msup><mi>t</mi><mrow><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2\sum_{j=0}^{63}t^{2j+1}/(2j+1)</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t=(x-1)/(x+1)</annotation></semantics></math> and a tail of at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>t</mi><mn>129</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>129</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2t^{129}/(129(1-t^2))</annotation></semantics></math>. The <a href="Cutoff298/CaseANumeric.lean">Lean calculations</a> use the first 20 terms of the exponential series and prove the inequalities directly.</p>
+<p>A nonadjacent pair as prescribed would therefore give an independent set of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r+1</annotation></semantics></math>. Thus two deficient vertices in a primary row must be adjacent. Every missing pair in a primary row has a nondeficient endpoint. Charge it there. Each endpoint pays at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\rho F(x)</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mo>≤</mo><mi>ρ</mi><msub><mo>∑</mo><mi>x</mi></msub><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">W_0\le\rho\sum_x F(x)</annotation></semantics></math>, contradicting Section 5.</p>
+</article>
+<article id="partition"><h1 id="partition-a-deterministic-pair-penalty-lemma">A deterministic pair-penalty lemma</h1>
+<p>This replaces the random-priority step in <a href="https://github.com/1337isnot1337/solved-conjectures/blob/600008a40f9d618cc0627f9271f0be5ce72ed2e6/research/bounty-continuation-2026-11-21/erdos617/penalized-partition.md">Davis and Astra’s partition argument</a>. The Lean proof ends at <a href="Cutoff298/CaseAReinsert.lean">Model.penalized</a>.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> be a finite simple graph on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>. Give each vertex mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ρ</mi><mo>≤</mo><mn>.001</mn></mrow><annotation encoding="application/x-tex">0&lt;\rho\le .001</annotation></semantics></math> and each unordered pair a symmetric nonnegative cost <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ω</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><annotation encoding="application/x-tex">\omega_{xy}</annotation></semantics></math> with diagonal zero. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\omega(I)</annotation></semantics></math> for the sum over unordered pairs in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>ρ</mi><mn>2</mn></msup><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Omega(I)=\rho^2\omega(I)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ρ</mi><mo stretchy="false" form="prefix">|</mo><mi>I</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">u(I)=\rho|I|</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">W(I)</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ρ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\rho^2</annotation></semantics></math> times the number of internal nonedges and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Phi(I)=2u(I)-u(I)^2+2W(I)</annotation></semantics></math>.</p>
+<p>Use one of the following choices of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>ϵ</mi><mo>,</mo><mi>t</mi><mo>,</mo><msub><mi>s</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(A,B,\epsilon,t,s_0)</annotation></semantics></math> throughout. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> multiplies the ordered pair sum, so the main proof uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>2</mn><mi>A</mi></mrow><annotation encoding="application/x-tex">P=2A</annotation></semantics></math>.</p>
+<ul>
+<li>Cases A–F use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>5.5</mn><mo>,</mo><mn>4.4</mn><mo>,</mo><mn>.04</mn><mo>,</mo><mn>.95</mn><mo>,</mo><mn>.8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5.5,4.4,.04,.95,.8)</annotation></semantics></math>.</li>
+<li>Cases G–H use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>5.7</mn><mo>,</mo><mn>4.4</mn><mo>,</mo><mn>.05</mn><mo>,</mo><mn>.949</mn><mo>,</mo><mn>.776</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5.7,4.4,.05,.949,.776)</annotation></semantics></math>.</li>
+<li>Cases I–L use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo>,</mo><mn>4.5</mn><mo>,</mo><mn>.0625</mn><mo>,</mo><mn>.929</mn><mo>,</mo><mn>.75</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(6,4.5,.0625,.929,.75)</annotation></semantics></math>.</li>
+</ul>
+<p><strong>Lemma.</strong> Suppose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>I</mi><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">|I|-\omega(I)\le k</annotation></semantics></math> for every independent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>. Then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>4</mn><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">\Phi(Y)-4\Omega(Y)\le k</annotation></semantics></math>. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> is a positive integer, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>k</mi><mo>+</mo><mn>.04</mn></mrow><annotation encoding="application/x-tex">u(Y)\le k+.04</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><mi>A</mi><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>k</mi><mo>−</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">\Phi(Y)-2A\Omega(Y)\ge k-\delta</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>≤</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\delta\le \epsilon</annotation></semantics></math>, there is a partition into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> nonempty parts with</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>S</mi></munder><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mo>≤</mo><mi>δ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_S\big[(1-u(S))^2+2W(S)\big]\le\delta .
+</annotation></semantics></math></p>
+<h2 id="partition-residual-problem">Residual problem</h2>
+<p>On the remaining set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>x</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h_x\ge0</annotation></semantics></math> and assume</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>I</mi><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><munder><mo>∑</mo><mrow><mi>x</mi><mo>∈</mo><mi>I</mi></mrow></munder><msub><mi>h</mi><mi>x</mi></msub><mo>≤</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">
+|I|-\omega(I)-\sum_{x\in I}h_x\le K
+</annotation></semantics></math></p>
+<p>for every independent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>⊆</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">I\subseteq U</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>x</mi></msub><mo>=</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo stretchy="false" form="postfix">]</mo><mo>∩</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D_x=u(N[x]\cap U)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>x</mi></msub><mo>=</mo><mi>ρ</mi><msub><mo>∑</mo><mrow><mi>y</mi><mo>∈</mo><mi>U</mi></mrow></msub><msub><mi>ω</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">w_x=\rho\sum_{y\in U}\omega_{xy}</annotation></semantics></math>, and</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>,</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><mi>A</mi><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>B</mi><mi>ρ</mi><munder><mo>∑</mo><mrow><mi>x</mi><mo>∈</mo><mi>U</mi></mrow></munder><msub><mi>h</mi><mi>x</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P_{A,B}(U,h)=\Phi(U)-2A\Omega(U)-B\rho\sum_{x\in U}h_x .
+</annotation></semantics></math></p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> is the coefficient on the <strong>ordered</strong> pair sum. Deleting a vertex <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> increases <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msub><mi>D</mi><mi>x</mi></msub><mo>−</mo><mn>2</mn><mo>−</mo><mi>ρ</mi><mo>+</mo><mn>2</mn><mi>A</mi><msub><mi>w</mi><mi>x</mi></msub><mo>+</mo><mi>B</mi><msub><mi>h</mi><mi>x</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\rho(2D_x-2-\rho+2Aw_x+Bh_x)</annotation></semantics></math> and preserves the cap <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>.</p>
+<p>Alternatively take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> minimizing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>D</mi><mi>x</mi></msub><mo>+</mo><mi>A</mi><msub><mi>w</mi><mi>x</mi></msub><mo>+</mo><mi>B</mi><msub><mi>h</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">2D_x+Aw_x+Bh_x</annotation></semantics></math>, put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>N</mi><mo stretchy="false" form="prefix">[</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo>∩</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">S=N[v]\cap U</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s=u(S)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mo>′</mo></msup><mo>=</mo><mi>U</mi><mo>\</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">U&#39;=U\setminus S</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>h</mi><mi>y</mi><mo>′</mo></msubsup><mo>=</mo><msub><mi>h</mi><mi>y</mi></msub><mo>+</mo><msub><mi>ω</mi><mrow><mi>v</mi><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">h&#39;_y=h_y+\omega_{vy}</annotation></semantics></math>. The new cap is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>−</mo><mn>1</mn><mo>+</mo><msub><mi>h</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">K-1+h_v</annotation></semantics></math> by adjoining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> to each residual independent set. Put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>w</mi><mi>v</mi><mo>′</mo></msubsup><mo>=</mo><mi>ρ</mi><msub><mo>∑</mo><mrow><mi>y</mi><mo>∈</mo><msup><mi>U</mi><mo>′</mo></msup></mrow></msub><msub><mi>ω</mi><mrow><mi>v</mi><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">w&#39;_v=\rho\sum_{y\in U&#39;}\omega_{vy}</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B(S)=(1-s)^2+2W(S)</annotation></semantics></math>. Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>,</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>P</mi><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>U</mi><mo>′</mo></msup><mo>,</mo><msup><mi>h</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>1</mn><mo>−</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>−</mo><mi>A</mi><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><msubsup><mi>w</mi><mi>v</mi><mo>′</mo></msubsup><mo>−</mo><mi>A</mi><mi>s</mi><msub><mi>w</mi><mi>v</mi></msub><mo>−</mo><mi>B</mi><mi>s</mi><msub><mi>h</mi><mi>v</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P_{A,B}(U,h)-P_{A,B}(U&#39;,h&#39;)
+\le 1-B(S)+(B-A\rho)w&#39;_v-Asw_v-Bsh_v.
+</annotation></semantics></math></p>
+<p>Indeed the difference of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math> terms is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>s</mi><mo>+</mo><msup><mi>s</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><mi>ρ</mi><msub><mo>∑</mo><mrow><mi>x</mi><mo>∈</mo><mi>S</mi></mrow></msub><msub><mi>D</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">2s+s^2-2W(S)-2\rho\sum_{x\in S}D_x</annotation></semantics></math>. In the decrease of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">2\Omega</annotation></semantics></math> count <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><msub><mo>∑</mo><mrow><mi>x</mi><mo>∈</mo><mi>S</mi></mrow></msub><msub><mi>w</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">\rho\sum_{x\in S}w_x</annotation></semantics></math> <strong>and</strong> the reverse incidences from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mo>′</mo></msup><annotation encoding="application/x-tex">U&#39;</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>, of mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><msubsup><mi>w</mi><mi>v</mi><mo>′</mo></msubsup></mrow><annotation encoding="application/x-tex">\rho w&#39;_v</annotation></semantics></math>. The vertex penalties decrease by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><msub><mo>∑</mo><mrow><mi>x</mi><mo>∈</mo><mi>S</mi></mrow></msub><msub><mi>h</mi><mi>x</mi></msub><mo>−</mo><msubsup><mi>w</mi><mi>v</mi><mo>′</mo></msubsup></mrow><annotation encoding="application/x-tex">\rho\sum_{x\in S}h_x-w&#39;_v</annotation></semantics></math>. Apply minimality on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.</p>
+<h2 id="partition-the-cap-implies-a-potential-bound">The cap implies a potential bound</h2>
+<p>Induct on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|U|</annotation></semantics></math> to show <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mn>2</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>≤</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">P_{2,2}\le K</annotation></semantics></math>. The empty case follows from the cap on the empty set. Choose the minimizing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,2)</annotation></semantics></math>. If deleting it increases the potential or leaves it unchanged, use induction. Otherwise <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>w</mi><mi>v</mi></msub><mo>+</mo><msub><mi>h</mi><mi>v</mi></msub><mo>≤</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>+</mo><mi>ρ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">2w_v+h_v\le1-s+\rho/2</annotation></semantics></math>. Use the neighborhood step. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≥</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">s\ge\rho</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>w</mi><mi>v</mi><mo>′</mo></msubsup><mo>≤</mo><msub><mi>w</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">w&#39;_v\le w_v</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>2</mn><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><msubsup><mi>w</mi><mi>v</mi><mo>′</mo></msubsup><mo>−</mo><mn>2</mn><mi>s</mi><msub><mi>w</mi><mi>v</mi></msub><mo>−</mo><mn>2</mn><mi>s</mi><msub><mi>h</mi><mi>v</mi></msub><mo>+</mo><msub><mi>h</mi><mi>v</mi></msub><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msub><mi>w</mi><mi>v</mi></msub><mo>+</mo><msub><mi>h</mi><mi>v</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(2-2\rho)w&#39;_v-2sw_v-2sh_v+h_v
+\le(1-s-\rho)(2w_v+h_v)\le(1-s)^2.
+</annotation></semantics></math></p>
+<p>The last inequality is immediate if the first factor is negative. Otherwise use the preceding bound on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>w</mi><mi>v</mi></msub><mo>+</mo><msub><mi>h</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">2w_v+h_v</annotation></semantics></math>. The decrease is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>h</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">1-h_v</annotation></semantics></math>, as needed. Initially <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h=0</annotation></semantics></math>, which proves the first conclusion.</p>
+<h2 id="partition-extracting-the-parts">Extracting the parts</h2>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msub><mi>P</mi><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow></msub></mrow><annotation encoding="application/x-tex">P=P_{A,B}</annotation></semantics></math>. Keep a remaining part count <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math> and a nonnegative accumulated cost <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mi>l</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">K=l+b</annotation></semantics></math> and</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>+</mo><mn>2</mn><mi>b</mi><mo>−</mo><mi>ϵ</mi><mo>≤</mo><mi>P</mi><mo>≤</mo><msub><mi>P</mi><mrow><mn>2</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>≤</mo><mi>l</mi><mo>+</mo><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+l+2b-\epsilon\le P\le P_{2,2}\le l+b.
+</annotation></semantics></math></p>
+<p>Initially <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>=</mo><mi>k</mi><mo>,</mo><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">l=k,b=0</annotation></semantics></math>. In particular <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≤</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">b\le\epsilon</annotation></semantics></math>. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> is empty then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">l=0</annotation></semantics></math>. Otherwise take a minimizing vertex <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> as above. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>w</mi><mi>v</mi></msub><mo>+</mo><msub><mi>h</mi><mi>v</mi></msub><mo>≥</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">2w_v+h_v\ge t</annotation></semantics></math>, discard <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> for later. This increases <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> by at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mi>t</mi><mo>−</mo><mn>2</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>2.17</mn><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho(Bt-2-\rho)\ge2.17\rho</annotation></semantics></math> since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≥</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\ge B</annotation></semantics></math>. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">l=0</annotation></semantics></math>, the singleton cap gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>v</mi></msub><mo>≥</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo>≥</mo><mn>1</mn><mo>−</mo><mi>ϵ</mi><mo>&gt;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">h_v\ge1-b\ge1-\epsilon&gt;t</annotation></semantics></math>, so this case applies.</p>
+<p>Otherwise use the neighborhood step. Replacing the residual potential by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mn>2</mn><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>U</mi><mo>′</mo></msup><mo>,</mo><msup><mi>h</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_{2,2}(U&#39;,h&#39;)</annotation></semantics></math> recovers at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><msubsup><mi>w</mi><mi>v</mi><mo>′</mo></msubsup></mrow><annotation encoding="application/x-tex">(B-2)w&#39;_v</annotation></semantics></math> from the vertex penalties. Using the new cap and the invariant gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>≤</mo><mi>ϵ</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>A</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>w</mi><mi>v</mi></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>B</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>h</mi><mi>v</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(1-s)^2\le\epsilon+(2-As)w_v+(1-Bs)h_v.
+</annotation></semantics></math></p>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≤</mo><mn>2</mn><mi>/</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">s\le2/A</annotation></semantics></math> the right side is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>+</mo><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>A</mi><mi>s</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\epsilon+t(1-As/2)</annotation></semantics></math>, strictly too small since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>+</mo><mi>t</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\epsilon+t&lt;1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>A</mi><mi>/</mi><mn>2</mn><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">tA/2\ge2</annotation></semantics></math>. For larger <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> the coefficients are nonpositive, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≥</mo><mn>1</mn><mo>−</mo><msqrt><mi>ϵ</mi></msqrt><mo>≥</mo><msub><mi>s</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">s\ge1-\sqrt{\epsilon}\ge s_0</annotation></semantics></math>. Now <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>s</mi><mn>0</mn></msub><mo>≥</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">As_0\ge B</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>s</mi><mn>0</mn></msub><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">Bs_0\ge2</annotation></semantics></math>. The original neighborhood estimate gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>,</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>U</mi><mo>′</mo></msup><mo>,</mo><msup><mi>h</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>1</mn><mo>−</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><msub><mi>h</mi><mi>v</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(U,h)-P(U&#39;,h&#39;)\le 1-B(S)-2h_v.
+</annotation></semantics></math></p>
+<p>Record <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> and replace <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(l,b)</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>b</mi><mo>+</mo><msub><mi>h</mi><mi>v</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(l-1,b+h_v)</annotation></semantics></math>. This preserves the invariant and decreases the slack <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>+</mo><mi>b</mi><mo>−</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">l+b-P</annotation></semantics></math> by at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B(S)</annotation></semantics></math>. The slack starts at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math> and stays nonnegative. Hence the recorded parts plus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.17</mn><mi>ρ</mi></mrow><annotation encoding="application/x-tex">2.17\rho</annotation></semantics></math> per discarded vertex cost at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>.</p>
+<p>Reinsert each discarded vertex into a currently smallest part. Its mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> before insertion is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>.04</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>k</mi><mo>≤</mo><mn>1.04</mn></mrow><annotation encoding="application/x-tex">(k+.04)/k\le1.04</annotation></semantics></math>. Even if every new pair is missing, the cost increases by at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>s</mi><mo>−</mo><mn>2</mn><mo>+</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>2.161</mn><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho(4s-2+\rho)\le2.161\rho</annotation></semantics></math>. The available credit suffices.</p>
+</article></body></html>

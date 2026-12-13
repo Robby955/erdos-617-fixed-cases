@@ -1,0 +1,33 @@
+SHA256 640e55ed24d24c5a0b24121f144044bd382de2f0cc0377dd0f3cb7c1888d1409
+Axiom declarations: ['Classical.choice', 'Quot.sound', 'propext']
+Check617.uniform literal values ['1', '2', '2980000']
+Check617.uniform constants in statement ['And', 'Eq', 'Exists', 'Fin', 'Fin.fintype', 'Finset', 'Finset.card', 'Finset.decidableMem', 'Finset.filter', 'Finset.image', 'Finset.instSetLike', 'Finset.univ', 'HAdd.hAdd', 'HPow.hPow', 'HSub.hSub', 'LE.le', 'Membership.mem', 'Monoid.toNPow', 'NPow.toPow', 'Nat', 'Nat.decidableForallFin', 'Nat.instMonoid', 'Not', 'OfNat.ofNat', 'SetLike.instMembership', 'Subtype', 'Subtype.fintype', 'Subtype.val', 'Sym2', 'Sym2.IsDiag', 'Sym2.IsDiag.decidablePred', 'Sym2.Mem.decidable', 'Sym2.instFintype', 'Sym2.instSetLike', 'forall_prop_decidable', 'instAddNat', 'instDecidableEqFin', 'instDecidableNot', 'instHAdd', 'instHPow', 'instHSub', 'instLENat', 'instOfNatNat', 'instSubNat']
+Check617.uniform 247 shared proof declarations found
+  A 439 reachable constants
+  B 439 reachable constants
+  C 439 reachable constants
+  D 439 reachable constants
+  E 439 reachable constants
+  F 439 reachable constants
+  G 439 reachable constants
+  H 439 reachable constants
+  I 439 reachable constants
+  J 439 reachable constants
+  K 439 reachable constants
+  L 439 reachable constants
+Check617.cutoff literal values ['1', '2', '2980000', '3']
+Check617.cutoff constants in statement ['And', 'Eq', 'Exists', 'Fin', 'Fin.decLt', 'Fin.fintype', 'Finset', 'Finset.card', 'Finset.decidableMem', 'Finset.filter', 'Finset.instSetLike', 'Finset.univ', 'HAdd.hAdd', 'HPow.hPow', 'HSub.hSub', 'IsLeast', 'LE.le', 'LT.lt', 'Membership.mem', 'Monoid.toNPow', 'NPow.toPow', 'Nat', 'Nat.decidableExistsFin', 'Nat.instMonoid', 'OfNat.ofNat', 'Prod', 'Prod.fst', 'Prod.mk', 'Prod.snd', 'Set.ofPred', 'SetLike.instMembership', 'Subtype', 'Subtype.mk', 'exists_prop_decidable', 'instAddNat', 'instDecidableAnd', 'instDecidableEqFin', 'instHAdd', 'instHPow', 'instHSub', 'instLENat', 'instLTFin', 'instOfNatNat', 'instSubNat']
+Check617.cutoff 247 shared proof declarations found
+  A 439 reachable constants
+  B 439 reachable constants
+  C 439 reachable constants
+  D 439 reachable constants
+  E 439 reachable constants
+  F 439 reachable constants
+  G 439 reachable constants
+  H 439 reachable constants
+  I 439 reachable constants
+  J 439 reachable constants
+  K 439 reachable constants
+  L 439 reachable constants
+TRACE_OK

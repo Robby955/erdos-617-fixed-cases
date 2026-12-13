@@ -1,0 +1,34 @@
+Linux (none) 7.0.14-linuxkit #1 SMP PREEMPT Sun Sep 20 16:14:09 UTC 2026 aarch64 GNU/Linux
+uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+bubblewrap 0.12.0
+b8322b26c3cd79d90d979b392d3c385447546c5ccccbcd9a6db982dbbfb36355  Challenge.ndjson
+640e55ed24d24c5a0b24121f144044bd382de2f0cc0377dd0f3cb7c1888d1409  Solution.ndjson
+2f2da2af679c37cb42774acb3aff961b3ed657182261b15d8d519bb69fa5e956  comparator.json
+Control. The unproved statement must fail.
+error: Illegal axiom detected: 'sorryAx'
+Control. A change to the uniform statement must fail.
+18fcdfdae649fe7d364744d53323935fe9bc06e63be0d0a29d7f2de74eafe344  Lower.ndjson
+error: Challenge and solution theorem statement do not match: 'Check617.uniform'
+Control. Changing just the bound on R must fail.
+c6c9ef4742ad8a9f53fb64111e6a43b6b8f1a69736f8f7d689a841c06f16c249  LowerR.ndjson
+error: Challenge and solution theorem statement do not match: 'Check617.cutoff'
+Comparing Check617.uniform and Check617.cutoff
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 23915 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 23918 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 23918 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+AUDIT_EXIT=0
+VM stopped normally

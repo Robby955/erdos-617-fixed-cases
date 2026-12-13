@@ -1,0 +1,54 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking Endpoints
+b448e1ce15f5c93f9f84bf59c1429f2b0ad98dde309d4d4421de474a83ebe47e  Endpoints.lean
+'Endpoints.caseA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoints.caseB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoints.caseC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoints.caseD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoints.caseE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoints.caseF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoints.caseG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoints.caseH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoints.caseI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoints.caseJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoints.caseK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoints.caseL' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Normalization
+fc101be047762da40ecfc3365b63228f245bcfdeb49acbc109590bb8bbd7d0ff  Normalization.lean
+'Normalization.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Normalization.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwoSets
+47d24863d35fb91aa9697a730e2dde38dd4901485420090299c9612f15352fcd  TwoSets.lean
+'TwoSets.sameThresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSets.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bridge
+81250b3bd59bafe9a51e740fbe5f30253bfd761a708a1f03fc178b1fab5dd69c  Bridge.lean
+'Independent617.remaining_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent617.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent617.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent617.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+0579d0c824aa1dd27759684e116621733565fd88c7eb2c818a1fcae77dc53729  Endpoints.ndjson
+Lean default kernel accepts the solution
+checked 15838 declarations
+Lean4Lean accepted Endpoints
+Nanoda accepted Endpoints
+Endpoints.ndjson: OK
+72e00d98d2992776e3ba8e2a102f8605b56507355ae4a836035729cf0b4262c3  Normalization.ndjson
+Lean default kernel accepts the solution
+checked 10161 declarations
+Lean4Lean accepted Normalization
+Nanoda accepted Normalization
+Normalization.ndjson: OK
+d58775b4a9d4c588ecd72bec7ff5dce12919bd2bf9fb76faa8d392f3b0d0af38  TwoSets.ndjson
+Lean default kernel accepts the solution
+checked 23944 declarations
+Lean4Lean accepted TwoSets
+Nanoda accepted TwoSets
+TwoSets.ndjson: OK
+42b43eadc95cfe899252fcd3f5db919cb106691b1213cf98dbec4e8e7aae9374  Bridge.ndjson
+Lean default kernel accepts the solution
+checked 23930 declarations
+Lean4Lean accepted Bridge
+Nanoda accepted Bridge
+Bridge.ndjson: OK
+AUDIT_REPLAY_OK

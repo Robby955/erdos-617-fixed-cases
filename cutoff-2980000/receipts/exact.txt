@@ -1,0 +1,50 @@
+Cutoff 2980000
+Pair penalty minus beta at most 0.035070435557825026
+One-point upper bound 0.9920843799028547 two-point upper bound 0.9944898461412882
+EXACT_OK
+Cutoff 2980000
+Pair penalty minus beta at most 0.035226047964481616
+One-point upper bound 0.9949787656792349 two-point upper bound 0.9957832642058193
+EXACT_OK
+Cutoff 2980000
+Pair penalty minus beta at most 0.03571764708610357
+One-point upper bound 0.9959274150505153 two-point upper bound 0.9963846817041265
+EXACT_OK
+Cutoff 2980000
+Pair penalty minus beta at most 0.03717652289707686
+One-point upper bound 0.9944048218223593 two-point upper bound 0.9952068779165729
+EXACT_OK
+Cutoff 2980000
+Pair penalty minus beta at most 0.03941989072990727
+One-point upper bound 0.9919572753662579 two-point upper bound 0.9925710991083675
+EXACT_OK
+Cutoff 2980000
+Pair penalty minus beta at most 0.039760549783321816
+One-point upper bound 0.8689041297030138 two-point upper bound 0.994284561508711
+EXACT_OK
+Cutoff 2980000
+Pair penalty minus beta at most 0.048878850893393624
+One-point upper bound 0.6572295967966406 two-point upper bound 0.99431168523815
+EXACT_OK
+Cutoff 2980000
+Pair penalty minus beta at most 0.049777224648589566
+One-point upper bound 0.5262082192964719 two-point upper bound 0.9940251548380186
+EXACT_OK
+Cutoff 2980000
+Pair penalty minus beta at most 0.05572006983673197
+One-point upper bound 0.5990829213105797 two-point upper bound 0.995784226226341
+EXACT_OK
+Cutoff 2980000
+Pair penalty minus beta at most 0.056339332582407774
+One-point upper bound 0.6803498249486197 two-point upper bound 0.9932195436808854
+EXACT_OK
+Cutoff 2980000
+Pair penalty minus beta at most 0.055387839531806066
+One-point upper bound 0.7740588566953114 two-point upper bound 0.9969907365213662
+EXACT_OK
+Cutoff 2980000
+Pair penalty minus beta at most 0.05361981411406565
+One-point upper bound 0.8780881214527054 two-point upper bound 0.9949718787780382
+EXACT_OK
+Required deficit if all tests fail 200057/200000
+SELECTOR_OK

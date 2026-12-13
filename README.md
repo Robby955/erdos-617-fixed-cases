@@ -1,6 +1,14 @@
 # The Erdős–Gyárfás balanced-coloring conjecture
 
-## An explicit cutoff for balanced colorings
+## A cutoff of 2,980,000 · 13 December 2026
+
+For every integer $r \ge 2{,}980{,}000$, every coloring of the edges of $`K_{r^2+1}`$ from a palette of $r$ colors has $r+1$ vertices whose edges use at most $r-1$ colors. This lowers the [previous upper bound](cutoff25/PROOF.md) from 25,000,000. The conjecture asks whether the same holds for every $r \ge 3$.
+
+The earlier proof used a single threshold for the pivot rows. The new proof uses twelve tests at nine thresholds. Each failed test limits how much deficit can remain in the light rows.
+
+[Written proof](cutoff-2980000/PROOF.md) · [Lean statements](cutoff-2980000/Solution.lean) · [Replay instructions](cutoff-2980000/README.md)
+
+## November manuscript
 
 **Robert Sneiderman and OpenAI GPT-6.2 Astra** · 27 November 2026
 
@@ -59,6 +67,8 @@ manifests, replay commands, and proof artifacts are included under
 [`r7-r8/`](r7-r8/) and [`r9/`](r9/).
 
 ## AI disclosure
+
+Robert Sneiderman used OpenAI Codex for the December cutoff arguments, Lean formalization, checks and writing.
 
 Robert Sneiderman directed the research. OpenAI GPT-6.2 Astra, an AI model used in Codex, contributed to the November proof search, drafting, exact checks and Lean proofs. Fable contributed fixed-row arguments and internal reviews. The July papers document their earlier model assistance separately. [Contribution statement](AI_DISCLOSURE.md)
 

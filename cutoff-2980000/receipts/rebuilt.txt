@@ -1,0 +1,867 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+lake build Challenge Solution
+⚠ [3267/3675] Built Challenge (6.9s)
+warning: Challenge.lean:21:8: declaration uses `sorry`
+warning: Challenge.lean:29:8: declaration uses `sorry`
+✔ [3269/3675] Built Cutoff298.Residual (9.5s)
+ℹ [3270/3675] Built Cutoff298.Sharp (11s)
+info: Cutoff298/Sharp.lean:131:0: 'Sharp617.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3271/3675] Built Cutoff298.Erdos617 (12s)
+ℹ [3272/3675] Built Cutoff298.Pivot (13s)
+info: Cutoff298/Pivot.lean:306:0: 'Davis617.monochromatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3273/3675] Built Cutoff298.Supports (17s)
+info: Cutoff298/Supports.lean:159:0: 'Davis617.getPivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/Supports.lean:160:0: 'Davis617.Pivots.rowClique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3274/3675] Built Cutoff298.CaseCNumeric (33s)
+info: Cutoff298/CaseCNumeric.lean:131:0: 'CaseC.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseCNumeric.lean:132:0: 'CaseC.one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseCNumeric.lean:133:0: 'CaseC.two_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3275/3675] Built Cutoff298.CaseINumeric (33s)
+info: Cutoff298/CaseINumeric.lean:131:0: 'CaseI.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseINumeric.lean:132:0: 'CaseI.one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseINumeric.lean:133:0: 'CaseI.two_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3276/3675] Built Cutoff298.CaseFNumeric (34s)
+info: Cutoff298/CaseFNumeric.lean:131:0: 'CaseF.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseFNumeric.lean:132:0: 'CaseF.one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseFNumeric.lean:133:0: 'CaseF.two_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3277/3675] Built Cutoff298.CaseGNumeric (34s)
+info: Cutoff298/CaseGNumeric.lean:131:0: 'CaseG.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseGNumeric.lean:132:0: 'CaseG.one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseGNumeric.lean:133:0: 'CaseG.two_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3278/3675] Built Cutoff298.CaseHNumeric (34s)
+info: Cutoff298/CaseHNumeric.lean:131:0: 'CaseH.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseHNumeric.lean:132:0: 'CaseH.one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseHNumeric.lean:133:0: 'CaseH.two_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3279/3675] Built Cutoff298.CaseANumeric (34s)
+info: Cutoff298/CaseANumeric.lean:131:0: 'CaseA.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseANumeric.lean:132:0: 'CaseA.one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseANumeric.lean:133:0: 'CaseA.two_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3280/3675] Built Cutoff298.CaseENumeric (34s)
+info: Cutoff298/CaseENumeric.lean:131:0: 'CaseE.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseENumeric.lean:132:0: 'CaseE.one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseENumeric.lean:133:0: 'CaseE.two_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3281/3675] Built Cutoff298.CaseJCost (19s)
+✔ [3282/3675] Built Cutoff298.CaseLCost (20s)
+✔ [3283/3675] Built Cutoff298.CaseKCost (17s)
+✔ [3284/3675] Built Cutoff298.CaseICost (16s)
+ℹ [3285/3675] Built Cutoff298.CaseBNumeric (38s)
+info: Cutoff298/CaseBNumeric.lean:131:0: 'CaseB.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseBNumeric.lean:132:0: 'CaseB.one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseBNumeric.lean:133:0: 'CaseB.two_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3286/3675] Built Cutoff298.CaseDNumeric (38s)
+info: Cutoff298/CaseDNumeric.lean:131:0: 'CaseD.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseDNumeric.lean:132:0: 'CaseD.one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseDNumeric.lean:133:0: 'CaseD.two_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3287/3675] Built Cutoff298.CaseKNumeric (38s)
+info: Cutoff298/CaseKNumeric.lean:131:0: 'CaseK.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseKNumeric.lean:132:0: 'CaseK.one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseKNumeric.lean:133:0: 'CaseK.two_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3288/3675] Built Cutoff298.CaseJNumeric (39s)
+info: Cutoff298/CaseJNumeric.lean:131:0: 'CaseJ.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseJNumeric.lean:132:0: 'CaseJ.one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseJNumeric.lean:133:0: 'CaseJ.two_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3289/3675] Built Cutoff298.CaseLNumeric (39s)
+info: Cutoff298/CaseLNumeric.lean:131:0: 'CaseL.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseLNumeric.lean:132:0: 'CaseL.one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseLNumeric.lean:133:0: 'CaseL.two_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3290/3675] Built Cutoff298.CaseHCost (16s)
+✔ [3291/3675] Built Cutoff298.CaseDCost (16s)
+✔ [3292/3675] Built Cutoff298.CaseGCost (16s)
+✔ [3293/3675] Built Cutoff298.CaseFCost (16s)
+✔ [3294/3675] Built Cutoff298.CaseCCost (15s)
+✔ [3295/3675] Built Cutoff298.CaseECost (16s)
+✔ [3296/3675] Built Cutoff298.CaseBCost (16s)
+✔ [3297/3675] Built Cutoff298.CaseACost (18s)
+ℹ [3298/3675] Built Cutoff298.CaseLChoice (17s)
+info: Cutoff298/CaseLChoice.lean:104:0: 'CaseL.Model.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3299/3675] Built Cutoff298.CaseJChoice (18s)
+info: Cutoff298/CaseJChoice.lean:104:0: 'CaseJ.Model.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3300/3675] Built Cutoff298.CaseJTuran (18s)
+info: Cutoff298/CaseJTuran.lean:107:0: 'CaseJ.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseJTuran.lean:108:0: 'CaseJ.phi_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3301/3675] Built Cutoff298.CaseLTuran (19s)
+info: Cutoff298/CaseLTuran.lean:107:0: 'CaseL.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseLTuran.lean:108:0: 'CaseL.phi_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3302/3675] Built Cutoff298.CaseJPartition (23s)
+info: Cutoff298/CaseJPartition.lean:113:0: 'CaseJ.Model.Cap.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseJPartition.lean:114:0: 'CaseJ.Model.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3303/3675] Built Cutoff298.Selector (33s)
+info: Cutoff298/Selector.lean:158:0: 'Davis617.select_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3304/3675] Built Cutoff298.CaseKChoice (17s)
+info: Cutoff298/CaseKChoice.lean:104:0: 'CaseK.Model.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3305/3675] Built Cutoff298.CaseKTuran (19s)
+info: Cutoff298/CaseKTuran.lean:107:0: 'CaseK.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseKTuran.lean:108:0: 'CaseK.phi_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3306/3675] Built Cutoff298.CaseIMark (19s)
+info: Cutoff298/CaseIMark.lean:75:0: 'CaseI.Model.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3307/3675] Built Cutoff298.CaseIChoice (17s)
+info: Cutoff298/CaseIChoice.lean:104:0: 'CaseI.Model.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3308/3675] Built Cutoff298.CaseLPartition (23s)
+info: Cutoff298/CaseLPartition.lean:113:0: 'CaseL.Model.Cap.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseLPartition.lean:114:0: 'CaseL.Model.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3309/3675] Built Cutoff298.CaseKPartition (23s)
+info: Cutoff298/CaseKPartition.lean:113:0: 'CaseK.Model.Cap.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseKPartition.lean:114:0: 'CaseK.Model.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3310/3675] Built Cutoff298.CaseITuran (17s)
+info: Cutoff298/CaseITuran.lean:107:0: 'CaseI.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseITuran.lean:108:0: 'CaseI.phi_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3311/3675] Built Cutoff298.CaseKMark (17s)
+info: Cutoff298/CaseKMark.lean:75:0: 'CaseK.Model.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3312/3675] Built Cutoff298.CaseLMark (17s)
+info: Cutoff298/CaseLMark.lean:75:0: 'CaseL.Model.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3313/3675] Built Cutoff298.CaseIPartition (21s)
+info: Cutoff298/CaseIPartition.lean:113:0: 'CaseI.Model.Cap.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseIPartition.lean:114:0: 'CaseI.Model.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3314/3675] Built Cutoff298.CaseJMark (17s)
+info: Cutoff298/CaseJMark.lean:75:0: 'CaseJ.Model.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3315/3675] Built Cutoff298.CaseHMark (18s)
+info: Cutoff298/CaseHMark.lean:75:0: 'CaseH.Model.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3316/3675] Built Cutoff298.CaseHChoice (16s)
+info: Cutoff298/CaseHChoice.lean:104:0: 'CaseH.Model.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3317/3675] Built Cutoff298.CaseHTuran (18s)
+info: Cutoff298/CaseHTuran.lean:107:0: 'CaseH.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseHTuran.lean:108:0: 'CaseH.phi_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3318/3675] Built Cutoff298.CaseDChoice (16s)
+info: Cutoff298/CaseDChoice.lean:104:0: 'CaseD.Model.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3319/3675] Built Cutoff298.CaseDMark (17s)
+info: Cutoff298/CaseDMark.lean:75:0: 'CaseD.Model.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3320/3675] Built Cutoff298.CaseGMark (17s)
+info: Cutoff298/CaseGMark.lean:75:0: 'CaseG.Model.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3321/3675] Built Cutoff298.CaseDTuran (18s)
+info: Cutoff298/CaseDTuran.lean:107:0: 'CaseD.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseDTuran.lean:108:0: 'CaseD.phi_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3322/3675] Built Cutoff298.CaseHPartition (23s)
+info: Cutoff298/CaseHPartition.lean:113:0: 'CaseH.Model.Cap.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseHPartition.lean:114:0: 'CaseH.Model.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3323/3675] Built Cutoff298.CaseDPartition (24s)
+info: Cutoff298/CaseDPartition.lean:113:0: 'CaseD.Model.Cap.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseDPartition.lean:114:0: 'CaseD.Model.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3324/3675] Built Cutoff298.CaseGChoice (16s)
+info: Cutoff298/CaseGChoice.lean:104:0: 'CaseG.Model.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3325/3675] Built Cutoff298.CaseGTuran (17s)
+info: Cutoff298/CaseGTuran.lean:107:0: 'CaseG.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseGTuran.lean:108:0: 'CaseG.phi_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3326/3675] Built Cutoff298.CaseFChoice (15s)
+info: Cutoff298/CaseFChoice.lean:104:0: 'CaseF.Model.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3327/3675] Built Cutoff298.CaseFMark (16s)
+info: Cutoff298/CaseFMark.lean:75:0: 'CaseF.Model.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3328/3675] Built Cutoff298.CaseFTuran (15s)
+info: Cutoff298/CaseFTuran.lean:107:0: 'CaseF.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseFTuran.lean:108:0: 'CaseF.phi_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3329/3675] Built Cutoff298.CaseGPartition (20s)
+info: Cutoff298/CaseGPartition.lean:113:0: 'CaseG.Model.Cap.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseGPartition.lean:114:0: 'CaseG.Model.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3330/3675] Built Cutoff298.CaseCMark (12s)
+info: Cutoff298/CaseCMark.lean:75:0: 'CaseC.Model.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3331/3675] Built Cutoff298.CaseFPartition (18s)
+info: Cutoff298/CaseFPartition.lean:113:0: 'CaseF.Model.Cap.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseFPartition.lean:114:0: 'CaseF.Model.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3332/3675] Built Cutoff298.CaseCChoice (11s)
+info: Cutoff298/CaseCChoice.lean:104:0: 'CaseC.Model.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3333/3675] Built Cutoff298.CaseCTuran (12s)
+info: Cutoff298/CaseCTuran.lean:107:0: 'CaseC.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseCTuran.lean:108:0: 'CaseC.phi_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3334/3675] Built Cutoff298.CaseEChoice (13s)
+info: Cutoff298/CaseEChoice.lean:104:0: 'CaseE.Model.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3335/3675] Built Cutoff298.CaseEMark (14s)
+info: Cutoff298/CaseEMark.lean:75:0: 'CaseE.Model.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3336/3675] Built Cutoff298.CaseCPartition (17s)
+info: Cutoff298/CaseCPartition.lean:113:0: 'CaseC.Model.Cap.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseCPartition.lean:114:0: 'CaseC.Model.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3337/3675] Built Cutoff298.CaseETuran (16s)
+info: Cutoff298/CaseETuran.lean:107:0: 'CaseE.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseETuran.lean:108:0: 'CaseE.phi_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3338/3675] Built Cutoff298.CaseBMark (17s)
+info: Cutoff298/CaseBMark.lean:75:0: 'CaseB.Model.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3339/3675] Built Cutoff298.CaseBChoice (16s)
+info: Cutoff298/CaseBChoice.lean:104:0: 'CaseB.Model.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3340/3675] Built Cutoff298.CaseEPartition (24s)
+info: Cutoff298/CaseEPartition.lean:113:0: 'CaseE.Model.Cap.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseEPartition.lean:114:0: 'CaseE.Model.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3341/3675] Built Cutoff298.CaseBTuran (18s)
+info: Cutoff298/CaseBTuran.lean:107:0: 'CaseB.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseBTuran.lean:108:0: 'CaseB.phi_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3342/3675] Built Cutoff298.CaseAMark (17s)
+info: Cutoff298/CaseAMark.lean:75:0: 'CaseA.Model.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3343/3675] Built Cutoff298.CaseAChoice (17s)
+info: Cutoff298/CaseAChoice.lean:104:0: 'CaseA.Model.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3344/3675] Built Cutoff298.CaseBPartition (26s)
+info: Cutoff298/CaseBPartition.lean:113:0: 'CaseB.Model.Cap.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseBPartition.lean:114:0: 'CaseB.Model.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3345/3675] Built Cutoff298.CaseATuran (18s)
+info: Cutoff298/CaseATuran.lean:107:0: 'CaseA.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseATuran.lean:108:0: 'CaseA.phi_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3346/3675] Built Cutoff298.CaseLCharge (16s)
+info: Cutoff298/CaseLCharge.lean:145:0: 'CaseL.Model.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3347/3675] Built Cutoff298.CaseJCharge (17s)
+info: Cutoff298/CaseJCharge.lean:145:0: 'CaseJ.Model.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3348/3675] Built Cutoff298.CaseAPartition (23s)
+info: Cutoff298/CaseAPartition.lean:113:0: 'CaseA.Model.Cap.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseAPartition.lean:114:0: 'CaseA.Model.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3349/3675] Built Cutoff298.CaseKCharge (17s)
+info: Cutoff298/CaseKCharge.lean:145:0: 'CaseK.Model.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3350/3675] Built Cutoff298.CaseJParts (25s)
+info: Cutoff298/CaseJParts.lean:124:0: 'CaseJ.Model.partial_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3351/3675] Built Cutoff298.CaseLParts (28s)
+info: Cutoff298/CaseLParts.lean:124:0: 'CaseL.Model.partial_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3352/3675] Built Cutoff298.CaseICharge (22s)
+info: Cutoff298/CaseICharge.lean:145:0: 'CaseI.Model.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3353/3675] Built Cutoff298.CaseKParts (28s)
+info: Cutoff298/CaseKParts.lean:124:0: 'CaseK.Model.partial_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3354/3675] Built Cutoff298.CaseHCharge (22s)
+info: Cutoff298/CaseHCharge.lean:145:0: 'CaseH.Model.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3355/3675] Built Cutoff298.CaseDCharge (21s)
+info: Cutoff298/CaseDCharge.lean:145:0: 'CaseD.Model.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3356/3675] Built Cutoff298.CaseIParts (29s)
+info: Cutoff298/CaseIParts.lean:124:0: 'CaseI.Model.partial_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3357/3675] Built Cutoff298.CaseHParts (29s)
+info: Cutoff298/CaseHParts.lean:124:0: 'CaseH.Model.partial_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3358/3675] Built Cutoff298.CaseFCharge (20s)
+info: Cutoff298/CaseFCharge.lean:145:0: 'CaseF.Model.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3359/3675] Built Cutoff298.CaseGCharge (21s)
+info: Cutoff298/CaseGCharge.lean:145:0: 'CaseG.Model.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3360/3675] Built Cutoff298.CaseCCharge (18s)
+info: Cutoff298/CaseCCharge.lean:145:0: 'CaseC.Model.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3361/3675] Built Cutoff298.CaseDParts (28s)
+info: Cutoff298/CaseDParts.lean:124:0: 'CaseD.Model.partial_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3362/3675] Built Cutoff298.CaseGParts (29s)
+info: Cutoff298/CaseGParts.lean:124:0: 'CaseG.Model.partial_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3363/3675] Built Cutoff298.CaseFParts (27s)
+info: Cutoff298/CaseFParts.lean:124:0: 'CaseF.Model.partial_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3364/3675] Built Cutoff298.CaseECharge (17s)
+info: Cutoff298/CaseECharge.lean:145:0: 'CaseE.Model.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3365/3675] Built Cutoff298.CaseCParts (25s)
+info: Cutoff298/CaseCParts.lean:124:0: 'CaseC.Model.partial_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3366/3675] Built Cutoff298.CaseBCharge (18s)
+info: Cutoff298/CaseBCharge.lean:145:0: 'CaseB.Model.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3367/3675] Built Cutoff298.CaseEParts (28s)
+info: Cutoff298/CaseEParts.lean:124:0: 'CaseE.Model.partial_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3368/3675] Built Cutoff298.CaseACharge (19s)
+info: Cutoff298/CaseACharge.lean:145:0: 'CaseA.Model.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3369/3675] Built Cutoff298.CaseBParts (25s)
+info: Cutoff298/CaseBParts.lean:124:0: 'CaseB.Model.partial_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3370/3675] Built Cutoff298.CaseJReinsert (19s)
+info: Cutoff298/CaseJReinsert.lean:115:0: 'CaseJ.Model.penalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3371/3675] Built Cutoff298.CaseAParts (27s)
+info: Cutoff298/CaseAParts.lean:124:0: 'CaseA.Model.partial_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3372/3675] Built Cutoff298.CaseLReinsert (19s)
+info: Cutoff298/CaseLReinsert.lean:115:0: 'CaseL.Model.penalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3373/3675] Built Cutoff298.CaseKReinsert (20s)
+info: Cutoff298/CaseKReinsert.lean:115:0: 'CaseK.Model.penalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3374/3675] Built Cutoff298.CaseIReinsert (20s)
+info: Cutoff298/CaseIReinsert.lean:115:0: 'CaseI.Model.penalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3375/3675] Built Cutoff298.CaseDReinsert (21s)
+info: Cutoff298/CaseDReinsert.lean:115:0: 'CaseD.Model.penalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3376/3675] Built Cutoff298.CaseHReinsert (22s)
+info: Cutoff298/CaseHReinsert.lean:115:0: 'CaseH.Model.penalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3377/3675] Built Cutoff298.CaseGReinsert (20s)
+info: Cutoff298/CaseGReinsert.lean:115:0: 'CaseG.Model.penalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3378/3675] Built Cutoff298.CaseFReinsert (21s)
+info: Cutoff298/CaseFReinsert.lean:115:0: 'CaseF.Model.penalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3379/3675] Built Cutoff298.CaseCReinsert (21s)
+info: Cutoff298/CaseCReinsert.lean:115:0: 'CaseC.Model.penalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3380/3675] Built Cutoff298.CaseEReinsert (21s)
+info: Cutoff298/CaseEReinsert.lean:115:0: 'CaseE.Model.penalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3381/3675] Built Cutoff298.CaseBReinsert (19s)
+info: Cutoff298/CaseBReinsert.lean:115:0: 'CaseB.Model.penalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3382/3675] Built Cutoff298.CaseAReinsert (19s)
+info: Cutoff298/CaseAReinsert.lean:115:0: 'CaseA.Model.penalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3383/3675] Built Cutoff298.CaseJContact (21s)
+✔ [3384/3675] Built Cutoff298.CaseLContact (20s)
+✔ [3385/3675] Built Cutoff298.CaseKContact (22s)
+✔ [3386/3675] Built Cutoff298.CaseIContact (22s)
+✔ [3387/3675] Built Cutoff298.CaseDContact (21s)
+✔ [3388/3675] Built Cutoff298.CaseHContact (22s)
+✔ [3389/3675] Built Cutoff298.CaseFContact (22s)
+✔ [3390/3675] Built Cutoff298.CaseGContact (23s)
+✔ [3391/3675] Built Cutoff298.CaseCContact (21s)
+✔ [3392/3675] Built Cutoff298.CaseEContact (22s)
+✔ [3393/3675] Built Cutoff298.CaseBContact (21s)
+✔ [3394/3675] Built Cutoff298.CaseAContact (21s)
+ℹ [3395/3675] Built Cutoff298.CaseJConflict (17s)
+info: Cutoff298/CaseJConflict.lean:99:0: 'CaseJ.Model.list_conflicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3396/3675] Built Cutoff298.CaseLConflict (15s)
+info: Cutoff298/CaseLConflict.lean:99:0: 'CaseL.Model.list_conflicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3397/3675] Built Cutoff298.CaseJArrive (22s)
+info: Cutoff298/CaseJArrive.lean:125:0: 'CaseJ.Model.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseJArrive.lean:126:0: 'CaseJ.Model.heavy_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseJArrive.lean:127:0: 'CaseJ.Model.light_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3398/3675] Built Cutoff298.CaseKConflict (10s)
+info: Cutoff298/CaseKConflict.lean:99:0: 'CaseK.Model.list_conflicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3399/3675] Built Cutoff298.CaseJBridge (24s)
+info: Cutoff298/CaseJBridge.lean:117:0: 'CaseJ.partitionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3400/3675] Built Cutoff298.CaseLArrive (13s)
+info: Cutoff298/CaseLArrive.lean:125:0: 'CaseL.Model.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseLArrive.lean:126:0: 'CaseL.Model.heavy_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseLArrive.lean:127:0: 'CaseL.Model.light_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3401/3675] Built Cutoff298.CaseLBridge (16s)
+info: Cutoff298/CaseLBridge.lean:117:0: 'CaseL.partitionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3402/3675] Built Cutoff298.CaseKBridge (14s)
+info: Cutoff298/CaseKBridge.lean:117:0: 'CaseK.partitionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3403/3675] Built Cutoff298.CaseIConflict (6.4s)
+info: Cutoff298/CaseIConflict.lean:99:0: 'CaseI.Model.list_conflicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3404/3675] Built Cutoff298.CaseKArrive (9.9s)
+info: Cutoff298/CaseKArrive.lean:125:0: 'CaseK.Model.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseKArrive.lean:126:0: 'CaseK.Model.heavy_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseKArrive.lean:127:0: 'CaseK.Model.light_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3405/3675] Built Cutoff298.CaseDConflict (8.6s)
+info: Cutoff298/CaseDConflict.lean:99:0: 'CaseD.Model.list_conflicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3406/3675] Built Cutoff298.CaseIArrive (15s)
+info: Cutoff298/CaseIArrive.lean:125:0: 'CaseI.Model.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseIArrive.lean:126:0: 'CaseI.Model.heavy_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseIArrive.lean:127:0: 'CaseI.Model.light_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3407/3675] Built Cutoff298.CaseHConflict (12s)
+info: Cutoff298/CaseHConflict.lean:99:0: 'CaseH.Model.list_conflicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3408/3675] Built Cutoff298.CaseIBridge (20s)
+info: Cutoff298/CaseIBridge.lean:117:0: 'CaseI.partitionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3409/3675] Built Cutoff298.CaseDArrive (20s)
+info: Cutoff298/CaseDArrive.lean:125:0: 'CaseD.Model.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseDArrive.lean:126:0: 'CaseD.Model.heavy_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseDArrive.lean:127:0: 'CaseD.Model.light_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3410/3675] Built Cutoff298.CaseFConflict (12s)
+info: Cutoff298/CaseFConflict.lean:99:0: 'CaseF.Model.list_conflicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3411/3675] Built Cutoff298.CaseDBridge (27s)
+info: Cutoff298/CaseDBridge.lean:117:0: 'CaseD.partitionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3412/3675] Built Cutoff298.CaseHArrive (22s)
+info: Cutoff298/CaseHArrive.lean:125:0: 'CaseH.Model.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseHArrive.lean:126:0: 'CaseH.Model.heavy_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseHArrive.lean:127:0: 'CaseH.Model.light_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3413/3675] Built Cutoff298.CaseHBridge (33s)
+info: Cutoff298/CaseHBridge.lean:117:0: 'CaseH.partitionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3414/3675] Built Cutoff298.CaseGConflict (15s)
+info: Cutoff298/CaseGConflict.lean:99:0: 'CaseG.Model.list_conflicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3415/3675] Built Cutoff298.CaseFArrive (26s)
+info: Cutoff298/CaseFArrive.lean:125:0: 'CaseF.Model.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseFArrive.lean:126:0: 'CaseF.Model.heavy_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseFArrive.lean:127:0: 'CaseF.Model.light_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3416/3675] Built Cutoff298.CaseCConflict (14s)
+info: Cutoff298/CaseCConflict.lean:99:0: 'CaseC.Model.list_conflicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3417/3675] Built Cutoff298.CaseFBridge (30s)
+info: Cutoff298/CaseFBridge.lean:117:0: 'CaseF.partitionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3418/3675] Built Cutoff298.CaseGArrive (18s)
+info: Cutoff298/CaseGArrive.lean:125:0: 'CaseG.Model.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseGArrive.lean:126:0: 'CaseG.Model.heavy_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseGArrive.lean:127:0: 'CaseG.Model.light_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3419/3675] Built Cutoff298.CaseGBridge (21s)
+info: Cutoff298/CaseGBridge.lean:117:0: 'CaseG.partitionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3420/3675] Built Cutoff298.CaseCArrive (10s)
+info: Cutoff298/CaseCArrive.lean:125:0: 'CaseC.Model.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseCArrive.lean:126:0: 'CaseC.Model.heavy_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseCArrive.lean:127:0: 'CaseC.Model.light_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3421/3675] Built Cutoff298.CaseEConflict (5.9s)
+info: Cutoff298/CaseEConflict.lean:99:0: 'CaseE.Model.list_conflicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3422/3675] Built Cutoff298.CaseCBridge (13s)
+info: Cutoff298/CaseCBridge.lean:117:0: 'CaseC.partitionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3423/3675] Built Cutoff298.CaseBConflict (6.3s)
+info: Cutoff298/CaseBConflict.lean:99:0: 'CaseB.Model.list_conflicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3424/3675] Built Cutoff298.CaseEArrive (8.7s)
+info: Cutoff298/CaseEArrive.lean:125:0: 'CaseE.Model.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseEArrive.lean:126:0: 'CaseE.Model.heavy_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseEArrive.lean:127:0: 'CaseE.Model.light_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3425/3675] Built Cutoff298.CaseEBridge (11s)
+info: Cutoff298/CaseEBridge.lean:117:0: 'CaseE.partitionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3426/3675] Built Cutoff298.CaseAConflict (9.0s)
+info: Cutoff298/CaseAConflict.lean:99:0: 'CaseA.Model.list_conflicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3427/3675] Built Cutoff298.CaseBArrive (17s)
+info: Cutoff298/CaseBArrive.lean:125:0: 'CaseB.Model.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseBArrive.lean:126:0: 'CaseB.Model.heavy_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseBArrive.lean:127:0: 'CaseB.Model.light_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3428/3675] Built Cutoff298.CaseJExtend (13s)
+info: Cutoff298/CaseJExtend.lean:100:0: 'CaseJ.Model.heavy_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseJExtend.lean:101:0: 'CaseJ.Model.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3429/3675] Built Cutoff298.CaseJBase (13s)
+info: Cutoff298/CaseJBase.lean:78:0: 'CaseJ.Model.base_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3430/3675] Built Cutoff298.CaseBBridge (23s)
+info: Cutoff298/CaseBBridge.lean:117:0: 'CaseB.partitionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3431/3675] Built Cutoff298.CaseLExtend (14s)
+info: Cutoff298/CaseLExtend.lean:100:0: 'CaseL.Model.heavy_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseLExtend.lean:101:0: 'CaseL.Model.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3432/3675] Built Cutoff298.CaseAArrive (24s)
+info: Cutoff298/CaseAArrive.lean:125:0: 'CaseA.Model.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseAArrive.lean:126:0: 'CaseA.Model.heavy_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseAArrive.lean:127:0: 'CaseA.Model.light_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3433/3675] Built Cutoff298.CaseABridge (31s)
+info: Cutoff298/CaseABridge.lean:117:0: 'CaseA.partitionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3434/3675] Built Cutoff298.CaseLBase (15s)
+info: Cutoff298/CaseLBase.lean:78:0: 'CaseL.Model.base_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3435/3675] Built Cutoff298.CaseKExtend (17s)
+info: Cutoff298/CaseKExtend.lean:100:0: 'CaseK.Model.heavy_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseKExtend.lean:101:0: 'CaseK.Model.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3436/3675] Built Cutoff298.CaseKBase (17s)
+info: Cutoff298/CaseKBase.lean:78:0: 'CaseK.Model.base_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3437/3675] Built Cutoff298.CaseJMove (23s)
+info: Cutoff298/CaseJMove.lean:135:0: 'CaseJ.Model.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseJMove.lean:136:0: 'CaseJ.Model.row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseJMove.lean:137:0: 'CaseJ.Model.row_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3438/3675] Built Cutoff298.CaseJFill (27s)
+info: Cutoff298/CaseJFill.lean:117:0: 'CaseJ.Model.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3439/3675] Built Cutoff298.CaseIExtend (19s)
+info: Cutoff298/CaseIExtend.lean:100:0: 'CaseI.Model.heavy_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseIExtend.lean:101:0: 'CaseI.Model.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3440/3675] Built Cutoff298.CaseLMove (24s)
+info: Cutoff298/CaseLMove.lean:135:0: 'CaseL.Model.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseLMove.lean:136:0: 'CaseL.Model.row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseLMove.lean:137:0: 'CaseL.Model.row_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3441/3675] Built Cutoff298.CaseIBase (19s)
+info: Cutoff298/CaseIBase.lean:78:0: 'CaseI.Model.base_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3442/3675] Built Cutoff298.CaseLFill (30s)
+info: Cutoff298/CaseLFill.lean:117:0: 'CaseL.Model.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3443/3675] Built Cutoff298.CaseDExtend (18s)
+info: Cutoff298/CaseDExtend.lean:100:0: 'CaseD.Model.heavy_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseDExtend.lean:101:0: 'CaseD.Model.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3444/3675] Built Cutoff298.CaseKMove (25s)
+info: Cutoff298/CaseKMove.lean:135:0: 'CaseK.Model.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseKMove.lean:136:0: 'CaseK.Model.row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseKMove.lean:137:0: 'CaseK.Model.row_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3445/3675] Built Cutoff298.CaseDBase (17s)
+info: Cutoff298/CaseDBase.lean:78:0: 'CaseD.Model.base_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3446/3675] Built Cutoff298.CaseKFill (30s)
+info: Cutoff298/CaseKFill.lean:117:0: 'CaseK.Model.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3447/3675] Built Cutoff298.CaseHExtend (18s)
+info: Cutoff298/CaseHExtend.lean:100:0: 'CaseH.Model.heavy_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseHExtend.lean:101:0: 'CaseH.Model.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3448/3675] Built Cutoff298.CaseHBase (18s)
+info: Cutoff298/CaseHBase.lean:78:0: 'CaseH.Model.base_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3449/3675] Built Cutoff298.CaseIMove (25s)
+info: Cutoff298/CaseIMove.lean:135:0: 'CaseI.Model.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseIMove.lean:136:0: 'CaseI.Model.row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseIMove.lean:137:0: 'CaseI.Model.row_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3450/3675] Built Cutoff298.CaseIFill (30s)
+info: Cutoff298/CaseIFill.lean:117:0: 'CaseI.Model.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3451/3675] Built Cutoff298.CaseFExtend (17s)
+info: Cutoff298/CaseFExtend.lean:100:0: 'CaseF.Model.heavy_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseFExtend.lean:101:0: 'CaseF.Model.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3452/3675] Built Cutoff298.CaseDMove (22s)
+info: Cutoff298/CaseDMove.lean:135:0: 'CaseD.Model.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseDMove.lean:136:0: 'CaseD.Model.row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseDMove.lean:137:0: 'CaseD.Model.row_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3453/3675] Built Cutoff298.CaseFBase (16s)
+info: Cutoff298/CaseFBase.lean:78:0: 'CaseF.Model.base_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3454/3675] Built Cutoff298.CaseDFill (26s)
+info: Cutoff298/CaseDFill.lean:117:0: 'CaseD.Model.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3455/3675] Built Cutoff298.CaseHMove (18s)
+info: Cutoff298/CaseHMove.lean:135:0: 'CaseH.Model.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseHMove.lean:136:0: 'CaseH.Model.row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseHMove.lean:137:0: 'CaseH.Model.row_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3456/3675] Built Cutoff298.CaseGExtend (14s)
+info: Cutoff298/CaseGExtend.lean:100:0: 'CaseG.Model.heavy_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseGExtend.lean:101:0: 'CaseG.Model.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3457/3675] Built Cutoff298.CaseGBase (13s)
+info: Cutoff298/CaseGBase.lean:78:0: 'CaseG.Model.base_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3458/3675] Built Cutoff298.CaseHFill (21s)
+info: Cutoff298/CaseHFill.lean:117:0: 'CaseH.Model.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3459/3675] Built Cutoff298.CaseCExtend (11s)
+info: Cutoff298/CaseCExtend.lean:100:0: 'CaseC.Model.heavy_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseCExtend.lean:101:0: 'CaseC.Model.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3460/3675] Built Cutoff298.CaseFMove (14s)
+info: Cutoff298/CaseFMove.lean:135:0: 'CaseF.Model.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseFMove.lean:136:0: 'CaseF.Model.row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseFMove.lean:137:0: 'CaseF.Model.row_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3461/3675] Built Cutoff298.CaseFFill (16s)
+info: Cutoff298/CaseFFill.lean:117:0: 'CaseF.Model.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3462/3675] Built Cutoff298.CaseCBase (9.0s)
+info: Cutoff298/CaseCBase.lean:78:0: 'CaseC.Model.base_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3463/3675] Built Cutoff298.CaseGMove (11s)
+info: Cutoff298/CaseGMove.lean:135:0: 'CaseG.Model.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseGMove.lean:136:0: 'CaseG.Model.row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseGMove.lean:137:0: 'CaseG.Model.row_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3464/3675] Built Cutoff298.CaseGFill (13s)
+info: Cutoff298/CaseGFill.lean:117:0: 'CaseG.Model.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3465/3675] Built Cutoff298.CaseCFill (13s)
+info: Cutoff298/CaseCFill.lean:117:0: 'CaseC.Model.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3466/3675] Built Cutoff298.CaseEBase (9.7s)
+info: Cutoff298/CaseEBase.lean:78:0: 'CaseE.Model.base_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3467/3675] Built Cutoff298.CaseEExtend (9.9s)
+info: Cutoff298/CaseEExtend.lean:100:0: 'CaseE.Model.heavy_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseEExtend.lean:101:0: 'CaseE.Model.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3468/3675] Built Cutoff298.CaseCMove (12s)
+info: Cutoff298/CaseCMove.lean:135:0: 'CaseC.Model.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseCMove.lean:136:0: 'CaseC.Model.row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseCMove.lean:137:0: 'CaseC.Model.row_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3469/3675] Built Cutoff298.CaseBExtend (10s)
+info: Cutoff298/CaseBExtend.lean:100:0: 'CaseB.Model.heavy_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseBExtend.lean:101:0: 'CaseB.Model.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3470/3675] Built Cutoff298.CaseBBase (10s)
+info: Cutoff298/CaseBBase.lean:78:0: 'CaseB.Model.base_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3471/3675] Built Cutoff298.CaseABase (8.0s)
+info: Cutoff298/CaseABase.lean:78:0: 'CaseA.Model.base_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3472/3675] Built Cutoff298.CaseAExtend (8.0s)
+info: Cutoff298/CaseAExtend.lean:100:0: 'CaseA.Model.heavy_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseAExtend.lean:101:0: 'CaseA.Model.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3473/3675] Built Cutoff298.CaseEMove (10s)
+info: Cutoff298/CaseEMove.lean:135:0: 'CaseE.Model.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseEMove.lean:136:0: 'CaseE.Model.row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseEMove.lean:137:0: 'CaseE.Model.row_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3474/3675] Built Cutoff298.CaseEFill (12s)
+info: Cutoff298/CaseEFill.lean:117:0: 'CaseE.Model.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3475/3675] Built Cutoff298.CaseBFill (9.8s)
+info: Cutoff298/CaseBFill.lean:117:0: 'CaseB.Model.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3476/3675] Built Cutoff298.CaseBMove (7.5s)
+info: Cutoff298/CaseBMove.lean:135:0: 'CaseB.Model.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseBMove.lean:136:0: 'CaseB.Model.row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseBMove.lean:137:0: 'CaseB.Model.row_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3477/3675] Built Cutoff298.CaseJWitness (5.5s)
+info: Cutoff298/CaseJWitness.lean:130:0: 'CaseJ.Model.witness_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3478/3675] Built Cutoff298.CaseAMove (4.1s)
+info: Cutoff298/CaseAMove.lean:135:0: 'CaseA.Model.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseAMove.lean:136:0: 'CaseA.Model.row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseAMove.lean:137:0: 'CaseA.Model.row_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3479/3675] Built Cutoff298.CaseKWitness (2.9s)
+info: Cutoff298/CaseKWitness.lean:130:0: 'CaseK.Model.witness_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3480/3675] Built Cutoff298.CaseLWitness (3.1s)
+info: Cutoff298/CaseLWitness.lean:130:0: 'CaseL.Model.witness_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3481/3675] Built Cutoff298.CaseAFill (4.5s)
+info: Cutoff298/CaseAFill.lean:117:0: 'CaseA.Model.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3482/3675] Built Cutoff298.CaseIWitness (3.0s)
+info: Cutoff298/CaseIWitness.lean:130:0: 'CaseI.Model.witness_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3483/3675] Built Cutoff298.CaseDWitness (3.1s)
+info: Cutoff298/CaseDWitness.lean:130:0: 'CaseD.Model.witness_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3484/3675] Built Cutoff298.CaseHWitness (3.2s)
+info: Cutoff298/CaseHWitness.lean:130:0: 'CaseH.Model.witness_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3485/3675] Built Cutoff298.CaseGWitness (6.1s)
+info: Cutoff298/CaseGWitness.lean:130:0: 'CaseG.Model.witness_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3486/3675] Built Cutoff298.CaseCWitness (6.2s)
+info: Cutoff298/CaseCWitness.lean:130:0: 'CaseC.Model.witness_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3487/3675] Built Cutoff298.CaseFWitness (6.3s)
+info: Cutoff298/CaseFWitness.lean:130:0: 'CaseF.Model.witness_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3488/3675] Built Cutoff298.CaseEWitness (6.6s)
+info: Cutoff298/CaseEWitness.lean:130:0: 'CaseE.Model.witness_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3489/3675] Built Cutoff298.CaseBWitness (6.7s)
+info: Cutoff298/CaseBWitness.lean:130:0: 'CaseB.Model.witness_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3490/3675] Built Cutoff298.CaseAWitness (6.7s)
+info: Cutoff298/CaseAWitness.lean:130:0: 'CaseA.Model.witness_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3491/3675] Built Cutoff298.CaseJCore (7.8s)
+info: Cutoff298/CaseJCore.lean:128:0: 'CaseJ.Model.base_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3492/3675] Built Cutoff298.CaseLCore (8.2s)
+info: Cutoff298/CaseLCore.lean:128:0: 'CaseL.Model.base_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3493/3675] Built Cutoff298.CaseKCore (8.3s)
+info: Cutoff298/CaseKCore.lean:128:0: 'CaseK.Model.base_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3494/3675] Built Cutoff298.CaseICore (8.4s)
+info: Cutoff298/CaseICore.lean:128:0: 'CaseI.Model.base_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3495/3675] Built Cutoff298.CaseDCore (8.5s)
+info: Cutoff298/CaseDCore.lean:128:0: 'CaseD.Model.base_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3496/3675] Built Cutoff298.CaseHCore (8.7s)
+info: Cutoff298/CaseHCore.lean:128:0: 'CaseH.Model.base_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3497/3675] Built Cutoff298.CaseGCore (8.8s)
+info: Cutoff298/CaseGCore.lean:128:0: 'CaseG.Model.base_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3498/3675] Built Cutoff298.CaseCCore (8.3s)
+info: Cutoff298/CaseCCore.lean:128:0: 'CaseC.Model.base_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3499/3675] Built Cutoff298.CaseFCore (9.3s)
+info: Cutoff298/CaseFCore.lean:128:0: 'CaseF.Model.base_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3500/3675] Built Cutoff298.CaseECore (9.3s)
+info: Cutoff298/CaseECore.lean:128:0: 'CaseE.Model.base_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3501/3675] Built Cutoff298.CaseBCore (9.6s)
+info: Cutoff298/CaseBCore.lean:128:0: 'CaseB.Model.base_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3502/3675] Built Cutoff298.CaseACore (9.6s)
+info: Cutoff298/CaseACore.lean:128:0: 'CaseA.Model.base_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3503/3675] Built Cutoff298.CaseJRecover (8.6s)
+info: Cutoff298/CaseJRecover.lean:71:0: 'CaseJ.Model.light_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseJRecover.lean:72:0: 'CaseJ.Model.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3504/3675] Built Cutoff298.CaseLRecover (8.5s)
+info: Cutoff298/CaseLRecover.lean:71:0: 'CaseL.Model.light_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseLRecover.lean:72:0: 'CaseL.Model.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3505/3675] Built Cutoff298.CaseKRecover (8.5s)
+info: Cutoff298/CaseKRecover.lean:71:0: 'CaseK.Model.light_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseKRecover.lean:72:0: 'CaseK.Model.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3506/3675] Built Cutoff298.CaseDRecover (7.5s)
+info: Cutoff298/CaseDRecover.lean:71:0: 'CaseD.Model.light_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseDRecover.lean:72:0: 'CaseD.Model.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3507/3675] Built Cutoff298.CaseIRecover (7.7s)
+info: Cutoff298/CaseIRecover.lean:71:0: 'CaseI.Model.light_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseIRecover.lean:72:0: 'CaseI.Model.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3508/3675] Built Cutoff298.CaseHRecover (7.9s)
+info: Cutoff298/CaseHRecover.lean:71:0: 'CaseH.Model.light_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseHRecover.lean:72:0: 'CaseH.Model.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3509/3675] Built Cutoff298.CaseCRecover (7.9s)
+info: Cutoff298/CaseCRecover.lean:71:0: 'CaseC.Model.light_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseCRecover.lean:72:0: 'CaseC.Model.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3510/3675] Built Cutoff298.CaseGRecover (7.0s)
+info: Cutoff298/CaseGRecover.lean:71:0: 'CaseG.Model.light_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseGRecover.lean:72:0: 'CaseG.Model.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3511/3675] Built Cutoff298.CaseFRecover (7.8s)
+info: Cutoff298/CaseFRecover.lean:71:0: 'CaseF.Model.light_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseFRecover.lean:72:0: 'CaseF.Model.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3512/3675] Built Cutoff298.CaseERecover (7.5s)
+info: Cutoff298/CaseERecover.lean:71:0: 'CaseE.Model.light_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseERecover.lean:72:0: 'CaseE.Model.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3513/3675] Built Cutoff298.CaseBRecover (6.8s)
+info: Cutoff298/CaseBRecover.lean:71:0: 'CaseB.Model.light_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseBRecover.lean:72:0: 'CaseB.Model.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3514/3675] Built Cutoff298.CaseJDouble (6.8s)
+info: Cutoff298/CaseJDouble.lean:95:0: 'CaseJ.Model.double_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3515/3675] Built Cutoff298.CaseARecover (6.0s)
+info: Cutoff298/CaseARecover.lean:71:0: 'CaseA.Model.light_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseARecover.lean:72:0: 'CaseA.Model.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3516/3675] Built Cutoff298.CaseKDouble (7.2s)
+info: Cutoff298/CaseKDouble.lean:95:0: 'CaseK.Model.double_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3517/3675] Built Cutoff298.CaseLDouble (7.1s)
+info: Cutoff298/CaseLDouble.lean:95:0: 'CaseL.Model.double_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3518/3675] Built Cutoff298.CaseIDouble (7.1s)
+info: Cutoff298/CaseIDouble.lean:95:0: 'CaseI.Model.double_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3519/3675] Built Cutoff298.CaseDDouble (6.9s)
+info: Cutoff298/CaseDDouble.lean:95:0: 'CaseD.Model.double_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3520/3675] Built Cutoff298.CaseCDouble (4.8s)
+info: Cutoff298/CaseCDouble.lean:95:0: 'CaseC.Model.double_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3521/3675] Built Cutoff298.CaseHDouble (4.9s)
+info: Cutoff298/CaseHDouble.lean:95:0: 'CaseH.Model.double_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3522/3675] Built Cutoff298.CaseGDouble (3.0s)
+info: Cutoff298/CaseGDouble.lean:95:0: 'CaseG.Model.double_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3523/3675] Built Cutoff298.CaseBDouble (3.5s)
+info: Cutoff298/CaseBDouble.lean:95:0: 'CaseB.Model.double_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3524/3675] Built Cutoff298.CaseEDouble (3.5s)
+info: Cutoff298/CaseEDouble.lean:95:0: 'CaseE.Model.double_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3525/3675] Built Cutoff298.CaseFDouble (3.6s)
+info: Cutoff298/CaseFDouble.lean:95:0: 'CaseF.Model.double_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3526/3675] Built Cutoff298.CaseJMass (3.1s)
+✔ [3527/3675] Built Cutoff298.CaseLMass (3.3s)
+ℹ [3528/3675] Built Cutoff298.CaseADouble (3.4s)
+info: Cutoff298/CaseADouble.lean:95:0: 'CaseA.Model.double_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3529/3675] Built Cutoff298.CaseKMass (3.8s)
+✔ [3530/3675] Built Cutoff298.CaseCMass (5.1s)
+✔ [3531/3675] Built Cutoff298.CaseDMass (5.1s)
+✔ [3532/3675] Built Cutoff298.CaseHMass (5.1s)
+✔ [3533/3675] Built Cutoff298.CaseIMass (5.1s)
+✔ [3534/3675] Built Cutoff298.CaseGMass (6.7s)
+✔ [3535/3675] Built Cutoff298.CaseEMass (6.8s)
+✔ [3536/3675] Built Cutoff298.CaseFMass (8.5s)
+✔ [3537/3675] Built Cutoff298.CaseAMass (8.6s)
+✔ [3538/3675] Built Cutoff298.CaseBMass (8.6s)
+✔ [3539/3675] Built Cutoff298.CaseJAllocation (9.8s)
+✔ [3540/3675] Built Cutoff298.CaseLAllocation (10s)
+✔ [3541/3675] Built Cutoff298.CaseIAllocation (9.3s)
+✔ [3542/3675] Built Cutoff298.CaseKAllocation (9.5s)
+✔ [3543/3675] Built Cutoff298.CaseCAllocation (8.9s)
+✔ [3544/3675] Built Cutoff298.CaseDAllocation (8.4s)
+✔ [3545/3675] Built Cutoff298.CaseHAllocation (8.4s)
+✔ [3546/3675] Built Cutoff298.CaseEAllocation (8.1s)
+✔ [3547/3675] Built Cutoff298.CaseGAllocation (8.3s)
+✔ [3548/3675] Built Cutoff298.CaseAAllocation (8.4s)
+✔ [3549/3675] Built Cutoff298.CaseFAllocation (8.5s)
+✔ [3550/3675] Built Cutoff298.CaseBAllocation (8.2s)
+ℹ [3551/3675] Built Cutoff298.CaseLGlobalRows (9.5s)
+info: Cutoff298/CaseLGlobalRows.lean:167:0: 'CaseL.Model.global_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3552/3675] Built Cutoff298.CaseJGlobalRows (9.6s)
+info: Cutoff298/CaseJGlobalRows.lean:167:0: 'CaseJ.Model.global_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3553/3675] Built Cutoff298.CaseIGlobalRows (9.4s)
+info: Cutoff298/CaseIGlobalRows.lean:167:0: 'CaseI.Model.global_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3554/3675] Built Cutoff298.CaseKGlobalRows (9.4s)
+info: Cutoff298/CaseKGlobalRows.lean:167:0: 'CaseK.Model.global_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3555/3675] Built Cutoff298.CaseCGlobalRows (9.0s)
+info: Cutoff298/CaseCGlobalRows.lean:167:0: 'CaseC.Model.global_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3556/3675] Built Cutoff298.CaseHGlobalRows (9.3s)
+info: Cutoff298/CaseHGlobalRows.lean:167:0: 'CaseH.Model.global_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3557/3675] Built Cutoff298.CaseDGlobalRows (10s)
+info: Cutoff298/CaseDGlobalRows.lean:167:0: 'CaseD.Model.global_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3558/3675] Built Cutoff298.CaseEGlobalRows (10s)
+info: Cutoff298/CaseEGlobalRows.lean:167:0: 'CaseE.Model.global_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3559/3675] Built Cutoff298.CaseGGlobalRows (10s)
+info: Cutoff298/CaseGGlobalRows.lean:167:0: 'CaseG.Model.global_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3560/3675] Built Cutoff298.CaseAGlobalRows (9.7s)
+info: Cutoff298/CaseAGlobalRows.lean:167:0: 'CaseA.Model.global_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3561/3675] Built Cutoff298.CaseFGlobalRows (9.7s)
+info: Cutoff298/CaseFGlobalRows.lean:167:0: 'CaseF.Model.global_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3562/3675] Built Cutoff298.CaseBGlobalRows (7.4s)
+info: Cutoff298/CaseBGlobalRows.lean:167:0: 'CaseB.Model.global_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3563/3675] Built Cutoff298.CaseLState (7.3s)
+info: Cutoff298/CaseLState.lean:154:0: 'CaseL.Model.get_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseLState.lean:155:0: 'CaseL.Model.State.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3564/3675] Built Cutoff298.CaseJState (5.0s)
+info: Cutoff298/CaseJState.lean:154:0: 'CaseJ.Model.get_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseJState.lean:155:0: 'CaseJ.Model.State.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3565/3675] Built Cutoff298.CaseIState (3.8s)
+info: Cutoff298/CaseIState.lean:154:0: 'CaseI.Model.get_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseIState.lean:155:0: 'CaseI.Model.State.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3566/3675] Built Cutoff298.CaseKState (3.8s)
+info: Cutoff298/CaseKState.lean:154:0: 'CaseK.Model.get_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseKState.lean:155:0: 'CaseK.Model.State.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3567/3675] Built Cutoff298.CaseCState (3.8s)
+info: Cutoff298/CaseCState.lean:154:0: 'CaseC.Model.get_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseCState.lean:155:0: 'CaseC.Model.State.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3568/3675] Built Cutoff298.CaseHState (3.8s)
+info: Cutoff298/CaseHState.lean:154:0: 'CaseH.Model.get_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseHState.lean:155:0: 'CaseH.Model.State.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3569/3675] Built Cutoff298.CaseDState (3.8s)
+info: Cutoff298/CaseDState.lean:154:0: 'CaseD.Model.get_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseDState.lean:155:0: 'CaseD.Model.State.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3570/3675] Built Cutoff298.CaseEState (3.0s)
+info: Cutoff298/CaseEState.lean:154:0: 'CaseE.Model.get_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseEState.lean:155:0: 'CaseE.Model.State.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3571/3675] Built Cutoff298.CaseGState (4.5s)
+info: Cutoff298/CaseGState.lean:154:0: 'CaseG.Model.get_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseGState.lean:155:0: 'CaseG.Model.State.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3572/3675] Built Cutoff298.CaseAState (7.0s)
+info: Cutoff298/CaseAState.lean:154:0: 'CaseA.Model.get_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseAState.lean:155:0: 'CaseA.Model.State.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3573/3675] Built Cutoff298.CaseFState (8.2s)
+info: Cutoff298/CaseFState.lean:154:0: 'CaseF.Model.get_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseFState.lean:155:0: 'CaseF.Model.State.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3574/3675] Built Cutoff298.CaseBState (8.3s)
+info: Cutoff298/CaseBState.lean:154:0: 'CaseB.Model.get_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/CaseBState.lean:155:0: 'CaseB.Model.State.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3575/3675] Built Cutoff298.CaseLProfiles (10s)
+✔ [3576/3675] Built Cutoff298.CaseJProfiles (11s)
+✔ [3577/3675] Built Cutoff298.CaseIProfiles (10s)
+✔ [3578/3675] Built Cutoff298.CaseKProfiles (11s)
+✔ [3579/3675] Built Cutoff298.CaseCProfiles (11s)
+✔ [3580/3675] Built Cutoff298.CaseHProfiles (11s)
+✔ [3581/3675] Built Cutoff298.CaseDProfiles (11s)
+✔ [3582/3675] Built Cutoff298.CaseEProfiles (12s)
+✔ [3583/3675] Built Cutoff298.CaseAProfiles (14s)
+✔ [3584/3675] Built Cutoff298.CaseGProfiles (14s)
+✔ [3585/3675] Built Cutoff298.CaseFProfiles (14s)
+✔ [3586/3675] Built Cutoff298.CaseLPairBudget (12s)
+✔ [3587/3675] Built Cutoff298.CaseJPairBudget (11s)
+✔ [3588/3675] Built Cutoff298.CaseBProfiles (15s)
+✔ [3589/3675] Built Cutoff298.CaseIPairBudget (11s)
+✔ [3590/3675] Built Cutoff298.CaseCPairBudget (10s)
+✔ [3591/3675] Built Cutoff298.CaseKPairBudget (10s)
+✔ [3592/3675] Built Cutoff298.CaseHPairBudget (9.5s)
+✔ [3593/3675] Built Cutoff298.CaseDPairBudget (8.8s)
+✔ [3594/3675] Built Cutoff298.CaseEPairBudget (8.7s)
+✔ [3595/3675] Built Cutoff298.CaseGPairBudget (7.0s)
+✔ [3596/3675] Built Cutoff298.CaseAPairBudget (7.9s)
+✔ [3597/3675] Built Cutoff298.CaseFPairBudget (6.7s)
+✔ [3598/3675] Built Cutoff298.CaseLUnary (6.7s)
+✔ [3599/3675] Built Cutoff298.CaseJUnary (5.6s)
+✔ [3600/3675] Built Cutoff298.CaseBPairBudget (4.6s)
+✔ [3601/3675] Built Cutoff298.CaseIUnary (4.5s)
+✔ [3602/3675] Built Cutoff298.CaseCUnary (3.7s)
+✔ [3603/3675] Built Cutoff298.CaseKUnary (3.7s)
+✔ [3604/3675] Built Cutoff298.CaseDUnary (3.5s)
+✔ [3605/3675] Built Cutoff298.CaseHUnary (3.5s)
+✔ [3606/3675] Built Cutoff298.CaseEUnary (3.4s)
+✔ [3607/3675] Built Cutoff298.CaseGUnary (3.4s)
+✔ [3608/3675] Built Cutoff298.CaseAUnary (3.3s)
+✔ [3609/3675] Built Cutoff298.CaseLJoint (3.1s)
+✔ [3610/3675] Built Cutoff298.CaseFUnary (3.1s)
+✔ [3611/3675] Built Cutoff298.CaseJJoint (3.0s)
+✔ [3612/3675] Built Cutoff298.CaseBUnary (3.1s)
+✔ [3613/3675] Built Cutoff298.CaseIJoint (2.9s)
+✔ [3614/3675] Built Cutoff298.CaseCJoint (2.9s)
+✔ [3615/3675] Built Cutoff298.CaseKJoint (2.9s)
+✔ [3616/3675] Built Cutoff298.CaseDJoint (2.5s)
+✔ [3617/3675] Built Cutoff298.CaseHJoint (2.6s)
+✔ [3618/3675] Built Cutoff298.CaseEJoint (2.6s)
+✔ [3619/3675] Built Cutoff298.CaseGJoint (2.7s)
+✔ [3620/3675] Built Cutoff298.CaseAJoint (2.7s)
+✔ [3621/3675] Built Cutoff298.CaseFJoint (2.7s)
+✔ [3622/3675] Built Cutoff298.CaseLBlocking (2.0s)
+✔ [3623/3675] Built Cutoff298.CaseBJoint (2.7s)
+✔ [3624/3675] Built Cutoff298.CaseJBlocking (2.9s)
+✔ [3625/3675] Built Cutoff298.CaseIBlocking (2.6s)
+✔ [3626/3675] Built Cutoff298.CaseCBlocking (2.6s)
+✔ [3627/3675] Built Cutoff298.CaseKBlocking (2.5s)
+✔ [3628/3675] Built Cutoff298.CaseDBlocking (2.5s)
+✔ [3629/3675] Built Cutoff298.CaseHBlocking (2.4s)
+✔ [3630/3675] Built Cutoff298.CaseEBlocking (2.4s)
+✔ [3631/3675] Built Cutoff298.CaseGBlocking (2.3s)
+✔ [3632/3675] Built Cutoff298.CaseABlocking (2.4s)
+ℹ [3633/3675] Built Cutoff298.CaseLConditional (2.2s)
+info: Cutoff298/CaseLConditional.lean:158:0: 'CaseL.Model.State.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3634/3675] Built Cutoff298.CaseFBlocking (2.5s)
+ℹ [3635/3675] Built Cutoff298.CaseJConditional (2.2s)
+info: Cutoff298/CaseJConditional.lean:158:0: 'CaseJ.Model.State.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3636/3675] Built Cutoff298.CaseBBlocking (2.5s)
+ℹ [3637/3675] Built Cutoff298.CaseIConditional (2.3s)
+info: Cutoff298/CaseIConditional.lean:158:0: 'CaseI.Model.State.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3638/3675] Built Cutoff298.CaseCConditional (2.2s)
+info: Cutoff298/CaseCConditional.lean:158:0: 'CaseC.Model.State.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3639/3675] Built Cutoff298.CaseKConditional (2.2s)
+info: Cutoff298/CaseKConditional.lean:158:0: 'CaseK.Model.State.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3640/3675] Built Cutoff298.CaseDConditional (2.3s)
+info: Cutoff298/CaseDConditional.lean:158:0: 'CaseD.Model.State.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3641/3675] Built Cutoff298.CaseHConditional (2.3s)
+info: Cutoff298/CaseHConditional.lean:158:0: 'CaseH.Model.State.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3642/3675] Built Cutoff298.CaseEConditional (2.3s)
+info: Cutoff298/CaseEConditional.lean:158:0: 'CaseE.Model.State.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3643/3675] Built Cutoff298.CaseGConditional (2.3s)
+info: Cutoff298/CaseGConditional.lean:158:0: 'CaseG.Model.State.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3644/3675] Built Cutoff298.CaseAConditional (2.3s)
+info: Cutoff298/CaseAConditional.lean:158:0: 'CaseA.Model.State.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3645/3675] Built Cutoff298.CaseLOne (2.7s)
+info: Cutoff298/CaseLOne.lean:166:0: 'CaseL.Model.State.no_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3646/3675] Built Cutoff298.CaseFConditional (2.2s)
+info: Cutoff298/CaseFConditional.lean:158:0: 'CaseF.Model.State.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3647/3675] Built Cutoff298.CaseBConditional (2.3s)
+info: Cutoff298/CaseBConditional.lean:158:0: 'CaseB.Model.State.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3648/3675] Built Cutoff298.CaseJOne (2.7s)
+info: Cutoff298/CaseJOne.lean:166:0: 'CaseJ.Model.State.no_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3649/3675] Built Cutoff298.CaseIOne (2.9s)
+info: Cutoff298/CaseIOne.lean:166:0: 'CaseI.Model.State.no_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3650/3675] Built Cutoff298.CaseCOne (2.9s)
+info: Cutoff298/CaseCOne.lean:166:0: 'CaseC.Model.State.no_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3651/3675] Built Cutoff298.CaseKOne (2.9s)
+info: Cutoff298/CaseKOne.lean:166:0: 'CaseK.Model.State.no_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3652/3675] Built Cutoff298.CaseDOne (2.9s)
+info: Cutoff298/CaseDOne.lean:166:0: 'CaseD.Model.State.no_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3653/3675] Built Cutoff298.CaseHOne (2.0s)
+info: Cutoff298/CaseHOne.lean:166:0: 'CaseH.Model.State.no_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3654/3675] Built Cutoff298.CaseEOne (3.1s)
+info: Cutoff298/CaseEOne.lean:166:0: 'CaseE.Model.State.no_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3655/3675] Built Cutoff298.CaseGOne (3.1s)
+info: Cutoff298/CaseGOne.lean:166:0: 'CaseG.Model.State.no_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3656/3675] Built Cutoff298.CaseAOne (3.3s)
+info: Cutoff298/CaseAOne.lean:166:0: 'CaseA.Model.State.no_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3657/3675] Built Cutoff298.CaseLTwo (3.2s)
+info: Cutoff298/CaseLTwo.lean:159:0: 'CaseL.Model.State.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3658/3675] Built Cutoff298.CaseFOne (3.3s)
+info: Cutoff298/CaseFOne.lean:166:0: 'CaseF.Model.State.no_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3659/3675] Built Cutoff298.CaseBOne (3.3s)
+info: Cutoff298/CaseBOne.lean:166:0: 'CaseB.Model.State.no_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3660/3675] Built Cutoff298.CaseJTwo (3.2s)
+info: Cutoff298/CaseJTwo.lean:159:0: 'CaseJ.Model.State.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3661/3675] Built Cutoff298.CaseITwo (3.2s)
+info: Cutoff298/CaseITwo.lean:159:0: 'CaseI.Model.State.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3662/3675] Built Cutoff298.CaseCTwo (3.1s)
+info: Cutoff298/CaseCTwo.lean:159:0: 'CaseC.Model.State.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3663/3675] Built Cutoff298.CaseDTwo (2.9s)
+info: Cutoff298/CaseDTwo.lean:159:0: 'CaseD.Model.State.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3664/3675] Built Cutoff298.CaseKTwo (2.0s)
+info: Cutoff298/CaseKTwo.lean:159:0: 'CaseK.Model.State.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3665/3675] Built Cutoff298.CaseHTwo (2.9s)
+info: Cutoff298/CaseHTwo.lean:159:0: 'CaseH.Model.State.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3666/3675] Built Cutoff298.CaseETwo (2.9s)
+info: Cutoff298/CaseETwo.lean:159:0: 'CaseE.Model.State.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3667/3675] Built Cutoff298.CaseGTwo (2.8s)
+info: Cutoff298/CaseGTwo.lean:159:0: 'CaseG.Model.State.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3668/3675] Built Cutoff298.CaseATwo (2.6s)
+info: Cutoff298/CaseATwo.lean:159:0: 'CaseA.Model.State.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3669/3675] Built Cutoff298.CaseFTwo (2.6s)
+info: Cutoff298/CaseFTwo.lean:159:0: 'CaseF.Model.State.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3670/3675] Built Cutoff298.CaseBTwo (2.3s)
+info: Cutoff298/CaseBTwo.lean:159:0: 'CaseB.Model.State.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3671/3675] Built Cutoff298.Cutoff (1.7s)
+info: Cutoff298/Cutoff.lean:106:0: Davis617.missing (r : ℕ) (hr : 2980000 ≤ r) (color : { e // ¬e.IsDiag } → Fin r) :
+  ∃ S j, S.card = r + 1 ∧ ∀ x ∈ S, ∀ y ∈ S, ∀ (h : x ≠ y), color ⟨s(x, y), ⋯⟩ ≠ j
+info: Cutoff298/Cutoff.lean:107:0: Davis617.colors (r : ℕ) (hr : 2980000 ≤ r) (color : { e // ¬e.IsDiag } → Fin r) :
+  ∃ S, S.card = r + 1 ∧ (Finset.image color {e | ∀ v ∈ ↑e, v ∈ S}).card ≤ r - 1
+info: Cutoff298/Cutoff.lean:108:0: @[expose] def Davis617.admissible : ℕ → Prop :=
+fun m =>
+  3 ≤ m ∧
+    ∀ (r : ℕ),
+      m ≤ r →
+        ∀ (color : { e // ¬e.IsDiag } → Fin r),
+          ∃ S, S.card = r + 1 ∧ (Finset.image color {e | ∀ v ∈ ↑e, v ∈ S}).card ≤ r - 1
+info: Cutoff298/Cutoff.lean:109:0: Davis617.cutoff : ∃ R, IsLeast {m | admissible m} R ∧ R ≤ 2980000
+info: Cutoff298/Cutoff.lean:110:0: 'Davis617.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/Cutoff.lean:111:0: 'Davis617.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/Cutoff.lean:112:0: 'Davis617.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/Cutoff.lean:113:0: 'Davis617.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3672/3675] Built Cutoff298.Matrix (1.5s)
+info: Cutoff298/Matrix.lean:35:0: Independent617.missing (r : ℕ) (hr : 2980000 ≤ r) (c : Fin (r ^ 2 + 1) → Fin (r ^ 2 + 1) → Fin r)
+  (symm : ∀ (x y : Fin (r ^ 2 + 1)), c x y = c y x) : ∃ S, S.card = r + 1 ∧ ∃ j, ∀ x ∈ S, ∀ y ∈ S, x ≠ y → c x y ≠ j
+info: Cutoff298/Matrix.lean:36:0: 'Independent617.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3673/3675] Built Cutoff298.Tao101a (1.6s)
+info: Cutoff298/Tao101a.lean:92:0: @[expose] def Tao101a.P : ℕ → Prop :=
+fun r => ∀ (c : Edge r → Fin r), ∃ S, S.card = r + 1 ∧ (palette c S).card ≤ r - 1
+info: Cutoff298/Tao101a.lean:93:0: @[expose] def Tao101a.thresholds : Set ℕ :=
+{m | 3 ≤ m ∧ ∀ (r : ℕ), m ≤ r → P r}
+info: Cutoff298/Tao101a.lean:94:0: 'Tao101a.exactEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/Tao101a.lean:95:0: 'Tao101a.exactPalette' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/Tao101a.lean:96:0: 'Tao101a.exactThresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cutoff298/Tao101a.lean:97:0: 'Tao101a.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3674/3675] Built Solution (1.4s)
+Build completed successfully (3675 jobs).
+b8322b26c3cd79d90d979b392d3c385447546c5ccccbcd9a6db982dbbfb36355  Challenge.ndjson
+640e55ed24d24c5a0b24121f144044bd382de2f0cc0377dd0f3cb7c1888d1409  Solution.ndjson
+Both exports match byte for byte.

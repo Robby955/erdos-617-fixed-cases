@@ -1,0 +1,15 @@
+test_all_cases (__main__.TestCutoff.test_all_cases) ... ok
+test_arithmetic (__main__.TestCutoff.test_arithmetic) ... ok
+test_blocking_credit (__main__.TestCutoff.test_blocking_credit) ... ok
+test_branch_constants (__main__.TestCutoff.test_branch_constants) ... ok
+test_deficit_coverage (__main__.TestCutoff.test_deficit_coverage) ... ok
+test_residual (__main__.TestCutoff.test_residual) ... ok
+test_solution_is_separate (__main__.TestCutoff.test_solution_is_separate) ... ok
+test_threshold_boundaries (__main__.TestCutoff.test_threshold_boundaries) ... ok
+test_uniform_sources (__main__.TestCutoff.test_uniform_sources) ... ok
+test_written_tables (__main__.TestCutoff.test_written_tables) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.795s
+
+OK

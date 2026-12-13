@@ -1,0 +1,3 @@
+PROOF 442 expressions 84 table rows
+PARTITION 109 expressions 0 table rows
+Local links and anchors verified

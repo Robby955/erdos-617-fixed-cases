@@ -1,0 +1,10 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+b8322b26c3cd79d90d979b392d3c385447546c5ccccbcd9a6db982dbbfb36355  Challenge.ndjson
+640e55ed24d24c5a0b24121f144044bd382de2f0cc0377dd0f3cb7c1888d1409  Solution.ndjson
+2f2da2af679c37cb42774acb3aff961b3ed657182261b15d8d519bb69fa5e956  comparator.json
+Lean default kernel accepts the solution
+Lean accepted
+checked 23915 declarations
+Lean4Lean accepted
+Nanoda accepted
+640e55ed24d24c5a0b24121f144044bd382de2f0cc0377dd0f3cb7c1888d1409  Solution.ndjson
