@@ -1,0 +1,17 @@
+name = "davis617"
+version = "0.1.0"
+srcDir = "src"
+moreLeanArgs = ["-DwarningAsError=true"]
+defaultTargets = ["Tao101a"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+
+[[lean_lib]]
+name = "Erdos617"
+
+[[lean_lib]]
+name = "Tao101a"
+roots = ["Allocation", "Arrive", "Base", "Blocking", "Bridge", "Charge", "Choice", "Conditional", "Conflict", "Contact", "Core", "Cost", "Cutoff25", "Double", "Extend", "Fill", "GlobalRows", "Joint", "Mark", "Mass", "Matrix25", "Move", "Numeric", "One", "PairBudget", "Partition", "Parts", "Pivot", "Profiles", "Recover", "Reinsert", "State", "Supports", "Tail", "Tao101a", "Turan", "Two", "Unary", "Witness"]

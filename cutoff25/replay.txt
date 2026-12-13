@@ -1,0 +1,227 @@
+d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c  leanchecker
+56c5b750b637f92d2d3545c620c09a3ec3bc466d4ec5dc0704d487d64dde8b13  lean4lean
+b5a75a50d07b06a25b3ddb9519144ebdeed8e0f3489222c88ba4049dfe8ce627  nanoda_bin
+src/Allocation.lean: OK
+src/Arrive.lean: OK
+src/Base.lean: OK
+src/Blocking.lean: OK
+src/Bridge.lean: OK
+src/Charge.lean: OK
+src/Choice.lean: OK
+src/Conditional.lean: OK
+src/Conflict.lean: OK
+src/Contact.lean: OK
+src/Core.lean: OK
+src/Cost.lean: OK
+src/Cutoff25.lean: OK
+src/Double.lean: OK
+src/Erdos617.lean: OK
+src/Extend.lean: OK
+src/Fill.lean: OK
+src/GlobalRows.lean: OK
+src/Joint.lean: OK
+src/Mark.lean: OK
+src/Mass.lean: OK
+src/Matrix25.lean: OK
+src/Move.lean: OK
+src/Numeric.lean: OK
+src/One.lean: OK
+src/PairBudget.lean: OK
+src/Partition.lean: OK
+src/Parts.lean: OK
+src/Pivot.lean: OK
+src/Profiles.lean: OK
+src/Recover.lean: OK
+src/Reinsert.lean: OK
+src/State.lean: OK
+src/Supports.lean: OK
+src/Tail.lean: OK
+src/Tao101a.lean: OK
+src/Turan.lean: OK
+src/Two.lean: OK
+src/Unary.lean: OK
+src/Witness.lean: OK
+lakefile.toml: OK
+lake-manifest.json: OK
+lean-toolchain: OK
+roots.txt: OK
+audit.py: OK
+inspect_export.py: OK
+replay.sh: OK
+export.sha256: OK
+verify25.py: OK
+test_verify25.py: OK
+Replay directory omitted
+86ac903a8d040bc79a3a59ee4816e0a0a961f7f864100f1a8e154820297e756a  lean4export
+Lean (version 4.34.0-rc2, arm64-apple-darwin24.6.0, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+✔ [3196/3236] Built Erdos617 (3.1s)
+ℹ [3197/3236] Built Numeric (3.0s)
+info: src/Numeric.lean:122:0: 'Davis617.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Numeric.lean:123:0: 'Davis617.one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Numeric.lean:124:0: 'Davis617.two_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3198/3236] Built Pivot (3.0s)
+info: src/Pivot.lean:302:0: 'Davis617.monochromatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3199/3236] Built Tail (2.7s)
+info: src/Tail.lean:107:0: 'Davis617.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3200/3236] Built Cost (2.9s)
+ℹ [3201/3236] Built Supports (3.7s)
+info: src/Supports.lean:154:0: 'Davis617.getPivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Supports.lean:155:0: 'Davis617.Pivots.rowClique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3202/3236] Built Choice (3.2s)
+info: src/Choice.lean:97:0: 'Davis617.Model.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3203/3236] Built Turan (3.4s)
+info: src/Turan.lean:101:0: 'Davis617.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Turan.lean:102:0: 'Davis617.phi_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3204/3236] Built Partition (3.6s)
+info: src/Partition.lean:106:0: 'Davis617.Model.Cap.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Partition.lean:107:0: 'Davis617.Model.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3205/3236] Built Mark (3.0s)
+info: src/Mark.lean:75:0: 'Davis617.Model.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3206/3236] Built Charge (3.2s)
+info: src/Charge.lean:139:0: 'Davis617.Model.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3207/3236] Built Parts (3.3s)
+info: src/Parts.lean:118:0: 'Davis617.Model.partial_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3208/3236] Built Reinsert (2.9s)
+info: src/Reinsert.lean:109:0: 'Davis617.Model.penalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3209/3236] Built Contact (2.8s)
+ℹ [3210/3236] Built Conflict (3.6s)
+info: src/Conflict.lean:93:0: 'Davis617.Model.list_conflicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3211/3236] Built Arrive (4.9s)
+info: src/Arrive.lean:118:0: 'Davis617.Model.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Arrive.lean:119:0: 'Davis617.Model.heavy_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Arrive.lean:120:0: 'Davis617.Model.light_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3212/3236] Built Bridge (5.2s)
+info: src/Bridge.lean:111:0: 'Davis617.partition25' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3213/3236] Built Base (3.8s)
+info: src/Base.lean:73:0: 'Davis617.Model.base_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3214/3236] Built Extend (3.9s)
+info: src/Extend.lean:95:0: 'Davis617.Model.heavy_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Extend.lean:96:0: 'Davis617.Model.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3215/3236] Built Move (4.1s)
+info: src/Move.lean:128:0: 'Davis617.Model.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Move.lean:129:0: 'Davis617.Model.row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Move.lean:130:0: 'Davis617.Model.row_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3216/3236] Built Fill (4.2s)
+info: src/Fill.lean:110:0: 'Davis617.Model.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3217/3236] Built Witness (3.1s)
+info: src/Witness.lean:123:0: 'Davis617.Model.witness_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3218/3236] Built Core (3.0s)
+info: src/Core.lean:128:0: 'Davis617.Model.base_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3219/3236] Built Recover (2.4s)
+info: src/Recover.lean:64:0: 'Davis617.Model.light_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Recover.lean:65:0: 'Davis617.Model.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3220/3236] Built Double (2.4s)
+info: src/Double.lean:88:0: 'Davis617.Model.double_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3221/3236] Built Mass (2.1s)
+✔ [3222/3236] Built Allocation (2.3s)
+ℹ [3223/3236] Built GlobalRows (2.7s)
+info: src/GlobalRows.lean:152:0: 'Davis617.Model.global_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3224/3236] Built State (3.1s)
+info: src/State.lean:139:0: 'Davis617.Model.get_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/State.lean:140:0: 'Davis617.Model.State.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3225/3236] Built Profiles (3.5s)
+✔ [3226/3236] Built PairBudget (2.1s)
+✔ [3227/3236] Built Unary (2.5s)
+✔ [3228/3236] Built Joint (2.4s)
+✔ [3229/3236] Built Blocking (2.2s)
+ℹ [3230/3236] Built Conditional (2.1s)
+info: src/Conditional.lean:140:0: 'Davis617.Model.State.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3231/3236] Built One (2.2s)
+info: src/One.lean:130:0: 'Davis617.Model.State.no_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3232/3236] Built Two (1.9s)
+info: src/Two.lean:120:0: 'Davis617.Model.State.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3233/3236] Built Cutoff25 (1.8s)
+info: src/Cutoff25.lean:58:0: Davis617.missing (r : ℕ) (hr : 25000000 ≤ r) (color : { e // ¬e.IsDiag } → Fin r) :
+  ∃ S j, S.card = r + 1 ∧ ∀ x ∈ S, ∀ y ∈ S, ∀ (h : x ≠ y), color ⟨s(x, y), ⋯⟩ ≠ j
+info: src/Cutoff25.lean:59:0: Davis617.colors (r : ℕ) (hr : 25000000 ≤ r) (color : { e // ¬e.IsDiag } → Fin r) :
+  ∃ S, S.card = r + 1 ∧ (Finset.image color {e | ∀ v ∈ ↑e, v ∈ S}).card ≤ r - 1
+info: src/Cutoff25.lean:60:0: def Davis617.admissible : ℕ → Prop :=
+fun m =>
+  3 ≤ m ∧
+    ∀ (r : ℕ),
+      m ≤ r →
+        ∀ (color : { e // ¬e.IsDiag } → Fin r),
+          ∃ S, S.card = r + 1 ∧ (Finset.image color {e | ∀ v ∈ ↑e, v ∈ S}).card ≤ r - 1
+info: src/Cutoff25.lean:61:0: Davis617.cutoff25 : ∃ R, IsLeast {m | admissible m} R ∧ R ≤ 25000000
+info: src/Cutoff25.lean:62:0: 'Davis617.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Cutoff25.lean:63:0: 'Davis617.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Cutoff25.lean:64:0: 'Davis617.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Cutoff25.lean:65:0: 'Davis617.cutoff25' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3234/3236] Built Matrix25 (2.1s)
+info: src/Matrix25.lean:31:0: Independent617.missing (r : ℕ) (hr : 25000000 ≤ r) (c : Fin (r ^ 2 + 1) → Fin (r ^ 2 + 1) → Fin r)
+  (symm : ∀ (x y : Fin (r ^ 2 + 1)), c x y = c y x) : ∃ S, S.card = r + 1 ∧ ∃ j, ∀ x ∈ S, ∀ y ∈ S, x ≠ y → c x y ≠ j
+info: src/Matrix25.lean:32:0: 'Independent617.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3235/3236] Built Tao101a (2.1s)
+info: src/Tao101a.lean:88:0: def Tao101a.P : ℕ → Prop :=
+fun r => ∀ (c : Edge r → Fin r), ∃ S, S.card = r + 1 ∧ (palette c S).card ≤ r - 1
+info: src/Tao101a.lean:89:0: def Tao101a.thresholds : Set ℕ :=
+{m | 3 ≤ m ∧ ∀ (r : ℕ), m ≤ r → P r}
+info: src/Tao101a.lean:90:0: 'Tao101a.exactEdges' depends on axioms: [propext, Quot.sound]
+info: src/Tao101a.lean:91:0: 'Tao101a.exactPalette' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Tao101a.lean:92:0: 'Tao101a.exactThresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Tao101a.lean:93:0: 'Tao101a.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3236 jobs).
+mathlib 71a80585ee495fc24472fd0eaffc89d94e4fd8d6
+plausible d9598f07b1bc701f1e3aae163d2681c1fd978793
+LeanSearchClient ba67e212be1197b84c1f1f6299488a10a3002713
+importGraph 1681d78dd6e65e38b143f9740d829c826673807c
+proofwidgets a8acbfd87375ff4abe14ce09db5b7664d383bc7f
+aesop 18889deb9e83ea7420ef51c160d6f88552e744e3
+Qq 507746ab8f4b643ccdacb2ec4cdb5853fa9f8ab3
+batteries 4cac2177c37f5530c4da76aa8e4307f3fc9e4dcb
+Cli ab3a82db9fea14cf0fd7f5a2de650f4b534640af
+proof.ndjson: OK
+e5dd24b7a39e8db4b0a73b728829b1e696dbe9c199a6f3ea3692a1fc67b589c6  proof.ndjson
+SHA256 e5dd24b7a39e8db4b0a73b728829b1e696dbe9c199a6f3ea3692a1fc67b589c6
+Davis617.missing statement literals ['1', '2', '25000000']
+Davis617.missing proof chain present
+Davis617.colors statement literals ['1', '2', '25000000']
+Davis617.colors proof chain present
+Davis617.cutoff25 statement literals ['25000000']
+Davis617.cutoff25 proof chain present
+Independent617.missing statement literals ['1', '2', '25000000']
+Independent617.missing proof chain present
+Tao101a.bound threshold, equivalence and proof chain present
+Required proof declarations
+Davis617.Model.State.close
+Davis617.Model.State.deny
+Davis617.Model.State.impossible
+Davis617.Model.State.no_large
+Davis617.Model.State.two_rows
+Davis617.Model.finish
+Davis617.Model.get_state
+Davis617.Model.global_rows
+Davis617.Model.penalized
+Davis617.Model.recover
+Davis617.Model.witness_cap
+Davis617.general
+Davis617.one_point
+Davis617.two_point
+DEPENDENCY_CHECK_OK
+{'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6a10ac8c22beadecabdbb0919c2b50214762f91d', 'version': '4.34.0-rc2'}}
+THEOREM Davis617.general type 1851579 value 1851627
+THEOREM Davis617.missing type 1851729 value 1851741
+THEOREM Davis617.colors type 1852331 value 1854305
+THEOREM Davis617.cutoff25 type 1854325 value 1854388
+THEOREM Independent617.missing type 1854795 value 1855877
+THEOREM Tao101a.exactEdges type 1856486 value 1857660
+THEOREM Tao101a.exactPalette type 1857935 value 1859529
+THEOREM Tao101a.exactThresholds type 1859666 value 1860556
+THEOREM Tao101a.bound type 1860562 value 1860584
+sha256 e5dd24b7a39e8db4b0a73b728829b1e696dbe9c199a6f3ea3692a1fc67b589c6 theorems 12786 axioms ['Classical.choice', 'Quot.sound', 'propext']
+negative control Davis617.missing aecfe4d706a9e4211bc54bd1ff60447559f8e7046d6cd70acf3b59ef34f92608
+EXPORT_AUDIT_OK
+Lean default kernel accepts the solution
+Lean accepted
+checked 18188 declarations
+Lean4Lean accepted
+Nanoda accepted
+proof.ndjson: OK
+(kernel) declaration type mismatch, 'Davis617.missing' has type
+Lean rejected the negative control, exit 1
+uncaught exception: at Davis617.missing: (kernel) declaration type mismatch, 'Davis617.missing' has type
+Lean4Lean rejected the negative control, exit 1
+assertion failed: self.def_eq(u, v)
+Nanoda rejected the negative control, exit 101
+proof.ndjson: OK
+REPLAY_OK --build

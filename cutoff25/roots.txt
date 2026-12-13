@@ -1,0 +1,9 @@
+Davis617.missing
+Davis617.general
+Davis617.colors
+Davis617.cutoff25
+Independent617.missing
+Tao101a.exactEdges
+Tao101a.exactPalette
+Tao101a.exactThresholds
+Tao101a.bound
