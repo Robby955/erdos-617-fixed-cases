@@ -1,5 +1,11 @@
 # The Erdős–Gyárfás balanced-coloring conjecture
 
+## A cutoff of 26,500 · 14 December 2026
+
+For every integer $r \ge 26{,}500$, every coloring of the edges of the complete graph on $r^2+1$ vertices with $r$ available colors has $r+1$ vertices that miss a color. This improves the 139,900 bound by sharpening the estimate for missing pairs inside the parts of a partition and making the sparse-set allowance depend on the prefix length.
+
+[Argument](cutoff-26500/Argument.md) · [Lean statements](cutoff-26500/Challenge.lean) · [Replay instructions](cutoff-26500/README.md)
+
 ## A cutoff of 139,900 · 13 December 2026
 
 For every $r \ge 139{,}900$, every coloring of the edges of the complete graph on $r^2+1$ vertices with $r$ available colors has $r+1$ vertices that miss a color. This extends [André Röhrig’s proof for 200,000](https://github.com/AndreRoehrig/optimization-constants-certificates/tree/08f9d3795bdcbfa2bdba6e7b618c4f0b4083fdf8/balanced-coloring-200000). A failed test now lets us try the same number of pivots again with a smaller bound on the remaining deficit.
