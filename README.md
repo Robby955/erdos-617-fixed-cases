@@ -1,5 +1,11 @@
 # The Erdős–Gyárfás balanced-coloring conjecture
 
+## A cutoff of 139,900 · 13 December 2026
+
+For every $r \ge 139{,}900$, every coloring of the edges of the complete graph on $r^2+1$ vertices with $r$ available colors has $r+1$ vertices that miss a color. This extends [André Röhrig’s proof for 200,000](https://github.com/AndreRoehrig/optimization-constants-certificates/tree/08f9d3795bdcbfa2bdba6e7b618c4f0b4083fdf8/balanced-coloring-200000). A failed test now lets us try the same number of pivots again with a smaller bound on the remaining deficit.
+
+[Argument and replay instructions](cutoff-139900/README.md) · [Lean statements](cutoff-139900/Challenge.lean) · [Rank lemmas](cutoff-139900/RankRestart.lean)
+
 ## A cutoff of 2,980,000 · 13 December 2026
 
 For every integer $r \ge 2{,}980{,}000$, every coloring of the edges of $`K_{r^2+1}`$ from a palette of $r$ colors has $r+1$ vertices whose edges use at most $r-1$ colors. This lowers the [previous upper bound](cutoff25/PROOF.md) from 25,000,000. The conjecture asks whether the same holds for every $r \ge 3$.
