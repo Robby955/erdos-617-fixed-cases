@@ -1,0 +1,65 @@
+105 58091e630843eeffb204cf56d33019b72f90630ea1b89aa1791e70ef680e6952
+Linux (none) 7.0.14-linuxkit #1 SMP PREEMPT Sun Sep 20 16:14:09 UTC 2026 aarch64 GNU/Linux
+Mon Dec 14 22:33:29 UTC 2026
+uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+bubblewrap 0.12.0
+58091e630843eeffb204cf56d33019b72f90630ea1b89aa1791e70ef680e6952  /opt/job/source.tar.gz
+Source checksums verified
+433f0627dd46143aa5947c3fed72ffb88c566eebf250bce741a20ddd2e31cf4a  Challenge.lean
+6afae86884967860f7eff5b547121e608dba25b89cacda26cdcabf6f4b6fa915  Bound.lean
+fa331eab6b2ab36360b1a152af53ccedf80bc16f33306a1e47c58af7d7b92fbe  lake-manifest.json
+cd6877b3ce5b455c5553e0c32d707d30d59c7871fef171ca3928835e92297c67  comparator.json
+No prebuilt project modules or proof exports
+.lake/packages/Cli 50810f72af7618bee62fe9800dc26e806c188703
+.lake/packages/LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+.lake/packages/Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+.lake/packages/aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+.lake/packages/batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+.lake/packages/importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+.lake/packages/mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+.lake/packages/plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+.lake/packages/proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+Starting lake comparator --paranoid
+Mon Dec 14 22:33:30 UTC 2026
+Resolving dependencies
+Building Challenge
+warning: Challenge.lean:11:8: declaration uses `sorry`
+warning: Challenge.lean:18:8: declaration uses `sorry`
+warning: Challenge.lean:24:8: declaration uses `sorry`
+Build completed successfully (2072 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Balanced20000.missing, Balanced20000.colors, Balanced20000.cutoff, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Bound
+info: New617/Deficit.lean:58:0: 'CaseA.Model.deficit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: New617/Deficit.lean:59:0: 'CaseA.Model.deficit_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: New617/StrongPair.lean:145:0: 'CaseA.Model.deficit_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: New617/RankCredit.lean:53:0: 'CaseA.spent_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: New617/RankCredit.lean:54:0: 'CaseA.next_rank_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bound.lean:78:0: 'Balanced20000.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bound.lean:79:0: 'Balanced20000.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bound.lean:80:0: 'Balanced20000.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6830 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Balanced20000.missing, Balanced20000.colors, Balanced20000.cutoff, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Bound
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 59346 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 59345 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 59345 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Mon Dec 14 22:44:31 UTC 2026
+AUDIT_EXIT=0
+VM stopped normally

@@ -1,0 +1,1397 @@
+--- a/Bound.lean
++++ b/Bound.lean
+@@ -3,0 +4 @@
++public import New617.Refined
+@@ -4,0 +6 @@
++public import New617.StrongPair
+@@ -35,0 +38 @@
++  have pair := M.deficit_strong (by omega) hn rate floor p
+@@ -37,2 +40,2 @@
+-    (by rw [p.size];exact hr) nn (by linarith only [total,M.pos])
+-  obtain ⟨F⟩ := M.frame hr hn rate floor p seed
++    (by rw [p.size];exact hr) nn (CaseA.spent_two (by linarith only [total,M.pos]) pair)
++  obtain ⟨_,⟨F⟩⟩ := M.frame hr hn rate floor p seed
+--- a/Cutoff298/CaseAPartition.lean
++++ b/Cutoff298/CaseAPartition.lean
+@@ -61 +61 @@
+-    M.pot 6.1 4.5 U h ≤ M.pot 2 2 U h := by
++    M.pot 4.53 4.38 U h ≤ M.pot 2 2 U h := by
+@@ -69,4 +69,4 @@
+-    (light : 2*w+H ≤ 0.93)
+-    (expensive : (1-s)^2 ≤ 0.068+(2-6.1*s)*w+(1-4.5*s)*H) :
+-    0.738 ≤ s := by
+-  by_cases low : s ≤ 2/6.1
++    (light : 2*w+H ≤ 0.9339)
++    (expensive : (1-s)^2 ≤ 0.066+(2-4.53*s)*w+(1-4.38*s)*H) :
++    0.743 ≤ s := by
++  by_cases low : s ≤ 2/4.53
+@@ -74 +74 @@
+-      (by linarith only [low] : 0 ≤ 1-3.05*s),mul_nonneg hs hh,sq_nonneg s,hs]
++      (by linarith only [low] : 0 ≤ 1-2.265*s),mul_nonneg hs hh,sq_nonneg s,hs]
+@@ -77,2 +77,17 @@
+-    (show 2-6.1*s ≤ 0 by linarith) hw, mul_nonpos_of_nonpos_of_nonneg
+-    (show 1-4.5*s ≤ 0 by linarith) hh,sq_nonneg (s-0.738)]
++    (show 2-4.53*s ≤ 0 by linarith) hw, mul_nonpos_of_nonpos_of_nonneg
++    (show 1-4.38*s ≤ 0 by linarith) hh,sq_nonneg (s-0.743)]
++
++/-- The size error in the selected block pays for the remaining pair penalties.
++Only the nonedge cost enters the final partition estimate. -/
++lemma absorb {s w H : ℝ} (size : 0.743 ≤ s) (hw : 0 ≤ w) (hh : 0 ≤ H)
++    (expensive : (1-s)^2 ≤ 0.066+(2-4.53*s)*w+(1-4.38*s)*H) :
++    (4.38-4.53*s)*w ≤ (1-s)^2 := by
++  rcases le_total (4.38-4.53*s) 0 with h|h
++  · exact (mul_nonpos_of_nonpos_of_nonneg h hw).trans (sq_nonneg _)
++  have hn := mul_nonpos_of_nonpos_of_nonneg
++    (show 1-4.38*s ≤ 0 by linarith only [size]) hh
++  have pen : (4.53*s-2)*w ≤ 0.066-(1-s)^2 := by linarith only [expensive,hn]
++  have cmp : 0.066*(4.38-4.53*s) ≤ 2.38*(1-s)^2 := by
++    nlinarith only [sq_nonneg (1-s-0.063)]
++  apply le_of_mul_le_mul_left _ (show 0 < 4.53*s-2 by linarith only [size])
++  linarith only [cmp,mul_le_mul_of_nonneg_left pen h]
+@@ -82,3 +97,3 @@
+-    (near : k-0.068 ≤ M.pot 6.1 4.5 U h)
+-    (hx : x ∈ U) (low : ∀ y ∈ U, M.score 6.1 4.5 U h x ≤ M.score 6.1 4.5 U h y)
+-    (light : 2*M.pay U x+h x ≤ 0.93) :
++    (near : k-0.066 ≤ M.pot 4.53 4.38 U h)
++    (hx : x ∈ U) (low : ∀ y ∈ U, M.score 4.53 4.38 U h x ≤ M.score 4.53 4.38 U h y)
++    (light : 2*M.pay U x+h x ≤ 0.9339) :
+@@ -86,2 +101,2 @@
+-    M.pot 6.1 4.5 U h - M.pot 6.1 4.5 (U \ S) (M.follow h x) ≤
+-      1-M.block S-2*h x := by
++    M.pot 4.53 4.38 U h - M.pot 4.53 4.38 (U \ S) (M.follow h x) ≤
++      1-M.W S-2*h x := by
+@@ -92 +107 @@
+-  have step := M.select 6.1 4.5 (by norm_num) h hx low
++  have step := M.select 4.53 4.38 (by norm_num) h hx low
+@@ -94 +109 @@
+-  have ab : M.pot 6.1 4.5 R (M.follow h x) + 2.5*M.pay R x ≤
++  have ab : M.pot 4.53 4.38 R (M.follow h x) + 2.38*M.pay R x ≤
+@@ -102,10 +117,9 @@
+-  have size : 0.738 ≤ M.deg U x := by
+-    refine big_step (hp.le.trans ht.1) ht.2 (pos x) light ?_
+-    have no := M.nonW (M.part U x)
+-    dsimp only at step
+-    unfold block at step
+-    rw [← (M.piece hx).2] at step
+-    linarith only [near,weak,step,ab,wn,no,mul_nonneg hp.le nn]
+-  dsimp only
+-  linarith only [step,wn,mul_nonneg hp.le nn, mul_le_mul_of_nonneg_right size ht.2,
+-    mul_le_mul_of_nonneg_right size (pos x),ht.2,pos x]
++  dsimp only at step ⊢
++  unfold block at step
++  rw [← (M.piece hx).2] at step
++  have expensive : (1-M.deg U x)^2 ≤ 0.066 + (2-4.53*M.deg U x)*M.pay U x +
++      (1-4.38*M.deg U x)*h x := by
++    linarith only [near,weak,step,ab,wn,M.nonW (M.part U x),mul_nonneg hp.le nn]
++  have size := big_step (hp.le.trans ht.1) ht.2 (pos x) light expensive
++  have slack := absorb size ht.2 (pos x) expensive
++  linarith only [step,wn,mul_nonneg hp.le nn,slack,mul_le_mul_of_nonneg_right size (pos x),pos x]
+--- a/Cutoff298/CaseAParts.lean
++++ b/Cutoff298/CaseAParts.lean
+@@ -71,3 +71,3 @@
+-    (large : 0.93 ≤ 2*M.pay U x + h x) :
+-    2.18*M.ρ ≤ M.pot 6.1 4.5 (U \ {x}) h - M.pot 6.1 4.5 U h := by
+-  rw [M.discard _ _ _ hx,mul_comm (2.18:ℝ)]
++    (large : 0.9339 ≤ 2*M.pay U x + h x) :
++    2.086*M.ρ ≤ M.pot 4.53 4.38 (U \ {x}) h - M.pot 4.53 4.38 U h := by
++  rw [M.discard _ _ _ hx,mul_comm (2.086:ℝ)]
+@@ -79 +79 @@
+-    (near : k+2*b-0.068 ≤ M.pot 6.1 4.5 U h) :
++    (near : k+2*b-0.066 ≤ M.pot 4.53 4.38 U h) :
+@@ -81 +81 @@
+-      (∑ S ∈ P, M.block S) + 2.18*M.mass D ≤ k+b-M.pot 6.1 4.5 U h := by
++      (∑ S ∈ P, M.W S) + 2.086*M.mass D ≤ k+b-M.pot 4.53 4.38 U h := by
+@@ -86 +86 @@
+-    · have z : M.pot 6.1 4.5 ∅ h = 0 := by simp [pot,phi,mass,rect]
++    · have z : M.pot 4.53 4.38 ∅ h = 0 := by simp [pot,phi,mass,rect]
+@@ -92,2 +92,2 @@
+-    obtain ⟨x,hx,low⟩ := U.exists_min_image (M.score 6.1 4.5 U h) nu
+-    rcases le_or_gt 0.93 (2*M.pay U x+h x) with large|light
++    obtain ⟨x,hx,low⟩ := U.exists_min_image (M.score 4.53 4.38 U h) nu
++    rcases le_or_gt 0.9339 (2*M.pay U x+h x) with large|light
+@@ -116 +116 @@
+-      have nn : 0 ≤ M.block (M.part U x) := add_nonneg (sq_nonneg _) (M.nonW _)
++      have nn : 0 ≤ M.W (M.part U x) := M.nonW _
+--- a/Cutoff298/CaseAReinsert.lean
++++ b/Cutoff298/CaseAReinsert.lean
+@@ -64 +64 @@
+-    M.block (insert x S) ≤ M.block S+2.18*M.ρ := by
++    M.W (insert x S) ≤ M.W S+2.086*M.ρ := by
+@@ -76 +76 @@
+-  unfold block W
++  unfold W
+@@ -83 +83 @@
+-      (∑ S ∈ B, M.block S) ≤ (∑ S ∈ P, M.block S) + 2.18*M.mass D := by
++      (∑ S ∈ B, M.W S) ≤ (∑ S ∈ P, M.W S) + 2.086*M.mass D := by
+@@ -97 +97 @@
+-    linarith only [cost,first,ms,add_sum_erase P M.block s]
++    linarith only [cost,first,ms,add_sum_erase P M.W s]
+@@ -103,3 +103,3 @@
+-    (sz : M.mass U ≤ k+0.043) {δ : ℝ} (hd : δ ≤ 0.068)
+-    (good : k-δ ≤ M.phi U - 6.1*M.ρ^2*rect M.cost U U) :
+-    ∃ P, Packing U k P ∅ ∧ (∑ S ∈ P, ((1-M.mass S)^2+M.W S)) ≤ δ := by
++    (sz : M.mass U ≤ k+0.043) {δ : ℝ} (hd : δ ≤ 0.066)
++    (good : k-δ ≤ M.phi U - 4.53*M.ρ^2*rect M.cost U U) :
++    ∃ P, Packing U k P ∅ ∧ (∑ S ∈ P, M.W S) ≤ δ := by
+@@ -107 +107 @@
+-  have near : k + 2*(0:ℝ) - 0.068 ≤ M.pot 6.1 4.5 U (fun _ => 0) := by
++  have near : k + 2*(0:ℝ) - 0.066 ≤ M.pot 4.53 4.38 U (fun _ => 0) := by
+--- a/Cutoff298/Credits.lean
++++ b/Cutoff298/Credits.lean
+@@ -32,0 +33,5 @@
++def slack (i) := M.W (s.H i)/2-(1-M.ρ)*(M.mass (s.H i)-1)
++
++/-- Discount each row according to its own slack in the hereditary edge inequality. -/
++def discount (i) := M.mass (s.H i)-1 + eps + s.slack i/(2*u.σ-eps)
++
+@@ -34 +39 @@
+-  x ∉ s.row i ∧ Sum.elim (fun t => u.lam ≤ M.deg (F.C t) x) (fun j => u.σ+u.γ ≤ M.deg (s.H j) x) i
++  x ∉ s.row i ∧ Sum.elim (fun t => u.lam ≤ M.deg (F.C t) x) (fun j => u.σ+s.discount j ≤ M.deg (s.H j) x) i
+@@ -36 +41 @@
+-  Sum.elim (fun t => M.deg (F.C t) x-u.ξ) (fun j => M.deg (s.H j) x-u.γ) i
++  Sum.elim (fun t => M.deg (F.C t) x-u.ξ) (fun j => M.deg (s.H j) x-s.discount j) i
+@@ -56,2 +61,2 @@
+-lemma heavy_credit {j x} (out : x ∉ s.H j) (h : u.σ+u.γ ≤ M.deg (s.H j) x) :
+-    s.credit (.inr j) x = M.deg (s.H j) x-u.γ := by
++lemma heavy_credit {j x} (out : x ∉ s.H j) (h : u.σ+s.discount j ≤ M.deg (s.H j) x) :
++    s.credit (.inr j) x = M.deg (s.H j) x-s.discount j := by
+--- a/Cutoff298/Fill.lean
++++ b/Cutoff298/Fill.lean
+@@ -27,2 +27,4 @@
+-        M.mass ((Z \ Q).filter fun y => M.miss T y ≤ z) ≤
+-          (1-M.mass T)/(1-z-u.p)*(z+u.p) := by
++        ((Z \ Q).filter fun y => M.miss T y ≤ z).Nonempty →
++        M.mass ((Z \ Q).filter fun y => M.miss T y ≤ z) +
++          max 0 (M.mass (U ∪ Q) - (1-M.mass T)) ≤
++          (1-M.mass T)/(1-z-(u.p-u.drift*(u.V-z)))*(z+(u.p-u.drift*(u.V-z))) := by
+@@ -74 +76 @@
+-  intro z hz
++  intro z hz hR
+@@ -78,4 +80 @@
+-  rcases R.eq_empty_or_nonempty with emp|⟨y,hy⟩
+-  · change M.mass R ≤ _
+-    rw [emp,mass,card_empty,Nat.cast_zero,mul_zero]
+-    exact mul_nonneg (div_nonneg nn (by linarith only [u.p2,z0,z1,u.wp,u.p0,u.p1,M.pos,tiny])) (by linarith only [u.p2,z0,z1,u.wp,u.p0,u.p1,M.pos,tiny])
++  obtain ⟨y,hy⟩ := hR
+@@ -102,0 +102,14 @@
++  have safe : z+(u.p-u.drift*(u.V-z)) < 1 := by
++    linarith only [z1,u.p2,mul_nonneg u.dp (sub_nonneg.mpr z1)]
++  have pos : eps ≤ u.p-u.drift*(u.V-z) := by
++    linarith only [u.leftPad,mul_nonneg u.dp (sub_nonneg.mpr z0)]
++  have test : u.a < (2*(u.p-u.drift*(u.V-z))-2*eps)*(1-z-(u.p-u.drift*(u.V-z))) := by
++    have g := mul_nonneg (mul_nonneg (sub_nonneg.mpr z1) (sub_nonneg.mpr z0))
++      (mul_nonneg u.dp (add_nonneg zero_le_one u.dp))
++    apply lt_of_mul_lt_mul_left _ (sub_nonneg.mpr u.vp.le)
++    have p := mul_nonneg g (sub_nonneg.mpr u.vp.le)
++    have l := mul_le_mul_of_nonneg_left u.leftSparse.le (sub_nonneg.mpr z1)
++    have r := mul_le_mul_of_nonneg_left u.A1.le (sub_nonneg.mpr z0)
++    rcases z1.eq_or_lt with eq|lt
++    · linarith only [p,l,mul_lt_mul_of_pos_left u.A1 (show 0 < z-u.w by linarith only [eq,u.vp])]
++    · linarith only [p,r,mul_lt_mul_of_pos_left u.leftSparse (sub_pos.mpr lt)]
+@@ -104,2 +117 @@
+-    (disjoint_union_right.mpr ⟨ta,tz.mono_right rz⟩) (u.p0.trans u.p1) (by linarith only [u.p2,z1]) (by
+-      linarith only [u.A1,mul_le_mul_of_nonneg_left z1 (show 0 ≤ 2*u.p-2*eps by linarith only [u.p0,u.p1])]) (by
++    (disjoint_union_right.mpr ⟨ta,tz.mono_right rz⟩) pos safe test (by
+@@ -112 +124,2 @@
+-  have den : 0 < 1-z-u.p := by linarith only [u.p2,z0,z1,u.wp,u.p0,u.p1,M.pos,tiny]
++  have den : 0 < 1-z-(u.p-u.drift*(u.V-z)) := by linarith only [safe]
++  rw [max_eq_right (sub_nonneg.mpr lower)]
+@@ -114,2 +127,3 @@
+-    M.mass R ≤ (1-M.mass T)/(1-z-u.p) - (1-M.mass T) := by linarith
+-    _ = (1-M.mass T)/(1-z-u.p)*(z+u.p) := by field_simp;ring
++    M.mass R + (M.mass (U ∪ Q) - (1-M.mass T)) ≤
++      (1-M.mass T)/(1-z-(u.p-u.drift*(u.V-z))) - (1-M.mass T) := by linarith only [up]
++    _ = (1-M.mass T)/(1-z-(u.p-u.drift*(u.V-z)))*(z+(u.p-u.drift*(u.V-z))) := by field_simp;ring
+--- a/New617/Arrival.lean
++++ b/New617/Arrival.lean
+@@ -14 +14,5 @@
+-def slack (i) := M.W (s.H i)/2-(1-M.ρ)*(M.mass (s.H i)-1)
++private lemma debt_credit (F : M.Frame u r) :
++    0 ≤ (1-(2*u.σ-eps))*(u.η-F.debt) := by
++  exact mul_nonneg (by linarith only [u.shalf,show 0 < eps by norm_num [eps]])
++    (sub_nonneg.mpr (F.debt_le))
++
+@@ -16 +20 @@
+-    (∑ i ∈ T, s.slack i) ≤ u.U+(1-M.ρ)*u.η := by
++    (∑ i ∈ T, s.slack i) ≤ u.U+(1-M.ρ)*F.debt := by
+@@ -23 +27,5 @@
+-  have a := mul_le_mul_of_nonneg_left F.lo (show 0 ≤ 1-M.ρ by linarith [M.small])
++  have lo : -F.debt ≤ M.mass F.Y - F.k := by
++    change -F.debt ≤ F.d
++    have d : -F.d ≤ F.debt := le_max_right ..
++    linarith only [d]
++  have a := mul_le_mul_of_nonneg_left lo (show 0 ≤ 1-M.ρ by linarith [M.small])
+@@ -26 +34 @@
+-lemma short {i} (hi : i ∈ s.J) : s.slack i ≤ u.U+(1-M.ρ)*u.η := by
++lemma short {i} (hi : i ∈ s.J) : s.slack i ≤ u.U+(1-M.ρ)*F.debt := by
+@@ -30 +38,3 @@
+-  have h := s.limit sub
++  have h : ∑ i ∈ T, s.slack i ≤ u.U+(1-M.ρ)*u.η :=
++    (s.limit sub).trans (add_le_add le_rfl
++      (mul_le_mul_of_nonneg_left (F.debt_le) (by linarith only [M.small])))
+@@ -76,2 +86,37 @@
+-lemma heavyCost (i) (hi : i ∈ s.J) :
+-    M.mass (s.arrive (.inr i)) ≤ 2*(u.γ-(M.mass (s.H i)-1))-M.ρ := by
++lemma discount_one {i} (hi : i ∈ s.J) :
++    s.discount i ≤ M.mass (s.H i)-1+u.γ-u.η+F.debt := by
++  have p := sub_pos.mpr u.gu
++  have bound : s.slack i/(2*u.σ-eps) ≤ u.γ-eps-u.η+F.debt := by
++    apply (div_le_iff₀ p).mpr
++    linarith only [s.short hi,u.gain,debt_credit F,mul_nonneg M.pos.le (F.debt_nonneg)]
++  unfold discount
++  linarith only [bound]
++
++/-- Two different rows share the same upper bound on the sum of their
++slacks. This also applies to a single row. -/
++lemma discount_sum {T : Finset (Finset V)} (sub : T ⊆ s.J) :
++    (∑ i ∈ T, (M.mass (s.H i)-1 + 2*(s.slack i/(2*u.σ-eps)))) ≤
++    2*(u.γ-eps)-2*u.η+F.debt := by
++  let z := ∑ i ∈ T, (M.mass (s.H i)-1)
++  let v := ∑ i ∈ T, s.slack i
++  have a : v ≤ u.U+(1-M.ρ)*F.debt := s.limit sub
++  have b : v ≤ u.U-(1-M.ρ)*z := by
++    have part := (sum_le_sum_of_subset_of_nonneg sub (f:=fun i => M.W (s.H i))
++      (fun i _ _ => M.nonW _)).trans s.cost
++    unfold v z slack
++    rw [sum_sub_distrib,← sum_div,← mul_sum]
++    linarith only [part]
++  rw [sum_add_distrib,← mul_sum,← sum_div]
++  change z + 2*(v/(2*u.σ-eps)) ≤ _
++  have p := sub_pos.mpr u.gu
++  have bill : v/(2*u.σ-eps)*(2*u.σ-eps) = v := div_mul_cancel₀ _ p.ne'
++  apply le_of_mul_le_mul_right _ p
++  have reserve := add_nonneg (debt_credit F) (mul_nonneg M.pos.le (F.debt_nonneg))
++  rcases le_total z (-F.debt) with h|h
++  · linear_combination 2*bill + 2*u.gain + 2*a + mul_le_mul_of_nonneg_right h p.le + 2*reserve
++  have diff : 0 ≤ 2*(1-M.ρ)-(2*u.σ-eps) := by
++    linarith only [F.hρ,M.small,u.shalf]
++  linear_combination 2*bill + 2*u.gain + 2*b + mul_nonneg diff (sub_nonneg.mpr h) + 2*reserve
++
++lemma heavyCost (i) :
++    M.mass (s.arrive (.inr i)) ≤ 2*(s.discount i-(M.mass (s.H i)-1))-M.ρ := by
+@@ -79,6 +124,6 @@
+-  have hi' : z ≤ u.plus := by unfold z;linarith only [s.high hi]
+-  have g : 0 < 2*(u.γ-z)-eps := by linear_combination 2*hi' + 2*u.gu
+-  have pp : 0 < u.σ-eps/2 := by
+-    have l : 0 < 2*(u.γ+u.η)-eps := by linear_combination 2*u.ep + 2*u.gu + 2*u.pp
+-    by_contra! b
+-    linarith only [u.gain,u.mu,u.ep,mul_nonpos_of_nonneg_of_nonpos l.le b]
++  have d := sub_pos.mpr u.gu
++  have sn : 0 ≤ s.slack i := sub_nonneg.mpr (F.floor.base (s.H i))
++  have g : 0 < 2*(s.discount i-z)-eps := by
++    unfold discount z
++    linarith only [div_nonneg sn d.le,show 0 < eps by norm_num [eps]]
++  have pp : 0 < u.σ-eps/2 := by linear_combination u.gu / 2
+@@ -88,3 +133,3 @@
+-    (c:=u.σ+u.γ) (fun _ h => (mem_filter.mp (sub h)).2.2)
+-  change M.mass A*(1-M.mass (s.H i)+(u.σ+u.γ)-M.ρ/2-M.mass A/2) ≤ s.slack i at t
+-  have b : (2*(u.γ-z)-eps)*(u.σ-eps/2) ≤ s.slack i :=
++    (c:=u.σ+s.discount i) (fun _ h => (mem_filter.mp (sub h)).2.2)
++  change M.mass A*(1-M.mass (s.H i)+(u.σ+s.discount i)-M.ρ/2-M.mass A/2) ≤ s.slack i at t
++  have b : (2*(s.discount i-z)-eps)*(u.σ-eps/2) ≤ s.slack i :=
+@@ -93,6 +138,2 @@
+-  rcases le_total z (-u.η) with h|h
+-  · linarith only [b,s.short hi,u.gain,mul_nonneg M.pos.le u.ep.le,
+-      mul_le_mul_of_nonneg_right h pp.le]
+-  have e : s.slack i ≤ u.U-(1-M.ρ)*z := by unfold slack z;linarith only [s.few hi]
+-  have m : 0 ≤ 1-M.ρ-2*(u.σ-eps/2) := by linear_combination F.hρ + 2*u.shalf
+-  linarith only [e,b,u.gain,mul_nonneg m (sub_nonneg.mpr h),mul_nonneg M.pos.le u.ep.le]
++  unfold discount z at b
++  linarith only [b,div_mul_cancel₀ (s.slack i) d.ne',mul_pos (show 0 < eps by norm_num [eps]) pp]
+@@ -112,2 +153,2 @@
+-    change M.deg (s.H j) x-u.γ + (M.mass (s.H j)-M.deg (s.H j) x) + _ ≤ _
+-    linarith only [s.heavyCost j (inr_mem_disjSum.mp hi)]
++    change M.deg (s.H j) x-s.discount j + (M.mass (s.H j)-M.deg (s.H j) x) + _ ≤ _
++    linarith only [s.heavyCost j]
+--- a/New617/Base.lean
++++ b/New617/Base.lean
+@@ -26,3 +26,3 @@
+-    (l : 2*((a*u.x+b)^2+eps*u.base.T u.x^2) < (6.1-2)*(2*u.x-u.x^2-eps*u.K*(u.K+1)))
+-    (h : 2*((a*1+b)^2+eps*u.base.T 1^2) < (6.1-2)*(1-eps*u.K*(u.K+1))) :
+-    2*((a*z+b)^2+eps*u.base.T z^2) < (6.1-2)*(2*z-z^2-eps*u.K*(u.K+1)) := by
++    (l : 2*((a*u.x+b)^2+eps*(u.base.T u.x^2-u.N)) < (6.0157-2)*(2*u.x-u.x^2-eps*u.K*(u.K+1)))
++    (h : 2*((a*1+b)^2+eps*(u.base.T 1^2-u.N)) < (6.0157-2)*(1-eps*u.K*(u.K+1))) :
++    2*((a*z+b)^2+eps*(u.base.T z^2-u.N)) < (6.0157-2)*(2*z-z^2-eps*u.K*(u.K+1)) := by
+@@ -31,3 +31,3 @@
+-  have k := quad (2*(a^2+eps*u.base.c^2)+(6.1-2))
+-    (4*(a*b+eps*u.base.c*u.base.t)-2*(6.1-2))
+-    (2*(b^2+eps*u.base.t^2)+(6.1-2)*eps*u.K*(u.K+1))
++  have k := quad (2*(a^2+eps*u.base.c^2)+(6.0157-2))
++    (4*(a*b+eps*u.base.c*u.base.t)-2*(6.0157-2))
++    (2*(b^2+eps*(u.base.t^2-u.N))+(6.0157-2)*eps*u.K*(u.K+1))
+@@ -37 +37,3 @@
+-lemma baseMoment (p : F.Route u.base F.L (fun _ => ∅)) {z : ℝ}
++lemma baseMoment {s : Scale} {L : ℝ}
++    (fit : Fits s u.a u.m u.w u.V u.p u.drift u.A u.N u.K u.paid 0 L) (hl : 1 ≤ L)
++    (p : F.Route s F.L (fun _ => ∅)) {z : ℝ}
+@@ -39,5 +41,6 @@
+-    (neg : ((u.a*6.1*u.base.Q z) - F.d)^2 + eps*u.base.T z^2 ≤ b ∨
+-      (0 ≤ F.d ∧ (u.a*6.1*u.base.Q z)^2 + eps*u.base.T z^2 ≤ b))
+-    (pos : 0 ≤ F.d → z^2 + eps*u.base.T z^2 ≤ b) :
+-    6.1*p.charge ≤ F.beta + b := by
+-  let q := fun i => 6.1*F.active u.base F.L i
++    (neg : ((u.a*L*s.RQ z) - F.d)^2 + eps*(s.T z^2-u.N) ≤ b ∨
++      (0 ≤ F.d ∧ (u.a*L*s.RQ z)^2 + eps*(s.T z^2-u.N) ≤ b))
++    (pos : 0 ≤ F.d → z^2 + eps*(s.T z^2-u.N) ≤ b) :
++    L*p.charge ≤ F.beta + b := by
++  have hp : 0 < L := lt_of_lt_of_le zero_lt_one hl
++  let q := fun i => L*F.active s F.L i
+@@ -45 +48 @@
+-    have bd := F.load_bounds u.fg hi
++    have bd := F.load_bounds fit hi
+@@ -47,3 +50,3 @@
+-    exact ⟨mul_nonneg (by norm_num) bd.1,
+-      (mul_le_mul_of_nonneg_left bd.2 (by norm_num : (0:ℝ) ≤ 6.1)).trans u.fg.cap⟩
+-  have eq : ∑ i ∈ F.L, q i = 6.1*(∑ i ∈ F.L, F.load u.base i) := by
++    exact ⟨mul_nonneg (by positivity) bd.1,
++      (mul_le_mul_of_nonneg_left bd.2 (hp.le)).trans fit.cap⟩
++  have eq : ∑ i ∈ F.L, q i = L*(∑ i ∈ F.L, F.load s i) := by
+@@ -51,3 +54,7 @@
+-  have ll := F.loads u.fg (by norm_num) lo nn
+-  obtain ⟨b0,n,g⟩ := F.moment val (Q:=6.1*u.base.Q z) (T:=u.base.T z)
+-    (by rw [eq]; exact mul_le_mul_of_nonneg_left ll.1 (by norm_num))
++  have ll := F.loads fit (by positivity) lo nn
++  obtain ⟨b0,n,g⟩ := F.moment val (Q:=L*s.RQ z) (T:=s.T z)
++    (by
++      have e : ∑ i ∈ F.L, q i * F.a i = L*(∑ i ∈ F.L, F.load s i * F.a i) := by
++        rw [mul_sum];exact sum_congr rfl fun i hi => by simp [q,active,hi,mul_assoc]
++      rw [e]
++      linarith only [mul_le_mul_of_nonneg_left (F.deficitLoads fit lo) hp.le])
+@@ -55 +62 @@
+-  refine (p.frac (by norm_num : (1:ℝ) ≤ 6.1)).trans (b0.trans ?_)
++  refine (p.frac hl).trans (b0.trans ?_)
+@@ -64,0 +72,24 @@
++
++lemma smallMoment {s : Scale} {L E : ℝ}
++    (fit : Fits s u.a u.m u.w u.V u.p u.drift u.A u.N u.K u.paid 0 L) (hl : 1 ≤ L)
++    (p : F.Route s F.L (fun _ => ∅)) (dx : F.d ≤ u.x)
++    (neg : (u.η+u.a*L*s.RQ 0)^2+eps*(s.T 0^2-u.N) ≤ 2*E)
++    (pos : u.x^2+eps*(s.T u.x^2-u.N) ≤ 2*E)
++    (pos' : (u.a*L*s.RQ u.x)^2+eps*(s.T u.x^2-u.N) ≤ 2*E) :
++    L*p.charge ≤ F.beta + 2*E := by
++    rcases le_total 0 F.d with d|d
++    · exact F.baseMoment fit hl p dx u.xp.le _ (.inr ⟨d,pos'⟩) (fun _ => pos)
++    apply F.baseMoment fit hl p d le_rfl
++    · left
++      have lo : -u.η ≤ F.d := F.lo
++      have n := mul_nonneg (mul_nonneg u.ap.le (by linarith only [hl] : (0:ℝ) ≤ L))
++        (show 0 ≤ s.RQ 0 by simpa [Scale.RQ] using fit.rp)
++      have z := pow_le_pow_left₀ (sub_nonneg.mpr (d.trans n))
++        (show u.a*L*s.RQ 0-F.d ≤ u.η+u.a*L*s.RQ 0 by linarith only [lo]) 2
++      linarith only [z,neg]
++    intro _
++    have nn : 0 ≤ s.T 0 := by simpa [Scale.T] using fit.tp
++    have n := pow_le_pow_left₀ nn (show s.T 0 ≤ s.T u.x by
++      unfold Scale.T; linarith only [mul_pos fit.cp u.xp]) 2
++    linarith only [pos,sq_nonneg u.x,mul_le_mul_of_nonneg_left n (by norm_num [eps] : 0 ≤ eps)]
++
+@@ -71,5 +102,5 @@
+-  have b := interval h.le d1 (u.a*6.1*u.base.b) (u.a*6.1*u.base.q)
+-    (by have v := u.bx'; unfold Scale.Q at v;linarith only [v])
+-    (by have v := u.b1'; unfold Scale.Q at v;linarith only [v])
+-  have t := F.baseMoment p le_rfl d0
+-    (max (F.d^2+eps*u.base.T F.d^2) ((u.a*6.1*u.base.Q F.d)^2+eps*u.base.T F.d^2))
++  have b := interval h.le d1 (u.a*6.0157*u.base.B) (u.a*6.0157*u.base.R)
++    (by have v := u.bx'; unfold Scale.RQ at v;linarith only [v])
++    (by have v := u.b1'; unfold Scale.RQ at v;linarith only [v])
++  have t := F.baseMoment u.fg (by norm_num) p le_rfl d0
++    (max (F.d^2+eps*(u.base.T F.d^2-u.N)) ((u.a*6.0157*u.base.RQ F.d)^2+eps*(u.base.T F.d^2-u.N)))
+@@ -84,2 +115,2 @@
+-  rcases max_choice (F.d^2+eps*u.base.T F.d^2)
+-    ((u.a*6.1*u.base.Q F.d)^2+eps*u.base.T F.d^2) with e|e
++  rcases max_choice (F.d^2+eps*(u.base.T F.d^2-u.N))
++    ((u.a*6.0157*u.base.RQ F.d)^2+eps*(u.base.T F.d^2-u.N)) with e|e
+@@ -87 +118 @@
+-  rw [e] at t;unfold Scale.Q at t;norm_num at b t z;linarith only [z,b,t,hb]
++  rw [e] at t;unfold Scale.RQ at t;norm_num at b t z;linarith only [z,b,t,hb]
+@@ -98,40 +128,0 @@
+-
+-theorem state : Nonempty F.State := by
+-  obtain ⟨p⟩ := F.route (O:=F.L) (B:=fun _ => ∅) u.fg Subset.rfl (by simp [mass,u.v0])
+-  have cap := p.packed u.d0 rfl
+-  have cap' : p.price.Cap F.Y (fun _ => 0) F.k := by
+-    intro I hi ind
+-    simpa only [sum_const_zero,sub_zero] using cap I hi ind
+-  have hb : F.beta ≤ 2*p.charge := by
+-    have b := cap'.potential (fun _ => le_rfl)
+-    simp only [pot,sum_const_zero,mul_zero,sub_zero] at b
+-    rw [p.baseEq u.d0]
+-    change M.phi F.Y - 2*M.ρ^2*rect p.price.cost F.Y F.Y ≤ F.k at b
+-    unfold beta; linarith only [b]
+-  have dx := F.major p hb
+-  have bd : 6.1*p.charge ≤ F.beta + 2*u.U := by
+-    rcases le_total 0 F.d with d|d
+-    · exact F.baseMoment p dx u.xp.le _ (.inr ⟨d,u.upos'⟩) (fun _ => u.upos)
+-    apply F.baseMoment p d le_rfl
+-    · left
+-      have lo : -u.η ≤ F.d := F.lo
+-      have n := mul_nonneg (mul_nonneg u.ap.le (by norm_num : (0:ℝ) ≤ 6.1))
+-        (show 0 ≤ u.base.Q 0 by simpa [Scale.Q] using u.fg.qp)
+-      have z := pow_le_pow_left₀ (sub_nonneg.mpr (d.trans n))
+-        (show u.a*6.1*u.base.Q 0-F.d ≤ u.η+u.a*6.1*u.base.Q 0 by linarith only [lo]) 2
+-      linarith only [z,u.uneg]
+-    intro _
+-    have nn : 0 ≤ u.base.T 0 := by simpa [Scale.T] using u.fg.tp
+-    have n := pow_le_pow_left₀ nn (show u.base.T 0 ≤ u.base.T u.x by
+-      unfold Scale.T; linarith only [mul_pos u.fg.cp u.xp]) 2
+-    linarith only [u.upos,sq_nonneg u.x,mul_le_mul_of_nonneg_left n (by norm_num [eps] : 0 ≤ eps)]
+-  have top : F.beta ≤ u.β := by linarith only [hb,bd,u.bet]
+-  rw [p.baseEq u.d0] at bd
+-  unfold d at dx
+-  unfold beta at bd
+-  obtain ⟨P,pack,cheap⟩ := p.price.penalized F.Y F.kpos cap
+-    (show M.mass F.Y ≤ F.k+0.043 by linarith only [dx,u.xp']) u.err
+-    (show (F.k:ℝ)-2*u.U ≤ M.phi F.Y - 6.1*M.ρ^2*rect p.price.cost F.Y F.Y by linarith only [bd])
+-  obtain ⟨H,rows,cost,move⟩ := M.minimize pack (U:=u.U) ((sum_le_sum fun S _ =>
+-    le_add_of_nonneg_left (sq_nonneg (1-p.price.mass S))).trans cheap)
+-  exact ⟨⟨P,H,rows,pack.count,cost,move,top,dx⟩⟩
+--- a/New617/Config.lean
++++ b/New617/Config.lean
+@@ -26,0 +27,2 @@
++  B : ℝ
++  R : ℝ
+@@ -28,0 +31 @@
++def Scale.RQ (s : Scale) (d : ℝ) := s.R+s.B*d
+@@ -30,2 +33,2 @@
+-def Scale.load (s : Scale) (a m : ℝ) := max (s.h*a) (s.b*m)
+-structure Fits (s : Scale) (a m w V p A n j L : ℝ) : Prop where
++def Scale.load (s : Scale) (a m : ℝ) := max (s.h*a+s.B*m) (s.b*m)
++structure Fits (s : Scale) (a m w V p drift A n K paid j L : ℝ) : Prop where
+@@ -42,4 +45,6 @@
+-  small : (s.v = 0 ∧ s.D=0 ∧
+-      w+p ≤ s.h*w*(1-w-p) ∧ V+p ≤ s.h*V*(1-V-p)) ∨
+-    (s.v+p < 1 ∧ 1 ≤ s.h*(1-p-V)*(1-p-s.v) ∧ A*(s.v+p) ≤ s.D*(1-s.v-p))
+-  glob : s.h*a ≤ s.M
++  small : (s.v = 0 ∧ s.D=0 ∧ s.B ≤ s.h ∧
++      (w+(p-drift*(V-w)))*(1-s.B*w) ≤ s.h*w*(1-w-(p-drift*(V-w))) ∧ (V+p)*(1-s.B*V) ≤ s.h*V*(1-V-p)) ∨
++    (w ≤ s.v ∧ s.v+(p-drift*(V-s.v)) < 1 ∧
++      1+drift ≤ s.h*(1-p-V)*(1-(p-drift*(V-s.v))-s.v) ∧
++      A*(s.v+(p-drift*(V-s.v))) ≤ s.D*(1-s.v-(p-drift*(V-s.v))))
++  glob : s.h*a+s.B*m ≤ s.M
+@@ -50,4 +55,10 @@
+-  cq : s.b ≤ s.q
+-  cq' : s.b+(s.h-s.b)*A ≤ s.q
+-  ct : n+j+s.c ≤ s.t
+-  ct' : n+j+1/m ≤ s.t
++  cq : s.b*(1-paid) ≤ s.q
++  cq' : s.b*(1-paid)+(s.h-s.b)*A ≤ s.q
++  Bp : 0 ≤ s.B
++  Bb : s.B ≤ s.b
++  rp : 0 ≤ s.R
++  Bs : s.b*m ≤ s.B*m + s.h*a
++  cr : s.B*(1-paid) ≤ s.R
++  cr' : s.B*(1-paid)+(s.h-s.B)*A ≤ s.R
++  ct : n+j+s.c*(1-paid) ≤ s.t
++  ct' : K+j+s.c*(1-paid-m*(K-n)) ≤ s.t
+@@ -70,0 +82 @@
++  drift : ℝ
+@@ -82,0 +95,2 @@
++  coarse : Scale
++  Ub : ℝ
+@@ -87,0 +102,7 @@
++  cut : ℝ
++  paid : ℝ
++  last : ℕ
++  E2 : ℝ
++  rawU : ℝ
++  factor : ℝ
++  extra : ℝ
+@@ -102 +123,2 @@
+-  kcap : (N:ℝ)+1/m ≤ K
++  kcap : (last:ℝ) ≤ K
++  order : N ≤ last
+@@ -105,0 +128,3 @@
++  dp : 0 ≤ drift
++  leftPad : eps ≤ p-drift*(V-w)
++  leftSparse : a < (2*(p-drift*(V-w))-2*eps)*(1-w-(p-drift*(V-w)))
+@@ -110 +135 @@
+-  eta : (P-1)*A ≤ η
++  eta : (P-1)*A ≤ η ∨ (P-1)*(1-paid) ≤ P*η
+@@ -122 +147 @@
+-  gu : plus+eps/2 < γ
++  gu : eps < 2*σ
+@@ -124 +149 @@
+-  gain : U+η < (2*(γ+η)-eps)*(σ-eps/2)
++  gain : U+η ≤ (γ-eps)*(2*σ-eps)
+@@ -128,2 +153,8 @@
+-  err : 2*U ≤ 0.068
+-  bet : 4*U ≤ (6.1-2)*β
++  rawPos : 0 < rawU
++  rawCost : rawU ≤ 0.033
++  rawLo : rawU ≤ (0.06-η)*(1-eps)
++  rawHi : rawU ≤ 0.035*(1-eps)
++  reduced : 0.55*rawU ≤ U
++  mult : (1+plus)/(1-minus)+U/(1-minus)^2 ≤ factor
++  fee : (factor-1)*U+2*U^2/((1-minus)*(1+plus)) ≤ factor*extra
++  bet : 2*(Ub+6.0157*extra) ≤ (6.0157-1)*β
+@@ -134 +165,4 @@
+-  fg : Fits base a m w V p A N 0 6.1
++  fc : Fits coarse a m w V p drift A N K paid 0 4.53
++  vc : coarse.v = 0
++  dc : coarse.D = 0
++  fg : Fits base a m w V p drift A N K paid 0 6.0157
+@@ -137 +171 @@
+-  fs : Fits single a m w V p A N 1 1
++  fs : Fits single a m w V p drift A N K paid 1 1
+@@ -139 +173 @@
+-  ft : Fits two a m w V p A N 2 1
++  ft : Fits two a m w V p drift A N K paid 2 1
+@@ -141,10 +175,13 @@
+-  bx : 2*(x^2+eps*base.T x^2) < (6.1-2)*(2*x-x^2-eps*K*(K+1))
+-  bx' : 2*((a*6.1*base.Q x)^2+eps*base.T x^2) < (6.1-2)*(2*x-x^2-eps*K*(K+1))
+-  b1 : 2*(1+eps*base.T 1^2) < (6.1-2)*(1-eps*K*(K+1))
+-  b1' : 2*((a*6.1*base.Q 1)^2+eps*base.T 1^2) < (6.1-2)*(1-eps*K*(K+1))
+-  uneg : (η+a*6.1*base.Q 0)^2+eps*base.T 0^2 ≤ 2*U
+-  upos : x^2+eps*base.T x^2 ≤ 2*U
+-  upos' : (a*6.1*base.Q x)^2+eps*base.T x^2 ≤ 2*U
+-  g0 : β+(η+a)^2+eps*(K+2)^2 ≤ 2*G
+-  g1 : β+x^2+eps*(K+2)^2 ≤ 2*G
+-  gs1 : G+g*single.Q x ≤ W
++  bx : 2*(x^2+eps*(base.T x^2-N)) < (6.0157-2)*(2*x-x^2-eps*K*(K+1))
++  bx' : 2*((a*6.0157*base.RQ x)^2+eps*(base.T x^2-N)) < (6.0157-2)*(2*x-x^2-eps*K*(K+1))
++  b1 : 2*(1+eps*(base.T 1^2-N)) < (6.0157-2)*(1-eps*K*(K+1))
++  b1' : 2*((a*6.0157*base.RQ 1)^2+eps*(base.T 1^2-N)) < (6.0157-2)*(1-eps*K*(K+1))
++  uneg : (η+a*6.0157*base.RQ 0)^2+eps*(base.T 0^2-N) ≤ 2*Ub
++  upos : x^2+eps*(base.T x^2-N) ≤ 2*Ub
++  upos' : (a*6.0157*base.RQ x)^2+eps*(base.T x^2-N) ≤ 2*Ub
++  cneg : (η+a*4.53*coarse.RQ 0)^2+eps*(coarse.T 0^2-N) ≤ 2*rawU
++  cpos : x^2+eps*(coarse.T x^2-N) ≤ 2*rawU
++  cpos' : (a*4.53*coarse.RQ x)^2+eps*(coarse.T x^2-N) ≤ 2*rawU
++  g0 : β+η^2+2*η*a+eps*K*(K+1) ≤ 2*G
++  g1 : x ≤ 2*(1-eps*(K+1))
++  gs1 : G+a^2*single.RQ x+eps*single.Q x ≤ W
+@@ -153,18 +190,23 @@
+-  s0 : 2*U+x^2+eps*single.T x^2 ≤ 2*C1
+-  s1 : 2*U+(η+a*(single.Q x+1))^2+eps*single.T x^2 ≤ 2*C1
+-  t0 : 2*U+x^2+eps*two.T x^2 ≤ 2*C2
+-  t1 : 2*U+(η+a*(two.Q x+2))^2+eps*two.T x^2 ≤ 2*C2
+-  range0 : σ ≤ (1-minus-γ)/2
+-  range1 : (1-minus-γ)/2 ≤ 1-a-ξ-w
+-  range2 : 1-a-ξ-w ≤ 1+plus
+-  h0 : OneTest C1 W single.M θ (σ-single.D) (1-minus-γ-σ) (1-a-ξ-σ) σ
+-  h1 : OneTest C1 W single.M θ ((1-minus-γ)/2-single.D) ((1-minus-γ)/2)
+-    (1-a-ξ-(1-minus-γ)/2) ((1-minus-γ)/2)
+-  h2 : OneTest C1 W single.M θ (1-a-ξ-w-single.D) (1-a-ξ-w) w (1-a-ξ-w)
+-  h3 : OneTest C1 W single.M θ (1+plus-single.D) (1+plus) w (1+plus)
+-  l0 : OneTest C1 W single.M θ (1-minus-γ-σ-single.D) (1-minus-γ-σ) (σ-a*P) σ
+-  l1 : OneTest C1 W single.M θ (1-minus-γ-(V+a*P)-single.D) (1-minus-γ-(V+a*P)) V (V+a*P)
+-  tpos : 0 < 1-2*(σ+γ)-minus-two.D
+-  tlist : 1-2*(σ+γ) ≤ 1-a-σ-ξ-lam
+-  tfinal : C2/(1-2*(σ+γ))+two.M*(σ-θ) +
+-    (1-2*(σ+γ)-minus-two.D)*g/(1-a-σ-ξ-lam)^2 < 1-2*(σ+γ)-minus-two.D
++  s0 : 2*U+x^2+eps*(single.T x^2-N) ≤ 2*C1
++  s1 : 2*U+(η+a*(single.RQ x+1))^2+eps*(single.T x^2-N) ≤ 2*C1
++  t0 : 2*U+x^2+eps*(two.T x^2-N) ≤ 2*C2
++  t1 : 2*U+(η+a*(two.RQ x+2))^2+eps*(two.T x^2-N) ≤ 2*C2
++  range0 : σ ≤ (1-γ)/2
++  range1 : (1-γ)/2 ≤ 1-a-ξ-cut
++  range2 : 1-a-ξ-cut ≤ 1+plus
++  h0 : OneTest C1 W single.M θ (σ-single.D) (1-γ-σ) (1-a-ξ-σ) σ
++  h1 : OneTest C1 W single.M θ ((1-γ)/2-single.D) ((1-γ)/2)
++    (1-a-ξ-(1-γ)/2) ((1-γ)/2)
++  h2 : OneTest C1 W single.M θ (1-a-ξ-cut-single.D) (1-a-ξ-cut) cut (1-a-ξ-cut)
++  h3 : OneTest C1 W single.M θ (1+plus-single.D) (1+plus) cut (1+plus)
++  h4 : OneTest C1 W single.M (1-a-ξ-cut) (1-a-ξ-cut-single.D) (1-a-ξ-cut) w (1-a-ξ-cut)
++  credit1 : (P-1)*A ≤ single.D
++  credit2 : (P-1)*A ≤ two.D
++  l0 : OneTest C1 W single.M θ (1-γ-σ+η-single.D) (1-γ-σ) (σ-a*P) σ
++  l1 : OneTest C1 W single.M θ (1-γ-(V+a*P)+η-single.D) (1-γ-(V+a*P)) V (V+a*P)
++  tpos : 0 < 1-2*(σ+γ)+2*η-two.D
++  epos : 0 < E2
++  elist : E2 ≤ 1-2*σ-2*eps
++  tlist : E2 ≤ 1-a-σ-ξ-lam
++  tfinal : C2/E2+two.M*(σ-θ) +
++    (1-2*(σ+γ)+2*η-two.D)*g/(1-a-σ-ξ-lam)^2 < 1-2*(σ+γ)+2*η-two.D
+--- a/New617/Energy.lean
++++ b/New617/Energy.lean
+@@ -12 +12 @@
+-    {Q T : ℝ} (hq : (∑ i ∈ F.L, q i) ≤ Q) (ht : F.k + (∑ i ∈ F.L, q i) ≤ T) :
++    {Q T : ℝ} (hq : (∑ i ∈ F.L, q i*F.a i) ≤ u.a*Q) (ht : F.k + (∑ i ∈ F.L, q i) ≤ T) :
+@@ -14 +14 @@
+-        (F.d - ∑ i ∈ F.L, q i*F.a i)^2 + eps*T^2 ∧
++        (F.d - ∑ i ∈ F.L, q i*F.a i)^2 + eps*(T^2-u.N) ∧
+@@ -22,6 +22,7 @@
+-  · exact (mul_le_mul_of_nonneg_left ((sub_le_self _ (Nat.cast_nonneg _)).trans
+-      (pow_le_pow_left₀ t ht 2)) M.pos.le).trans (mul_le_mul_of_nonneg_right F.hρ (sq_nonneg _))
+-  rw [mul_comm]
+-  refine le_trans ?_ (mul_le_mul_of_nonneg_right hq u.ap.le)
+-  rw [sum_mul]
+-  exact sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (F.a1 hi) (h i hi).1
++  · have kn : (u.N:ℝ) ≤ F.k := Nat.cast_le.mpr F.low
++    have kt : (F.k:ℝ) ≤ T := (le_add_of_nonneg_right n).trans ht
++    have atLeast : 1 ≤ (F.k:ℝ) := by exact_mod_cast F.kpos
++    have nn : 0 ≤ T^2-(u.N:ℝ) := by nlinarith only [kn,kt,atLeast]
++    exact (mul_le_mul_of_nonneg_left (sub_le_sub (pow_le_pow_left₀ t ht 2) kn) M.pos.le).trans
++      (mul_le_mul_of_nonneg_right F.hρ nn)
++  exact hq
+@@ -30,2 +31,2 @@
+-    {Q T b : ℝ} (hq : (∑ i ∈ F.L, q i) ≤ Q) (ht : F.k + (∑ i ∈ F.L, q i) ≤ T)
+-    (neg : (u.η + u.a*Q)^2 + eps*T^2 ≤ b) (pos : u.x^2 + eps*T^2 ≤ b)
++    {Q T b : ℝ} (hq : (∑ i ∈ F.L, q i*F.a i) ≤ u.a*Q) (ht : F.k + (∑ i ∈ F.L, q i) ≤ T)
++    (neg : (u.η + u.a*Q)^2 + eps*(T^2-u.N) ≤ b) (pos : u.x^2 + eps*(T^2-u.N) ≤ b)
+--- a/New617/Extend.lean
++++ b/New617/Extend.lean
+@@ -1,0 +2 @@
++public import New617.Sharp
+@@ -9,0 +11,35 @@
++
++/-- Only rows avoiding the prescribed vertices incur a blocking cost.
++The other rows are sampled separately. -/
++def afford (R : Finset V) (z : ℝ) : Prop :=
++  ∀ O : Finset V, (∀ i ∈ O, ∀ x ∈ R, ¬touch M.G i x) →
++    (∑ x ∈ R, ∑ i ∈ F.L, if i ∈ O then s.remaining i x else 0) ≤ z-u.θ
++
++lemma afford_total {R : Finset V} {z : ℝ} (high : u.θ ≤ z) (cheap : ∑ x ∈ R, s.total x ≤ z) :
++    s.afford R z := by
++  intro O _
++  have d := Residual617.sum_after_blocking R s.total
++    (fun x _ => s.total_nn x) u.θp.le cheap
++  rw [max_eq_left (sub_nonneg.mpr high)] at d
++  refine le_trans (b := ∑ x ∈ R, s.budget x) (sum_le_sum fun x _ => ?_) d
++  refine le_trans (sum_le_sum fun i _ => ?_) (s.remaining_sum x)
++  split
++  · exact le_rfl
++  exact s.remaining_nn i x
++
++lemma afford_special {x i : V} (hi : i ∈ F.L) (t : touch M.G i x)
++    {z c : ℝ} (total : s.total x ≤ z) (earned : c ≤ s.credit (.inl i) x) :
++    s.afford {x} (z-c+u.θ) := by
++  intro O away
++  have out : i ∉ O := fun h => away _ h x (mem_singleton_self _) t
++  rw [sum_singleton,add_sub_cancel_right,le_sub_iff_add_le]
++  have price : c ≤ ∑ j ∈ F.L, if j = i then c else 0 := by simp [hi]
++  refine (add_le_add le_rfl price).trans ?_
++  rw [← sum_add_distrib]
++  refine (sum_le_sum fun j _ => ?_).trans ((s.light_sum x).trans total)
++  by_cases e : j = i
++  · subst j; simpa [out] using earned
++  rw [ite_eq_right e,add_zero]
++  split
++  · exact max_le (sub_le_self _ u.θp.le) (s.credit_nn _ _)
++  exact s.credit_nn _ _
+@@ -23,2 +59 @@
+-  high : u.θ ≤ z
+-  cheap : ∑ x ∈ R, s.total x ≤ z
++  cheap : s.afford R z
+@@ -28,2 +63,3 @@
+-lemma Need.select (n : s.Need I R K j z D E f a.D)
+-    (fit : Fits a u.a u.m u.w u.V u.p u.A u.N j 1)
++lemma Need.select (n : s.Need I R K j z D E f (a.D-F.debt))
++    (credit : (u.P-1)*u.A ≤ a.D)
++    (fit : Fits a u.a u.m u.w u.V u.p u.drift u.A u.N u.K u.paid j 1)
+@@ -30,0 +67 @@
++    (away : ∀ i ∈ O, ∀ x ∈ R, ¬touch M.G i x)
+@@ -48 +85 @@
+-    linarith only [p.leftBound (sub i hi),n.one i hi]
++    linarith only [p.leftBoundCredit credit (sub i hi),n.one i hi]
+@@ -54 +91 @@
+-    linarith only [p.leftPair (sub i hi) (sub l hl) dis,n.two i hi l hl ne]
++    linarith only [p.leftPairCredit credit (sub i hi) (sub l hl) dis,n.two i hi l hl ne]
+@@ -62 +99 @@
+-  · have b := p.totalFee fit s R S fp n.high n.cheap block
++  · have b := p.totalFee fit s R S fp (n.cheap O away) block
+@@ -81,2 +118,3 @@
+-theorem Need.exclude (n : s.Need I R K j z D E f a.D)
+-    (fit : Fits a u.a u.m u.w u.V u.p u.A u.N j 1)
++theorem Need.exclude (n : s.Need I R K j z D E f (a.D-F.debt))
++    (credit : (u.P-1)*u.A ≤ a.D)
++    (fit : Fits a u.a u.m u.w u.V u.p u.drift u.A u.N u.K u.paid j 1)
+@@ -84,2 +122,2 @@
+-    (neg : 2*u.U+(u.η+u.a*(a.Q u.x+j))^2+eps*a.T u.x^2 ≤ 2*C)
+-    (pos : 2*u.U+u.x^2+eps*a.T u.x^2 ≤ 2*C)
++    (neg : 2*u.U+(u.η+u.a*(a.RQ u.x+j))^2+eps*(a.T u.x^2-u.N) ≤ 2*C)
++    (pos : 2*u.U+u.x^2+eps*(a.T u.x^2-u.N) ≤ 2*C)
+@@ -108 +146 @@
+-  obtain ⟨Z,hz,card,good,safe,bill⟩ := n.select fit p block S dp ep fp
++  obtain ⟨Z,hz,card,good,safe,bill⟩ := n.select credit fit p block away S dp ep fp
+@@ -123,8 +161 @@
+-    refine s.specialBound sl (sc.trans_eq eq) (fun i hi => ?_) ?_
+-    · unfold active;split
+-      · exact (F.load_bounds u.fs hi).1
+-      exact le_rfl
+-    refine le_trans (sum_le_sum fun i hi => ?_) (F.loads u.fs zero_lt_one s.dx u.xp.le).1
+-    unfold active;split
+-    · exact le_rfl
+-    exact (F.load_bounds u.fs hi).1
++    exact s.sharpSpecial sl (sc.trans_eq eq) O u.g0 u.g1 u.gs1
+--- a/New617/Fee.lean
++++ b/New617/Fee.lean
+@@ -14 +14 @@
+-lemma blocked (fit : Fits s u.a u.m u.w u.V u.p u.A u.N j 1)
++lemma blocked (fit : Fits s u.a u.m u.w u.V u.p u.drift u.A u.N u.K u.paid j 1)
+@@ -17,2 +17 @@
+-    M.ρ * F.hit p.sumP x ≤ s.M * state.budget x := by
+-  refine le_trans ?_ (mul_le_mul_of_nonneg_left (state.remaining_sum x) fit.mp.le)
++    M.ρ * F.hit p.sumP x ≤ s.M * ∑ i ∈ F.L, if i ∈ O then state.remaining i x else 0 := by
+@@ -27 +26,2 @@
+-  · refine le_trans ?_ (mul_le_mul_of_nonneg_left (h i io) fit.mp.le)
++  · rw [ite_eq_left io]
++    refine le_trans ?_ (mul_le_mul_of_nonneg_left (h i io) fit.mp.le)
+@@ -37,2 +37 @@
+-  simp only [avg,z,zero_mul,sum_const_zero,mul_zero]
+-  exact mul_nonneg fit.mp.le (state.remaining_nn ..)
++  simp [avg,z,io]
+@@ -40 +39 @@
+-lemma totalFee (fit : Fits s u.a u.m u.w u.V u.p u.A u.N j 1)
++lemma totalFee (fit : Fits s u.a u.m u.w u.V u.p u.drift u.A u.N u.K u.paid j 1)
+@@ -42 +41 @@
+-    (high : u.θ ≤ z) (cheap : ∑ x ∈ R, state.total x ≤ z)
++    (n : (∑ x ∈ R, ∑ i ∈ F.L, if i ∈ O then state.remaining i x else 0) ≤ z-u.θ)
+@@ -60,5 +58,0 @@
+-    have n : (∑ x ∈ R, state.budget x) ≤ z-u.θ := by
+-      have d := Residual617.sum_after_blocking R state.total
+-        (fun x _ => state.total_nn x) u.θp.le cheap
+-      rw [max_eq_left (sub_nonneg.mpr high)] at d
+-      exact d
+@@ -78 +72 @@
+-lemma spend (fit : Fits s u.a u.m u.w u.V u.p u.A u.N j 1)
++lemma spend (fit : Fits s u.a u.m u.w u.V u.p u.drift u.A u.N u.K u.paid j 1)
+@@ -80,2 +74,2 @@
+-    (C : ℝ) (neg : 2*u.U+(u.η+u.a*(s.Q u.x+j))^2+eps*s.T u.x^2 ≤ 2*C)
+-    (pos : 2*u.U+u.x^2+eps*s.T u.x^2 ≤ 2*C) :
++    (C : ℝ) (neg : 2*u.U+(u.η+u.a*(s.RQ u.x+j))^2+eps*(s.T u.x^2-u.N) ≤ 2*C)
++    (pos : 2*u.U+u.x^2+eps*(s.T u.x^2-u.N) ≤ 2*C) :
+@@ -103,2 +97,17 @@
+-  have t := F.errorBound val (Q:=s.Q u.x+j) (T:=s.T u.x) (b:=2*C-2*u.U)
+-    (by linarith only [sz,eq,up,bounds.1]) (by linarith only [sz,eq,up,bounds.2])
++  have weighted : (∑ i ∈ F.L, a i * F.a i) ≤ u.a*(s.RQ u.x+j) := by
++    have pay := F.deficitLoads fit state.dx
++    have eq' : (∑ i ∈ F.L, a i * F.a i) ≤
++        (∑ i ∈ F.L, mark S i*u.a) + ∑ i ∈ F.L, F.load s i * F.a i := by
++      rw [← sum_add_distrib]
++      refine sum_le_sum fun i hi => ?_
++      unfold a
++      rw [add_mul]
++      refine add_le_add (mul_le_mul_of_nonneg_left (F.a1 hi) (by unfold mark; split <;> norm_num)) ?_
++      refine mul_le_mul_of_nonneg_right ?_ (F.a0 hi)
++      unfold w active;split
++      · exact le_rfl
++      exact (F.load_bounds fit hi).1
++    rw [← sum_mul,F.markSum sub] at eq'
++    linarith only [eq',pay,mul_le_mul_of_nonneg_right sz u.ap.le]
++  have t := F.errorBound val (Q:=s.RQ u.x+j) (T:=s.T u.x) (b:=2*C-2*u.U)
++    weighted (by linarith only [sz,eq,up,bounds.2])
+--- a/New617/Frame.lean
++++ b/New617/Frame.lean
+@@ -28 +27,0 @@
+-  growBound : (k:ℝ) ≤ u.N + 1/u.m
+@@ -42,2 +41,3 @@
+-    M.mass ((W i).filter fun y => M.mass (M.options P i y) ≤ z)
+-      ≤ (1-M.mass (singles M.G P i))/(1-z-u.p)*(z+u.p)
++    ((W i).filter fun y => M.mass (M.options P i y) ≤ z).Nonempty →
++    M.mass ((W i).filter fun y => M.mass (M.options P i y) ≤ z) + max 0 (M.mass (B i)-1)
++      ≤ (1-M.mass (singles M.G P i))/(1-z-(u.p-u.drift*(u.V-z)))*(z+(u.p-u.drift*(u.V-z)))
+@@ -46 +46 @@
+-    ≤ 1-u.m*(k-u.N:ℝ)+(M.mass Y-k)
++    ≤ 1-u.paid-u.m*(k-u.N:ℝ)+(M.mass Y-k)
+@@ -48,0 +49 @@
++  filled : -(M.mass Y-k) ≤ ∑ i ∈ L, max 0 (M.mass (B i)-1)
+@@ -50 +51 @@
+-variable {u : Setup} {P T : Finset V}
++variable {plan : Plan} {P T : Finset V}
+@@ -54,2 +55,2 @@
+-    (seed : Seed u P T (fun i => 1-M.mass (singles M.G P i))) :
+-    Nonempty (M.Frame u r) := by
++    (seed : Seed plan P T (fun i => 1-M.mass (singles M.G P i))) :
++    ∃ u : Setup, Nonempty (M.Frame u r) := by
+@@ -57 +58,3 @@
+-  obtain ⟨H,hp,th,paid,limit⟩ := M.grow P (M.twins P) (support M.G P) T u seed.inc seed.size
++  obtain ⟨u,H,hp,th,ua,uA,low,high,paid,limit⟩ :=
++    M.grow P (M.twins P) (support M.G P) T plan seed.inc seed.size tw
++  refine ⟨u,?_⟩
+@@ -62,5 +64,0 @@
+-  have low : u.N ≤ H.card := seed.size ▸ card_le_card th
+-  have high : (H.card:ℝ) ≤ u.K := by
+-    have h := (paid.trans (M.mass_mono ih)).trans tw
+-    have x := (le_div_iff₀' u.mp).mpr h
+-    linarith only [x,u.kcap]
+@@ -70 +68 @@
+-    (seed.light i (sdiff_subset_sdiff Subset.rfl th h))
++    ((seed.light i (sdiff_subset_sdiff Subset.rfl th h)).trans_eq ua.symm)
+@@ -101 +99 @@
+-      (fun i m _ => nn _ (mem_sdiff.mp m).1)).trans seed.budget
++      (fun i m _ => nn _ (mem_sdiff.mp m).1)).trans (seed.budget.trans_eq uA.symm)
+@@ -125,2 +123,2 @@
+-      1-u.m*(H.card-u.N:ℝ)+(M.mass Y-H.card) := by
+-    change u.m*_ ≤ M.mass I at paid
++      1-u.paid-u.m*(H.card-u.N:ℝ)+(M.mass Y-H.card) := by
++    change u.paid + u.m*_ ≤ M.mass I at paid
+@@ -132 +130,8 @@
+-    linarith only [h,ord,u.eta,M.pos,mul_le_mul_of_nonneg_right defle (sub_nonneg.mpr u.pmin)]
++    rcases u.eta with left|right
++    · linarith only [h,ord,left,M.pos,mul_le_mul_of_nonneg_right defle (sub_nonneg.mpr u.pmin)]
++    have slack := mul_nonneg u.mp.le (sub_nonneg.mpr (Nat.cast_le.mpr low : (u.N:ℝ) ≤ H.card))
++    have wi := sum_nonneg (s:=L) fun i _ => M.mass_nn (W i)
++    have spare : (∑ i ∈ L, (1-M.mass (C i))) ≤ 1-u.paid+(M.mass Y-H.card) := by
++      linarith only [pair,slack,wi]
++    apply le_of_mul_le_mul_left _ (zero_lt_one.trans_le u.pmin)
++    linarith only [right,h,ord,M.pos,mul_le_mul_of_nonneg_right spare (sub_nonneg.mpr u.pmin)]
+@@ -142 +147,7 @@
+-  refine ⟨⟨P,L,Y,H.card,B,W,l,tiny,rate,floor,hn,count,low,high,by linarith only [(le_div_iff₀' u.mp).mpr ((paid.trans (M.mass_mono ih)).trans tw)],rfl,inc,sep,
++  have filled : -(M.mass Y-H.card) ≤ ∑ i ∈ L, max 0 (M.mass (B i)-1) := by
++    calc
++      _ ≤ ∑ i ∈ L, (M.mass (B i)-1) := by
++        rw [sum_sub_distrib,sum_const,nsmul_eq_mul,mul_one]
++        linarith only [tot,M.pos]
++      _ ≤ _ := sum_le_sum fun _ _ => le_max_right ..
++  refine ⟨⟨P,L,Y,H.card,B,W,l,tiny,rate,floor,hn,count,low,high,rfl,inc,sep,
+@@ -144 +155 @@
+-    defle,pair,lo,hi⟩⟩
++    defle,pair,lo,hi,filled⟩⟩
+@@ -198,6 +209,10 @@
+-  intro i h z hz
+-  refine (M.mass_mono ?_).trans (qcdf i h z hz)
+-  intro y hy
+-  obtain ⟨hy,t⟩ := mem_filter.mp hy
+-  rw [M.option_mass] at t
+-  exact mem_filter.mpr ⟨hy,t⟩
++  intro i h z hz ne
++  have sub : ((W i).filter fun y => M.mass (M.options P i y) ≤ z) ⊆
++      ((Z i \ Q i).filter fun y => M.miss (C i) y ≤ z) := by
++    intro y hy
++    obtain ⟨hy,t⟩ := mem_filter.mp hy
++    rw [M.option_mass] at t
++    exact mem_filter.mpr ⟨hy,t⟩
++  have hh := qcdf i h z hz (ne.mono sub)
++  rw [show M.mass (B i)-1 = M.mass (X i) - (1-M.mass (C i)) by linarith only [eq i h]]
++  exact (add_le_add (M.mass_mono sub) le_rfl).trans hh
+--- a/New617/Loads.lean
++++ b/New617/Loads.lean
+@@ -12,2 +12,3 @@
+-/-- Bounds on the excess supply in every prefix of the ordered lists. -/
+-lemma Fits.prefix_bound (a : Fits s u.a u.m u.w u.V u.p u.A u.N j l)
++/-- At the base scale, the affine load charges the prefix a fraction Bz
++of its own mass. In the other scales the allowance covers the prefix loss. -/
++lemma Fits.prefix_bound (a : Fits s u.a u.m u.w u.V u.p u.drift u.A u.N u.K u.paid j l)
+@@ -15,5 +16,9 @@
+-    (z+u.p)/(1-z-u.p) ≤ s.D/u.A + s.h * max 0 (z-s.v) := by
+-  have den : 0 < 1-z-u.p := by linarith only [hi,u.p2]
+-  have dp := div_nonneg a.dp u.AP.le
+-  rcases a.small with ⟨v0,d0,lw,hV⟩|⟨pv,slope,drop⟩
+-  · rw [v0,d0,sub_zero,zero_div,zero_add,max_eq_right (u.wp.le.trans lo),div_le_iff₀ den]
++    (s.v = 0 ∧ (z+(u.p-u.drift*(u.V-z)))/(1-z-(u.p-u.drift*(u.V-z)))*(1-s.B*z) ≤ s.h*z) ∨
++    (z+(u.p-u.drift*(u.V-z)))/(1-z-(u.p-u.drift*(u.V-z))) ≤ s.D/u.A + s.h * max 0 (z-s.v) := by
++  have step : 1-u.p-u.V ≤ 1-z-(u.p-u.drift*(u.V-z)) := by
++    linarith only [hi,mul_nonneg u.dp (sub_nonneg.mpr hi)]
++  have den : 0 < 1-z-(u.p-u.drift*(u.V-z)) := by linarith only [step,u.p2]
++  have slopePos : 0 ≤ 1+u.drift := add_nonneg zero_le_one u.dp
++  rcases a.small with ⟨v0,_,bh,lw,hV⟩|⟨_,pv,slope,drop⟩
++  · refine .inl ⟨v0,?_⟩
++    rw [div_mul_eq_mul_div,div_le_iff₀ den]
+@@ -23 +28 @@
+-    have g := mul_nonneg (mul_nonneg a.hp.le (sub_nonneg.mpr hi))
++    have g := mul_nonneg (mul_nonneg (sub_nonneg.mpr bh) (sub_nonneg.mpr hi))
+@@ -25,3 +30,4 @@
+-    linarith only [h1,h2,g]
+-  have dv : 0 < 1-s.v-u.p := by linarith only [pv]
+-  have k : (s.v+u.p)/(1-s.v-u.p) ≤ s.D/u.A := by
++    linarith only [h1,h2,mul_nonneg slopePos g]
++  right
++  have dv : 0 < 1-s.v-(u.p-u.drift*(u.V-s.v)) := by linarith only [pv]
++  have k : (s.v+(u.p-u.drift*(u.V-s.v)))/(1-s.v-(u.p-u.drift*(u.V-s.v))) ≤ s.D/u.A := by
+@@ -33 +39 @@
+-    linarith only [h]
++    linarith only [mul_le_mul_of_nonneg_left h slopePos]
+@@ -36,2 +42,3 @@
+-  have t : 1 ≤ s.h*(1-z-u.p)*(1-s.v-u.p) := by
+-    linarith only [slope,mul_le_mul_of_nonneg_right hi (mul_nonneg a.hp.le dv.le)]
++  have t : 1+u.drift ≤
++      s.h*(1-z-(u.p-u.drift*(u.V-z)))*(1-s.v-(u.p-u.drift*(u.V-s.v))) := by
++    linarith only [slope,mul_le_mul_of_nonneg_right step (mul_nonneg a.hp.le dv.le)]
+@@ -44,0 +52,18 @@
++def debt := max 0 (-F.d)
++lemma debt_nonneg : 0 ≤ F.debt := le_max_left ..
++lemma debt_le : F.debt ≤ u.η := by
++  apply max_le u.ep.le
++  unfold d
++  linarith only [F.lo]
++
++/-- Excess already assigned to the row, counted once across all its prefixes. -/
++def paidRow (i : V) := max 0 (M.mass (F.B i)-1)
++lemma debt_sum : F.debt ≤ ∑ i ∈ F.L, F.paidRow i :=
++  max_le (sum_nonneg fun _ _ => le_max_left ..) F.filled
++
++/-- Truncate the credit for the base scale, which has no loss allowance. -/
++def rebate (s : Scale) (i : V) := min (F.paidRow i) (F.a i * (s.D/u.A))
++def allowance (s : Scale) (i : V) := F.a i * (s.D/u.A) - F.rebate s i
++lemma allowance_nonneg (s : Scale) (i : V) : 0 ≤ F.allowance s i :=
++  sub_nonneg.mpr (min_le_right ..)
++
+@@ -56 +81 @@
+-variable (fit : Fits s u.a u.m u.w u.V u.p u.A u.N j l)
++variable (fit : Fits s u.a u.m u.w u.V u.p u.drift u.A u.N u.K u.paid j l)
+@@ -57,0 +83,13 @@
++
++lemma rebate_nonneg {i} (hi : i ∈ F.L) : 0 ≤ F.rebate s i :=
++  le_min (le_max_left ..) (mul_nonneg (F.a0 hi) (div_nonneg fit.dp u.AP.le))
++
++lemma rebate_eq (cap : (u.P-1)*u.A ≤ s.D) {i} (hi : i ∈ F.L) :
++    F.rebate s i = F.paidRow i := by
++  apply min_eq_left
++  apply max_le
++  · exact mul_nonneg (F.a0 hi) (div_nonneg fit.dp u.AP.le)
++  have hp := (le_div_iff₀ u.AP).mpr cap
++  have hh := mul_le_mul_of_nonneg_left hp (F.a0 hi)
++  unfold a C at hh ⊢
++  linarith only [hh,F.more i hi]
+@@ -61,2 +99,3 @@
+-  exact ⟨le_max_of_le_left (mul_nonneg fit.hp.le (F.a0 hi)),
+-    max_le ((mul_le_mul_of_nonneg_left (F.a1 hi) fit.hp.le).trans fit.glob)
++  exact ⟨le_max_of_le_right (mul_nonneg fit.bp.le (M.mass_nn _)),
++    max_le ((add_le_add (mul_le_mul_of_nonneg_left (F.a1 hi) fit.hp.le)
++      (mul_le_mul_of_nonneg_left (F.small i hi) fit.Bp)).trans fit.glob)
+@@ -73 +112 @@
+-  have cap : D+B ≤ 1-u.m*(F.k-u.N:ℝ)+F.d := F.total
++  have cap : D+B ≤ 1-u.paid-u.m*(F.k-u.N:ℝ)+F.d := F.total
+@@ -75 +114 @@
+-  have bx := mul_le_mul_of_nonneg_left (show D+B ≤ 1+x by linarith only [cap,h,slack]) fit.bp.le
++  have bx := mul_le_mul_of_nonneg_left (show D+B ≤ 1-u.paid+x by linarith only [cap,h,slack]) fit.bp.le
+@@ -80,2 +119,2 @@
+-      · exact le_add_of_le_of_nonneg (mul_le_mul_of_nonneg_right (le_max_left ..) (F.a0 hi))
+-          (mul_nonneg fit.bp.le (M.mass_nn _))
++      · exact add_le_add (mul_le_mul_of_nonneg_right (le_max_left ..) (F.a0 hi))
++          (mul_le_mul_of_nonneg_right fit.Bb (M.mass_nn _))
+@@ -96,4 +135,6 @@
+-    rw [mul_max_of_nonneg _ _ scale.le,mul_add,← mul_assoc,← mul_assoc]
+-    exact max_le (le_add_of_le_of_nonneg (mul_le_mul_of_nonneg_right fit.sh nn)
+-      (mul_nonneg fit.cp.le mn)) (le_add_of_nonneg_of_le (mul_nonneg fit.cp.le nn)
+-      (mul_le_mul_of_nonneg_right fit.sb mn))
++    rw [mul_max_of_nonneg _ _ scale.le]
++    have b := mul_le_mul_of_nonneg_right fit.sb mn
++    apply max_le
++    · linarith only [mul_le_mul_of_nonneg_right fit.sh nn,b,
++        mul_le_mul_of_nonneg_right fit.Bb (mul_nonneg scale.le mn)]
++    linarith only [b,mul_nonneg fit.cp.le nn]
+@@ -103,2 +144 @@
+-  have k : (F.k:ℝ) ≤ u.N + 1/u.m := by
+-    exact F.growBound
++  have k := F.high
+@@ -111,2 +151,37 @@
+-  have eq : s.c*u.m*(1/u.m) = s.c := by have := u.mp; field_simp
+-  linarith only [z,t1,t2,km,eq,fit.ct']
++  linarith only [z,t1,t2,km,fit.ct']
++
++/-- Weighting by a row's deficit lets the same allowance pay for part
++of the second term of the load, even when that term is larger. -/
++lemma deficitLoads {x : ℝ} (h : F.d ≤ x) :
++    (∑ i ∈ F.L, F.load s i * F.a i) ≤ u.a * s.RQ x := by
++  let D := ∑ i ∈ F.L, F.a i
++  let B := ∑ i ∈ F.L, M.mass (F.W i)
++  have lo : (u.N:ℝ) ≤ F.k := Nat.cast_le.mpr F.low
++  have cap : D+B ≤ 1-u.paid-u.m*(F.k-u.N:ℝ)+F.d := F.total
++  have slack := mul_nonneg u.mp.le (sub_nonneg.mpr lo)
++  have bx := mul_le_mul_of_nonneg_left (show D+B ≤ 1-u.paid+x by linarith only [cap,h,slack]) fit.Bp
++  have t (i) (hi : i ∈ F.L) : F.load s i * F.a i ≤
++      u.a * (s.h * F.a i + s.B * M.mass (F.W i)) := by
++    have ai := F.a0 hi
++    have mi := M.mass_nn (F.W i)
++    have h1 : s.b*M.mass (F.W i) ≤ s.B*M.mass (F.W i) + s.h*u.a := by
++      rcases le_total s.b s.B with le|le
++      · exact le_add_of_le_of_nonneg (mul_le_mul_of_nonneg_right le mi) (mul_nonneg fit.hp.le u.ap.le)
++      linarith only [fit.Bs,mul_le_mul_of_nonneg_left (F.small i hi) (sub_nonneg.mpr le)]
++    unfold load Scale.load
++    rw [max_mul_of_nonneg _ _ ai]
++    apply max_le
++    · rw [mul_comm u.a]
++      exact mul_le_mul_of_nonneg_left (F.a1 hi)
++        (add_nonneg (mul_nonneg fit.hp.le ai) (mul_nonneg fit.Bp mi))
++    linarith only [mul_le_mul_of_nonneg_right h1 ai,
++      mul_le_mul_of_nonneg_left (F.a1 hi) (mul_nonneg fit.Bp mi)]
++  have z := sum_le_sum t
++  rw [← mul_sum,sum_add_distrib,← mul_sum,← mul_sum] at z
++  refine z.trans (mul_le_mul_of_nonneg_left ?_ u.ap.le)
++  change s.h*D+s.B*B ≤ s.RQ x
++  unfold Scale.RQ
++  rcases le_total s.h s.B with p|p
++  · linarith only [bx,fit.cr,mul_le_mul_of_nonneg_right p
++      (show 0 ≤ D from sum_nonneg fun _ hi => F.a0 hi)]
++  linarith only [bx,fit.cr',mul_le_mul_of_nonneg_left (show D ≤ u.A from F.deficit) (sub_nonneg.mpr p)]
+@@ -119 +194 @@
+-      M.ρ*(∑ y ∈ F.W i, (1-∑ z ∈ F.C i, w y z)) ≤ F.a i * (s.D/u.A) := by
++      M.ρ*(∑ y ∈ F.W i, (1-∑ z ∈ F.C i, w y z)) ≤ F.allowance s i := by
+@@ -122 +197 @@
+-  have non := mul_nonneg (F.a0 hi) (div_nonneg fit.dp u.AP.le)
++  have non := F.allowance_nonneg s i
+@@ -125 +200 @@
+-        F.a i * (s.D/u.A) / M.ρ + F.load s i * (M.options F.P i y \ B).card := by
++        F.allowance s i / M.ρ + F.load s i * (M.options F.P i y \ B).card := by
+@@ -128,2 +203,2 @@
+-    suffices g : M.mass T ≤ F.a i*(s.D/u.A)+ F.load s i*M.mass R by
+-      have b : M.ρ*(F.a i*(s.D/u.A)/M.ρ) = F.a i*(s.D/u.A) :=
++    suffices g : M.mass T ≤ F.allowance s i+ F.load s i*M.mass R by
++      have b : M.ρ*(F.allowance s i/M.ρ) = F.allowance s i :=
+@@ -139,3 +214,25 @@
+-      have c := F.cdf i hi (key y) ⟨low,small⟩
+-      have d := mul_le_mul_of_nonneg_left (fit.prefix_bound low small) (F.a0 hi)
+-      have cost := mul_le_mul (show s.h*F.a i ≤ F.load s i from le_max_left ..)
++      have c := F.cdf i hi (key y) ⟨low,small⟩ ⟨y,mem_filter.mpr ⟨hy,le_rfl⟩⟩
++      change M.mass T + F.paidRow i ≤
++        F.a i / (1-key y-(u.p-u.drift*(u.V-key y)))*(key y+(u.p-u.drift*(u.V-key y))) at c
++      rw [div_mul_eq_mul_div] at c
++      have base : s.h*F.a i + s.B*M.mass (F.W i) ≤ F.load s i := le_max_left ..
++      rcases fit.prefix_bound low small with ⟨v0,e⟩|standard
++      · have kp := u.wp.le.trans low
++        rw [v0,sub_zero,max_eq_right kp] at r
++        have cost := mul_le_mul base r kp (F.load_bounds fit hi).1
++        have t := M.mass_mono (show T ⊆ F.W i from filter_subset ..)
++        have p : M.mass T*(1-s.B*key y) ≤ F.a i*(s.h*key y) := by
++          rcases le_total 0 (1-s.B*key y) with h|h
++          · have q : M.mass T ≤ F.a i*((key y+(u.p-u.drift*(u.V-key y))) /
++                (1-key y-(u.p-u.drift*(u.V-key y)))) := by
++              rw [← mul_div_assoc]
++              linarith only [c,show 0 ≤ F.paidRow i from le_max_left ..]
++            exact (mul_le_mul_of_nonneg_right q h).trans
++              (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left e (F.a0 hi))
++          exact (mul_nonpos_of_nonneg_of_nonpos (M.mass_nn _) h).trans
++            (mul_nonneg (F.a0 hi) (mul_nonneg fit.hp.le kp))
++        linarith only [p,cost,non,mul_le_mul_of_nonneg_left t (mul_nonneg fit.Bp kp)]
++      have d := mul_le_mul_of_nonneg_left standard (F.a0 hi)
++      rw [← mul_div_assoc] at d
++      have cost := mul_le_mul
++        ((le_add_of_nonneg_right (mul_nonneg fit.Bp (M.mass_nn _))).trans base)
+@@ -143,5 +240,3 @@
+-      change M.mass T ≤ F.a i / (1-key y-u.p)*(key y+u.p) at c
+-      change F.a i *((key y+u.p)/(1-key y-u.p)) ≤ _ at d
+-      rw [← mul_div_assoc] at d
+-      rw [div_mul_eq_mul_div] at c
+-      linarith only [d,c,cost]
++      have credit : F.rebate s i ≤ F.paidRow i := min_le_left ..
++      unfold allowance
++      linarith only [d,c,cost,credit]
+--- a/New617/Pair.lean
++++ b/New617/Pair.lean
+@@ -67 +67 @@
+-      M.mass (s.H i) - 2*(u.σ+u.γ) ≤ M.mass (M.safe (s.H i) R) := by
++      M.mass (s.H i) - 2*(u.σ+s.discount i) ≤ M.mass (M.safe (s.H i) R) := by
+@@ -69 +69 @@
+-    have t (p) (hp : p ∈ R) : M.deg (s.H i) p ≤ u.σ+u.γ := by
++    have t (p) (hp : p ∈ R) : M.deg (s.H i) p ≤ u.σ+s.discount i := by
+@@ -92 +92 @@
+-    fun p hp => unique p (sub hp),?_,?_,?_,theta,total⟩
++    fun p hp => unique p (sub hp),?_,?_,?_,s.afford_total theta total⟩
+@@ -99 +99,5 @@
+-    linarith only [s.low (kj hi),cap i hi]
++    have e := s.discount_sum (singleton_subset_iff.mpr (kj hi))
++    rw [sum_singleton] at e
++    have c := cap i hi
++    unfold discount at c
++    linarith only [c,e]
+@@ -101 +105,6 @@
+-  linarith only [s.twice (kj hi) (kj hj) n,cap i hi,cap j hj]
++  have e := s.discount_sum (T:={i,j}) (insert_subset (kj hi) (singleton_subset_iff.mpr (kj hj)))
++  rw [sum_insert (by simpa using n),sum_singleton] at e
++  have c := cap i hi
++  have b := cap j hj
++  unfold discount at c b
++  linear_combination e + c + b + u.elist
+--- a/New617/Rank.lean
++++ b/New617/Rank.lean
+@@ -10 +10,16 @@
+-structure Seed (c : Setup) (P T : Finset V) (d : V → ℝ) : Prop where
++/-- If the next incoming mass exceeds the current threshold, we can
++add its index to the heavy set. Crossing a band has a minimum total cost. -/
++inductive Bands (a A : ℝ) : ℕ → ℝ → Prop where
++  | done {n t} (full : 1 < t) : Bands a A n t
++  | step {n t} (u : Setup) (first : u.N = n) (saved : u.paid ≤ t)
++      (width : u.a = a) (budget : u.A = A)
++      (next : Bands a A (u.last+1) (u.paid+u.m*((u.last:ℝ)+1-u.N))) : Bands a A n t
++
++structure Plan where
++  N : ℕ
++  a : ℝ
++  A : ℝ
++  ncap : N ≤ 20000
++  cover : Bands a A N 0
++
++structure Seed (c : Plan) (P T : Finset V) (d : V → ℝ) : Prop where
+@@ -21 +36 @@
+-    (c : Setup) {n : ℕ} {b : ℝ} (old : Spent P d n b)
++    (c : Plan) {n : ℕ} {b : ℝ} (old : Spent P d n b)
+@@ -57 +72,14 @@
+-/-- Mark more indices only when they have enough incoming doubles. -/
++private theorem add_incoming (D P H : Finset V) (s : V → Finset V) (i : V) (hi : i ∈ P \ H) :
++    M.mass (inside D s H) + M.mass (incoming D s H i) ≤ M.mass (inside D s (insert i H)) := by
++  have dis : Disjoint (inside D s H) (incoming D s H i) :=
++    disjoint_left.mpr fun _ hx hy => (mem_sdiff.mp hi).2
++      ((mem_filter.mp hx).2 (mem_filter.mp hy).2.1)
++  rw [← M.mass_add dis]
++  apply M.mass_mono
++  intro y hy
++  rcases mem_union.mp hy with t|t
++  · exact mem_filter.mpr ⟨(mem_filter.mp t).1,(mem_filter.mp t).2.trans (subset_insert ..)⟩
++  exact mem_filter.mpr ⟨(mem_filter.mp t).1,(mem_filter.mp t).2.2⟩
++
++/-- Grow one index at a time. If no acceptable heavy set occurs in a
++band, every step in that band accounts for at least its stated mass. -/
+@@ -59,29 +87,35 @@
+-    (c : Setup) (tp : T ⊆ P) (tn : T.card = c.N) :
+-    ∃ H ⊆ P, T ⊆ H ∧ c.m*((H.card:ℝ)-c.N) ≤ M.mass (inside D s H) ∧
+-      ∀ i ∈ P \ H, M.mass (incoming D s H i) ≤ c.m := by
+-  let pool := P.powerset.filter fun H => T ⊆ H
+-  let score (H : Finset V) := M.mass (inside D s H)-c.m*H.card
+-  have mem : T ∈ pool := mem_filter.mpr ⟨mem_powerset.mpr tp,Subset.rfl⟩
+-  obtain ⟨H,hH,best⟩ := pool.exists_max_image score ⟨T,mem⟩
+-  obtain ⟨hp,th⟩ := mem_filter.mp hH
+-  have hp' := mem_powerset.mp hp
+-  refine ⟨H,hp',th,?_,?_⟩
+-  · have h := best T mem
+-    simp only [score,tn] at h
+-    linarith only [h,M.mass_nn (inside D s T)]
+-  intro i hi
+-  obtain ⟨ip,ih⟩ := mem_sdiff.mp hi
+-  have b := best (insert i H) (mem_filter.mpr
+-    ⟨mem_powerset.mpr (insert_subset ip hp'),th.trans (subset_insert ..)⟩)
+-  dsimp only [score] at b
+-  rw [card_insert_of_notMem ih,Nat.cast_add,Nat.cast_one] at b
+-  have dis : Disjoint (inside D s H) (incoming D s H i) :=
+-    disjoint_left.mpr fun _ hx hy => ih ((mem_filter.mp hx).2 (mem_filter.mp hy).2.1)
+-  have sub : inside D s H ∪ incoming D s H i ⊆ inside D s (insert i H) := by
+-    intro y hy
+-    rcases mem_union.mp hy with t|t
+-    · exact mem_filter.mpr ⟨(mem_filter.mp t).1,(mem_filter.mp t).2.trans (subset_insert ..)⟩
+-    exact mem_filter.mpr ⟨(mem_filter.mp t).1,(mem_filter.mp t).2.2⟩
+-  have q := M.mass_mono sub
+-  rw [M.mass_add dis] at q
+-  linarith only [q,b]
++    (c : Plan) (tp : T ⊆ P) (tn : T.card = c.N) (small : M.mass D ≤ 1) :
++    ∃ (u : Setup) (H : Finset V), H ⊆ P ∧ T ⊆ H ∧ u.a = c.a ∧ u.A = c.A ∧
++      u.N ≤ H.card ∧ (H.card:ℝ) ≤ u.K ∧
++      u.paid + u.m*((H.card:ℝ)-u.N) ≤ M.mass (inside D s H) ∧
++      ∀ i ∈ P \ H, M.mass (incoming D s H i) ≤ u.m := by
++  by_contra! no
++  let At := fun (k : ℕ) (b : ℝ) => ∃ H ⊆ P, T ⊆ H ∧ H.card = k ∧ b ≤ M.mass (inside D s H)
++  suffices bad : ∀ {n b}, Bands c.a c.A n b → At n b → False from
++    bad c.cover ⟨T,tp,Subset.rfl,tn,M.mass_nn _⟩
++  intro n b tree
++  induction tree with
++  | done full =>
++    rintro ⟨H,_,_,_,le⟩
++    exact full.not_ge (le.trans ((M.mass_mono (show inside D s H ⊆ D from filter_subset ..)).trans small))
++  | @step n b u start saved width budget _ ih =>
++    intro atStart
++    have reach (k : ℕ) (lo : u.N ≤ k) (hi : k ≤ u.last+1) :
++        At k (u.paid+u.m*((k:ℝ)-u.N)) := by
++      induction k,lo using Nat.le_induction with
++      | base =>
++        obtain ⟨H,hp,th,eq,pay⟩ := atStart
++        exact ⟨H,hp,th,eq.trans start.symm,by simpa using saved.trans pay⟩
++      | succ k lo ind =>
++        obtain ⟨H,hp,th,eq,pay⟩ := ind (by omega)
++        have l : u.N ≤ H.card := eq ▸ lo
++        have h : (H.card:ℝ) ≤ u.K :=
++          (Nat.cast_le.mpr (show H.card ≤ u.last by omega)).trans u.kcap
++        obtain ⟨i,mem,large⟩ := no u H hp th width budget l h (by rw [eq];exact pay)
++        have count := card_insert_of_notMem (mem_sdiff.mp mem).2
++        refine ⟨insert i H,insert_subset (mem_sdiff.mp mem).1 hp,th.trans (subset_insert ..),
++          by omega,?_⟩
++        rw [Nat.cast_succ]
++        linarith only [pay,large,M.add_incoming D P H s i mem]
++    apply ih
++    simpa only [Nat.cast_add,Nat.cast_one] using reach (u.last+1) (by have := u.order;omega) le_rfl
+--- a/New617/Route.lean
++++ b/New617/Route.lean
+@@ -17,0 +18 @@
++  credit : (u.P-1)*u.A ≤ s.D → M.ρ*(∑ y ∈ F.Y, (1-t y)) ≤ s.D-F.debt
+@@ -31 +32 @@
+-theorem route (fit : Fits s u.a u.m u.w u.V u.p u.A u.N j l)
++theorem route (fit : Fits s u.a u.m u.w u.V u.p u.drift u.A u.N u.K u.paid j l)
+@@ -55,2 +56,5 @@
+-  refine ⟨⟨t,p,tn,fun y => sub_le_self _ (sum_nonneg (hn y)),?_,?_,?_,?_,?_⟩⟩
+-  · simp only [t,sub_sub_cancel]
++  have ub : (∑ i ∈ F.L, F.a i)*(s.D/u.A) ≤ s.D :=
++    (mul_le_mul_of_nonneg_right F.deficit (div_nonneg fit.dp u.AP.le)).trans_eq
++      (mul_div_cancel₀ _ u.AP.ne')
++  have bill : M.ρ*(∑ y ∈ F.Y, (1-t y)) ≤ s.D - ∑ i ∈ F.L, F.rebate s i := by
++    simp only [t,sub_sub_cancel]
+@@ -59 +63 @@
+-      _ ≤ ∑ i ∈ O, F.a i * (s.D/u.A) := by
++      _ ≤ ∑ i ∈ O, F.allowance s i := by
+@@ -66,6 +70,12 @@
+-      _ ≤ s.D := by
+-        rw [← sum_mul]
+-        have ub : (∑ i ∈ O, F.a i) ≤ u.A := le_trans
+-          (sum_le_sum_of_subset_of_nonneg sub (fun _ hi _ => F.a0 hi)) F.deficit
+-        exact (mul_le_mul_of_nonneg_right ub (div_nonneg fit.dp u.AP.le)).trans_eq
+-          (mul_div_cancel₀ _ u.AP.ne')
++      _ ≤ ∑ i ∈ F.L, F.allowance s i :=
++        sum_le_sum_of_subset_of_nonneg sub (fun i _ _ => F.allowance_nonneg s i)
++      _ ≤ _ := by
++        unfold allowance
++        rw [sum_sub_distrib,← sum_mul]
++        linarith only [ub]
++  refine ⟨⟨t,p,tn,fun y => sub_le_self _ (sum_nonneg (hn y)),?_,?_,?_,?_,?_,?_⟩⟩
++  · exact bill.trans (sub_le_self _ (sum_nonneg fun _ hi => F.rebate_nonneg fit hi))
++  · intro cap
++    have bound : F.debt ≤ ∑ i ∈ F.L, F.rebate s i :=
++      F.debt_sum.trans (sum_le_sum fun i hi => (F.rebate_eq fit cap hi).symm.le)
++    linarith only [bill,bound]
+--- a/New617/Sampling.lean
++++ b/New617/Sampling.lean
+@@ -87,0 +88,11 @@
++lemma leftBoundCredit (cap : (u.P-1)*u.A ≤ s.D) {A : Finset V} (a : A ⊆ F.Y) : M.mass A - (s.D-F.debt) ≤ p.left A := by
++  have h := (mul_le_mul_of_nonneg_left (sum_le_sum_of_subset_of_nonneg (f:=fun x => 1-p.t x)
++    a (fun x _ _ => sub_nonneg.mpr (p.th x))) M.pos.le).trans (p.credit cap)
++  rw [sum_sub_distrib,sum_const,nsmul_eq_mul] at h
++  unfold left mass;linarith only [h]
++lemma leftPairCredit (cap : (u.P-1)*u.A ≤ s.D) {A T : Finset V} (a : A ⊆ F.Y) (b : T ⊆ F.Y) (dis : Disjoint A T) :
++    M.mass A + M.mass T - (s.D-F.debt) ≤ p.left A + p.left T := by
++  have h := p.leftBoundCredit cap (union_subset a b)
++  rw [M.mass_add dis,left,sum_union dis,mul_add] at h
++  exact h
++
+--- a/New617/Single.lean
++++ b/New617/Single.lean
+@@ -25,2 +25,2 @@
+-  have upper (i) (hi : i ∈ s.J) (out : x ∉ s.H i) : M.deg (s.H i) x ≤ z+u.γ := by
+-    rcases le_total (u.σ+u.γ) (M.deg (s.H i) x) with small|small
++  have upper (i) (hi : i ∈ s.J) (out : x ∉ s.H i) : M.deg (s.H i) x ≤ z+s.discount i := by
++    rcases le_total (u.σ+s.discount i) (M.deg (s.H i) x) with small|small
+@@ -32 +32 @@
+-      1-u.minus-u.γ-z ≤ M.mass (M.safe (s.H i) {x}) := by
++      1-u.γ-z+u.η-F.debt ≤ M.mass (M.safe (s.H i) {x}) := by
+@@ -34 +34 @@
+-    linarith only [s.low hi,upper i hi out]
++    linarith only [s.discount_one hi,upper i hi out]
+@@ -52 +52 @@
+-    refine ⟨Subset.rfl,Subset.rfl,card_singleton _,count,ind,?_,?_,?_,?_,?_,theta,sum⟩
++    refine ⟨Subset.rfl,Subset.rfl,card_singleton _,count,ind,?_,?_,?_,?_,?_,s.afford_total theta sum⟩
+@@ -78 +78 @@
+-    linarith only [floor j hj (outside j hj),floor k hk (outside k hk)]
++    linarith only [floor j hj (outside j hj),floor k hk (outside k hk),F.debt_le]
+@@ -86 +86 @@
+-    let E := max z (1-u.minus-u.γ-z)
++    let E := max z (1-u.γ-z)
+@@ -89 +89,2 @@
+-      refine max_le ?_ (floor j hj (fun m => disjoint_left.mp (s.rows.sep ip hj n) hx m))
++      have v := floor j hj (fun m => disjoint_left.mp (s.rows.sep ip hj n) hx m)
++      refine max_le ?_ (by linarith only [v,F.debt_le])
+@@ -96,4 +97,4 @@
+-    refine Need.onePoint (s:=s) (I:=F.L) (R:={x}) (K:=s.J) ?_ (heavyTest z0 hi)
+-    refine ⟨Subset.rfl,Subset.rfl,card_singleton _,count,ind,?_,?_,?_,?_,?_,theta,sum⟩
+-    · exact fun j hj => disjoint_singleton_right.mpr fun m => disjoint_left.mp (F.outside j hj) m xy
+-    · intro y hy j hj k hk
++    have dis (j) (hj : j ∈ F.L) : Disjoint (F.C j) {x} :=
++      disjoint_singleton_right.mpr fun m => disjoint_left.mp (F.outside j hj) m xy
++    have un (y) (hy : y ∈ ({x} : Finset V)) (j) (hj : j ∈ F.L) (k) (hk : k ∈ F.L) :
++        touch M.G j y → touch M.G k y → j = k := by
+@@ -101,0 +103,24 @@
++    by_cases short : ∃ j ∈ F.L, touch M.G j x ∧ M.miss (F.C j) x < u.cut
++    · obtain ⟨j,hj,t,low⟩ := short
++      have a : 1-M.mass (F.C j) ≤ u.a := F.a1 hj
++      unfold Model.miss at low
++      have d : u.lam ≤ M.deg (F.C j) x := by
++        linarith only [u.θs,u.range0,u.range1,low,a]
++      have earned : 1-u.a-u.ξ-u.cut ≤ s.credit (.inl j) x := by
++        rw [s.light_credit (fun m => disjoint_left.mp (F.out j hj) m xy) d]
++        linarith only [low,a]
++      have reach := earned.trans ((s.credit_le (inl_mem_disjSum.mpr hj) x).trans b.le)
++      refine Need.onePoint (s:=s) (I:=F.L) (R:={x}) (K:=s.J) ?_ (paidTest reach)
++      refine ⟨Subset.rfl,Subset.rfl,card_singleton _,count,ind,dis,un,?_,?_,?_,
++        s.afford_special hj t b.le earned⟩
++      · intro k hk y hy
++        rw [mem_singleton.mp hy,M.safe_one]
++        intro t'
++        have e := F.keep k hk x (F.req k hk x xy t')
++        rw [M.option_mass] at e
++        exact e.le
++      · intro k hk; linarith only [F.debt_nonneg,all k hk]
++      intro k hk l hl _
++      linarith only [F.debt_nonneg,all k hk,all l hl]
++    refine Need.onePoint (s:=s) (I:=F.L) (R:={x}) (K:=s.J) ?_ (heavyTest z0 hi)
++    refine ⟨Subset.rfl,Subset.rfl,card_singleton _,count,ind,dis,un,?_,?_,?_,s.afford_total theta sum⟩
+@@ -105,3 +130 @@
+-      have e := F.keep j hj x (F.req j hj x xy t)
+-      rw [M.option_mass] at e
+-      refine max_le e.le ?_
++      refine max_le (le_of_not_gt fun low => short ⟨j,hj,t,low⟩) ?_
+@@ -118 +141 @@
+-    · intro j hj;linarith only [all j hj]
++    · intro j hj;linarith only [F.debt_nonneg,all j hj]
+@@ -120 +143 @@
+-    change z-u.single.D+E+u.single.D ≤ _
++    change z-u.single.D+E+(u.single.D-F.debt) ≤ _
+@@ -122,2 +145,2 @@
+-    · linarith only [large k hk (e.symm ▸ n),all j hj]
+-    linarith only [large j hj e,all k hk]
++    · linarith only [F.debt_nonneg,large k hk (e.symm ▸ n),all j hj]
++    linarith only [F.debt_nonneg,large j hj e,all k hk]
+--- a/New617/Special.lean
++++ b/New617/Special.lean
+@@ -92,34 +91,0 @@
+-
+-variable {F} (s : F.State)
+-include s
+-lemma State.gi {i} (hi : i ∈ F.L) : M.cross (F.C i) F.Y ≤ u.G := by
+-  let a := mark ({i} : Finset V)
+-  have h : ({i} : Finset V) ⊆ F.L := singleton_subset_iff.mpr hi
+-  have z : ∀ j ∈ F.L, a j ∈ Set.Icc (0:ℝ) 1 := by
+-    intro j _; unfold a mark;split <;> simp
+-  have sum : (∑ j ∈ F.L, a j) = 1 := by simp only [a,F.markSum h,card_singleton,Nat.cast_one]
+-  have e := F.errorBound z (Q:=1) (T:=u.K+2) (b:=2*u.G-u.β)
+-    sum.le (by linarith only [sum,F.high]) (by linarith only [u.g0])
+-    (by linarith only [u.g1]) s.dx
+-  unfold interaction at e
+-  rw [sumMark h,sum_singleton,← F.link_const a a] at e
+-  have b := mul_nonneg (sq_nonneg M.ρ) (F.link_pos (F.markNN {i}) (F.markNN {i}))
+-  unfold a at e
+-  linarith only [e,b,s.top]
+-lemma State.specialBound (sub : S ⊆ F.L) (card : S.card ≤ 1)
+-    (wn : ∀ i ∈ F.L, 0 ≤ w i) (sum : (∑ i ∈ F.L, w i) ≤ u.single.Q u.x) :
+-    F.specialCost S w ≤ u.W := by
+-  unfold specialCost
+-  rw [mul_add,F.hit_const,sumMark sub,F.markCross sub,← sum_add_distrib]
+-  have b (i) (hi : i ∈ S) : M.cross (F.C i) F.Y +
+-      (∑ j ∈ F.L, w j * M.offCross F.C i j) ≤ u.W := by
+-    have eq := sum_le_sum (s:=F.L) fun j hj =>
+-      mul_le_mul_of_nonneg_left (show M.offCross F.C i j ≤ u.g from by
+-        unfold offCross;split
+-        · exact u.gp.le
+-        exact F.light.pair i (sub hi) j hj ‹_›) (wn j hj)
+-    rw [← sum_mul] at eq
+-    linarith only [eq,s.gi (sub hi),u.gs1,mul_le_mul_of_nonneg_right sum u.gp.le]
+-  have h := sum_le_sum b
+-  rw [sum_const,nsmul_eq_mul] at h
+-  exact h.trans (mul_le_of_le_one_left u.Wp (by exact_mod_cast card))
+--- a/New617/Tests.lean
++++ b/New617/Tests.lean
+@@ -8 +8 @@
+-set_option maxHeartbeats 220000
++set_option maxHeartbeats 2200000
+@@ -57,2 +57,2 @@
+-    singleOK u (z-u.single.D) (max z (1-u.minus-u.γ-z)) (max u.w (1-u.a-u.ξ-z)) z := by
+-  rcases le_total z ((1-u.minus-u.γ)/2) with h|h
++    singleOK u (z-u.single.D) (max z (1-u.γ-z)) (max u.cut (1-u.a-u.ξ-z)) z := by
++  rcases le_total z ((1-u.γ)/2) with h|h
+@@ -65 +65 @@
+-  rcases le_total z (1-u.a-u.ξ-u.w) with g|g
++  rcases le_total z (1-u.a-u.ξ-u.cut) with g|g
+@@ -74,0 +75,11 @@
++/-- A small special list certifies enough credit to remove its own
++contribution from the ordinary rows. The worst point is the lower endpoint. -/
++lemma paidTest {z : ℝ} (lo : 1-u.a-u.ξ-u.cut ≤ z) :
++    singleOK u (z-u.single.D) z u.w (z-(1-u.a-u.ξ-u.cut)+u.θ) := by
++  obtain ⟨dp,ep,fp,h,g⟩ := u.h4
++  have m : u.single.M ≤ 1 := by simpa using u.fs.cap
++  have n := mul_le_mul_of_nonneg_right m (sub_nonneg.mpr lo)
++  refine ⟨by linarith only [dp,lo],ep.trans_le lo,fp,?_,?_⟩
++  · linarith only [h,n,div_le_div_of_nonneg_left (u.Wp.trans u.Wle) ep lo]
++  linarith only [g,n,div_le_div_of_nonneg_left (sub_nonneg.mpr u.Wle) ep lo]
++
+@@ -76 +87 @@
+-    singleOK u (1-u.minus-u.γ-z-u.single.D) (1-u.minus-u.γ-z) (z-u.a*u.P) z :=
++    singleOK u (1-u.γ-z+u.η-u.single.D) (1-u.γ-z) (z-u.a*u.P) z :=
+@@ -83 +94 @@
+-lemma Need.onePoint (n : s.Need I R K 1 z D E f u.single.D) (test : singleOK u D E f z) : False := by
++lemma Need.onePoint (n : s.Need I R K 1 z D E f (u.single.D-F.debt)) (test : singleOK u D E f z) : False := by
+@@ -85 +96 @@
+-  refine n.exclude (a:=u.single) (C:=u.C1) (by simpa using u.fs)
++  refine n.exclude (a:=u.single) (C:=u.C1) u.credit1 (by simpa using u.fs)
+@@ -98,4 +109,4 @@
+-lemma Need.twoPoint (n : s.Need I R K 2 u.σ (1-2*(u.σ+u.γ)-u.minus-u.two.D)
+-    (1-2*(u.σ+u.γ)) (1-u.a-u.σ-u.ξ-u.lam) u.two.D) : False := by
+-  have b : 0 < 1-2*(u.σ+u.γ) := by linarith only [u.tpos,u.ft.dp,u.pm,u.pp,u.ep]
+-  refine n.exclude (a:=u.two) (C:=u.C2) (by simpa using u.ft)
++lemma Need.twoPoint (n : s.Need I R K 2 u.σ (1-2*(u.σ+u.γ)+2*u.η-u.two.D)
++    u.E2 (1-u.a-u.σ-u.ξ-u.lam) (u.two.D-F.debt)) : False := by
++  have b := u.epos
++  refine n.exclude (a:=u.two) (C:=u.C2) u.credit2 (by simpa using u.ft)

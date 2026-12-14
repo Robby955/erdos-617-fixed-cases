@@ -1,5 +1,11 @@
 # The Erdős–Gyárfás balanced-coloring conjecture
 
+## A cutoff of 20,000 · 14 December 2026
+
+The conjectured conclusion holds for every integer $r \ge 20{,}000$. Two pivot rows must account for more than $4/25$ of a unit of normalized deficit, leaving less than $0.84$ for the remaining rows. This improves the 26,500 bound below.
+
+[Argument](cutoff-20000/Argument.md) · [Lean statements](cutoff-20000/Challenge.lean) · [Replay instructions](cutoff-20000/README.md)
+
 ## A cutoff of 26,500 · 14 December 2026
 
 For every integer $r \ge 26{,}500$, every coloring of the edges of the complete graph on $r^2+1$ vertices with $r$ available colors has $r+1$ vertices that miss a color. This improves the 139,900 bound by sharpening the estimate for missing pairs inside the parts of a partition and making the sparse-set allowance depend on the prefix length.

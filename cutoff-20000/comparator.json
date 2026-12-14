@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Bound",
+  "theorem_names": ["Balanced20000.missing", "Balanced20000.colors", "Balanced20000.cutoff"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
