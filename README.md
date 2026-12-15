@@ -1,5 +1,11 @@
 # The Erdős–Gyárfás balanced-coloring conjecture
 
+## A cutoff of 9,825 · 15 December 2026
+
+For every integer $r\ge9{,}825$, every colouring of the edges of $K_{r^2+1}$ with $r$ available colours has $r+1$ vertices whose edges miss a colour. Evaluating the same fractional assignment at two scales sharpens the partition estimate in the 13,500 proof.
+
+[Argument](cutoff-9825/Argument.md) · [Lean statements](cutoff-9825/Challenge.lean) · [Replay instructions](cutoff-9825/README.md)
+
 ## A cutoff of 13,500 · 15 December 2026
 
 For every integer $r \ge 13{,}500$, any colouring of the edges of $K_{r^2+1}$ with $r$ available colours has $r+1$ vertices whose edges miss a colour. This extends [wanli1145’s proof for 17,000](https://github.com/wanli1145/erdos-617-cutoff-17000/tree/a25bdef7621d8f5017abedc499c74dc741a4c023). The two main changes are a sharper count of arrivals at light rows and a joint bound on two sums of loads.

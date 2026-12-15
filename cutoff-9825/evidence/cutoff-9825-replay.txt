@@ -1,0 +1,93 @@
+174 26fe78979bd17cffc3a96c5fd097f9bf760676bb36bd821cf2a7decc4ed91e34
+Linux (none) 7.0.14-linuxkit #1 SMP PREEMPT Sun Sep 20 16:14:09 UTC 2026 aarch64 GNU/Linux
+Tue Dec 15 06:52:48 UTC 2026
+uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+bubblewrap 0.12.0
+26fe78979bd17cffc3a96c5fd097f9bf760676bb36bd821cf2a7decc4ed91e34  /opt/job/source.tar.gz
+Source checksums verified
+b2f41a1057c3b394cb38ed7903d79976c6c2075c92bcbbff43fe6eff97901cee  Challenge.lean
+cc5fd64bcdba06480bbee14328171c01617177ae531765238cf89e53bcd54dfe  Bound.lean
+697de2eca1761b0939ab3071c531c425d1231b97ff94c9f8943c2da31a34f735  lake-manifest.json
+6f7d8d56a2b5f2171fef4994b8d5c6d4047ce7a50fac50cd915eb4eb15d8ffe4  comparator.json
+No prebuilt project modules or proof exports
+.lake/packages/Cli 50810f72af7618bee62fe9800dc26e806c188703
+.lake/packages/LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+.lake/packages/Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+.lake/packages/aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+.lake/packages/batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+.lake/packages/importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+.lake/packages/mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+.lake/packages/plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+.lake/packages/proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+Starting lake comparator --paranoid
+Tue Dec 15 06:52:49 UTC 2026
+Resolving dependencies
+Building Challenge
+warning: Challenge.lean:11:8: declaration uses `sorry`
+warning: Challenge.lean:18:8: declaration uses `sorry`
+warning: Challenge.lean:24:8: declaration uses `sorry`
+warning: Challenge.lean:35:8: declaration uses `sorry`
+Build completed successfully (2072 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Balanced9825.missing, Balanced9825.colors, Balanced9825.cutoff, Balanced9825.erdos_617_ge_9825, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Result
+info: New617/Deficit.lean:58:0: 'CaseA.Model.deficit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: New617/Deficit.lean:59:0: 'CaseA.Model.deficit_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: New617/StrongPair.lean:280:0: 'CaseA.Model.deficit_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: New617/RankCredit.lean:53:0: 'CaseA.spent_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: New617/RankCredit.lean:54:0: 'CaseA.next_rank_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bound.lean:78:0: 'Balanced9825.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bound.lean:79:0: 'Balanced9825.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bound.lean:80:0: 'Balanced9825.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:19:0: Balanced9825.erdos_617_ge_9825 : ∀ (r : ℕ),
+9825 ≤ r →
+∀ {V : Type} [inst : Fintype V] [DecidableEq V],
+Fintype.card V = r ^ 2 + 1 →
+∀ (coloring : Sym2 V → Fin r), ∃ S k, S.card = r + 1 ∧ ∀ u ∈ S, ∀ v ∈ S, u ≠ v → coloring s(u, v) ≠ k
+info: Result.lean:20:0: @Balanced9825.missing : ∀ {V : Type u_1} [inst : Fintype V] {r : ℕ},
+9825 ≤ r →
+Fintype.card V = r ^ 2 + 1 →
+∀ (c : { e // ¬e.IsDiag } → Fin r), ∃ S j, S.card = r + 1 ∧ ∀ x ∈ S, ∀ y ∈ S, ∀ (h : x ≠ y), c ⟨s(x, y), ⋯⟩ ≠ j
+info: Result.lean:21:0: Balanced9825.colors : ∀ (r : ℕ),
+9825 ≤ r →
+∀ (c : { p // p.1 < p.2 } → Fin r),
+∃ S, S.card = r + 1 ∧ {j | ∃ x ∈ S, ∃ y ∈ S, ∃ (h : x < y), c ⟨(x, y), h⟩ = j}.card ≤ r - 1
+info: Result.lean:22:0: Balanced9825.cutoff : ∃ R,
+IsLeast
+{m |
+3 ≤ m ∧
+∀ (r : ℕ),
+m ≤ r →
+∀ (c : { p // p.1 < p.2 } → Fin r),
+∃ S, S.card = r + 1 ∧ {j | ∃ x ∈ S, ∃ y ∈ S, ∃ (h : x < y), c ⟨(x, y), h⟩ = j}.card ≤ r - 1}
+R ∧
+R ≤ 9825
+info: Result.lean:23:0: 'Balanced9825.erdos_617_ge_9825' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:24:0: 'Balanced9825.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:25:0: 'Balanced9825.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:26:0: 'Balanced9825.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6968 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Balanced9825.missing, Balanced9825.colors, Balanced9825.cutoff, Balanced9825.erdos_617_ge_9825, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Result
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 118500 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 118499 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 118499 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Tue Dec 15 07:38:04 UTC 2026
+AUDIT_EXIT=0
+VM stopped normally
