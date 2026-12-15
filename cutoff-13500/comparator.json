@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Result",
+  "theorem_names": [
+    "Balanced13500.missing",
+    "Balanced13500.colors",
+    "Balanced13500.cutoff",
+    "Balanced13500.erdos_617_ge_13500"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

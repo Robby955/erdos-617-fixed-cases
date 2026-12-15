@@ -1,0 +1,177 @@
+✔ [6630/6731] Built Cutoff298.Residual (4.6s)
+✔ [6632/6731] Built Cutoff298.Erdos617 (5.8s)
+✔ [6634/6731] Built Cutoff298.Pivot (6.5s)
+✔ [6636/6731] Built Cutoff298.Supports (6.2s)
+✔ [6638/6731] Built Cutoff298.CaseACost (3.1s)
+✔ [6640/6731] Built Cutoff298.CaseAChoice (3.8s)
+✔ [6641/6731] Built Cutoff298.CaseATuran (4.1s)
+✔ [6644/6731] Built Cutoff298.CaseAPartition (5.3s)
+✔ [6646/6731] Built Cutoff298.CaseAMark (3.8s)
+✔ [6648/6731] Built Cutoff298.CaseACharge (4.6s)
+✔ [6650/6731] Built Cutoff298.CaseAParts (5.0s)
+✔ [6652/6731] Built Cutoff298.FinishSum (4.5s)
+✔ [6654/6731] Built Cutoff298.CaseAReinsert (4.8s)
+✔ [6656/6731] Built Cutoff298.CaseAContact (3.6s)
+✔ [6658/6731] Built Cutoff298.CaseAArrive (4.1s)
+✔ [6660/6731] Built Cutoff298.CaseAConflict (4.2s)
+✔ [6662/6731] Built Cutoff298.CaseAMass (3.8s)
+✔ [6664/6731] Built Cutoff298.CaseAMove (3.5s)
+✔ [6666/6731] Built Cutoff298.CaseAWitness (3.4s)
+✔ [6668/6731] Built Cutoff298.Cross (3.6s)
+✔ [6670/6731] Built Cutoff298.CaseADouble (3.5s)
+✔ [6672/6731] Built Cutoff298.CaseABlocking (3.6s)
+✔ [6674/6731] Built New617.Choice (4.9s)
+✔ [6675/6731] Built New617.Flow (5.1s)
+✔ [6678/6731] Built New617.Weighted (5.2s)
+✔ [6680/6731] Built New617.Config (6.3s)
+✔ [6682/6731] Built New617.Rank (4.4s)
+✔ [6684/6731] Built New617.Sparse (4.7s)
+✔ [6686/6731] Built Cutoff298.Pool (3.9s)
+✔ [6688/6731] Built Cutoff298.Fill (5.3s)
+✔ [6690/6731] Built New617.Frame (4.9s)
+✔ [6692/6731] Built New617.Loads (4.3s)
+✔ [6694/6731] Built New617.Route (4.7s)
+✔ [6696/6731] Built New617.Algebra (4.4s)
+✔ [6698/6731] Built New617.Pivots (4.4s)
+✔ [6700/6731] Built New617.Penalty (4.2s)
+✔ [6702/6731] Built New617.Energy (4.3s)
+✔ [6704/6731] Built New617.Base (7.4s)
+✔ [6706/6731] Built Cutoff298.Credits (4.5s)
+✔ [6708/6731] Built Cutoff298.Block (4.6s)
+✔ [6710/6731] Built New617.Arrival (5.9s)
+✔ [6712/6731] Built New617.Special (4.0s)
+✔ [6714/6731] Built New617.Fee (4.1s)
+✔ [6716/6731] Built New617.Sampling (4.8s)
+✔ [6718/6731] Built New617.Extension (4.3s)
+✔ [6720/6731] Built New617.Aggregate (4.1s)
+✔ [6722/6731] Built New617.Concentration (3.7s)
+✔ [6724/6731] Built New617.Excess (5.6s)
+✔ [6726/6731] Built New617.Charge (4.6s)
+✔ [6728/6731] Built New617.Shrink (18s)
+✔ [6730/6731] Built New617.Refined (5.5s)
+Build completed successfully (6731 jobs).
+✔ [6685/6769] Built Cutoff298.EdgeMap (4.9s)
+✔ [6686/6769] Built New617.Table8 (64s)
+✔ [6687/6769] Built New617.Table9 (64s)
+✔ [6688/6769] Built New617.Table7 (62s)
+✔ [6689/6769] Built New617.Table6 (46s)
+✔ [6690/6769] Built New617.Table5 (47s)
+✔ [6691/6769] Built New617.Table4 (46s)
+✔ [6692/6769] Built New617.Table3 (44s)
+✔ [6698/6771] Built New617.Table2 (44s)
+✔ [6707/6773] Built New617.Table1 (44s)
+✔ [6711/6775] Built New617.RankRestart (2.6s)
+✔ [6714/6777] Built New617.Table10 (43s)
+✔ [6716/6779] Built New617.Table11 (43s)
+✔ [6719/6779] Built New617.Table12 (43s)
+ℹ [6720/6781] Built New617.RankCredit (2.4s)
+info: New617/RankCredit.lean:53:0: 'CaseA.spent_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: New617/RankCredit.lean:54:0: 'CaseA.next_rank_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6725/6783] Built New617.Table13 (34s)
+✔ [6727/6785] Built New617.Table14 (33s)
+✔ [6731/6787] Built New617.Table15 (33s)
+✔ [6734/6789] Built New617.Table16 (34s)
+✔ [6737/6791] Built New617.Table17 (34s)
+✔ [6740/6793] Built New617.Table18 (34s)
+✔ [6743/6795] Built New617.Table19 (37s)
+✔ [6745/6797] Built New617.Table20 (37s)
+✔ [6749/6799] Built New617.Table21 (37s)
+✔ [6752/6801] Built New617.Table24 (32s)
+✔ [6755/6803] Built New617.Table22 (36s)
+✔ [6757/6805] Built New617.Table23 (36s)
+✔ [6760/6807] Built New617.Table25 (31s)
+✔ [6763/6809] Built New617.Table26 (31s)
+✔ [6767/6811] Built New617.Table27 (31s)
+✔ [6771/6813] Built New617.Table28 (29s)
+✔ [6773/6815] Built New617.Table29 (29s)
+✔ [6775/6815] Built New617.Table30 (29s)
+✔ [6777/6817] Built New617.Close (2.5s)
+✔ [6782/6821] Built New617.Table31 (30s)
+✔ [6784/6821] Built New617.Table32 (30s)
+✔ [6786/6821] Built New617.Table33 (31s)
+✔ [6787/6823] Built New617.Sharp (5.3s)
+✔ [6792/6825] Built New617.Table34 (34s)
+✔ [6795/6827] Built New617.Table35 (32s)
+✔ [6797/6829] Built New617.Table36 (31s)
+✔ [6799/6829] Built New617.Extend (2.2s)
+✔ [6803/6831] Built New617.Table37 (20s)
+✔ [6805/6833] Built New617.Table38 (19s)
+✔ [6807/6833] Built New617.Table39 (19s)
+✔ [6808/6835] Built New617.Tests (1.8s)
+✔ [6813/6837] Built New617.Table40 (17s)
+✔ [6815/6837] Built New617.Table41 (17s)
+✔ [6818/6839] Built New617.Table42 (17s)
+✔ [6819/6841] Built New617.Single (1.9s)
+✔ [6824/6843] Built New617.Table43 (17s)
+✔ [6826/6843] Built New617.Table44 (19s)
+✔ [6827/6845] Built New617.Pair (1.7s)
+✔ [6832/6847] Built New617.Table45 (19s)
+✔ [6835/6849] Built New617.Table46 (19s)
+✔ [6838/6851] Built New617.Table47 (19s)
+✔ [6841/6853] Built New617.Table48 (19s)
+✔ [6844/6855] Built New617.Table49 (18s)
+✔ [6847/6857] Built New617.Table50 (18s)
+✔ [6849/6859] Built New617.Table51 (18s)
+✔ [6851/6861] Built New617.Table52 (18s)
+✔ [6853/6863] Built New617.Table53 (18s)
+✔ [6855/6865] Built New617.Table54 (18s)
+✔ [6857/6867] Built New617.Table55 (18s)
+✔ [6859/6869] Built New617.Table56 (18s)
+✔ [6861/6871] Built New617.Table57 (18s)
+✔ [6863/6873] Built New617.Table58 (19s)
+✔ [6865/6877] Built New617.Table59 (20s)
+✔ [6867/6877] Built New617.Table60 (20s)
+✔ [6869/6879] Built New617.Table61 (19s)
+✔ [6871/6883] Built New617.Table62 (18s)
+✔ [6873/6883] Built New617.Table63 (18s)
+✔ [6875/6885] Built New617.Table64 (18s)
+✔ [6877/6887] Built New617.Table66 (18s)
+✔ [6879/6891] Built New617.Table65 (18s)
+✔ [6881/6891] Built New617.Table67 (19s)
+✔ [6884/6907] Built New617.Table68 (19s)
+✔ [6886/6907] Built New617.Table69 (19s)
+✔ [6888/6907] Built New617.DeficitGap (1.4s)
+✔ [6890/6907] Built New617.DeficitBalance (1.7s)
+✔ [6892/6907] Built New617.DeficitAssign (1.7s)
+✔ [6894/6907] Built New617.DeficitLinear (2.1s)
+ℹ [6896/6907] Built New617.Deficit (1.5s)
+info: New617/Deficit.lean:58:0: 'CaseA.Model.deficit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: New617/Deficit.lean:59:0: 'CaseA.Model.deficit_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6898/6907] Built New617.StrongPair (2.2s)
+info: New617/StrongPair.lean:305:0: 'CaseA.Model.deficit_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6900/6907] Built New617.Table70 (18s)
+✔ [6902/6907] Built New617.Selector (4.7s)
+ℹ [6904/6907] Built Bound (1.4s)
+info: Bound.lean:78:0: 'Balanced13500.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bound.lean:79:0: 'Balanced13500.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bound.lean:80:0: 'Balanced13500.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6906/6907] Built Result (1.2s)
+info: Result.lean:19:0: Balanced13500.erdos_617_ge_13500 : ∀ (r : ℕ),
+  13500 ≤ r →
+    ∀ {V : Type} [inst : Fintype V] [DecidableEq V],
+      Fintype.card V = r ^ 2 + 1 →
+        ∀ (coloring : Sym2 V → Fin r), ∃ S k, S.card = r + 1 ∧ ∀ u ∈ S, ∀ v ∈ S, u ≠ v → coloring s(u, v) ≠ k
+info: Result.lean:20:0: @Balanced13500.missing : ∀ {V : Type u_1} [inst : Fintype V] {r : ℕ},
+  13500 ≤ r →
+    Fintype.card V = r ^ 2 + 1 →
+      ∀ (c : { e // ¬e.IsDiag } → Fin r), ∃ S j, S.card = r + 1 ∧ ∀ x ∈ S, ∀ y ∈ S, ∀ (h : x ≠ y), c ⟨s(x, y), ⋯⟩ ≠ j
+info: Result.lean:21:0: Balanced13500.colors : ∀ (r : ℕ),
+  13500 ≤ r →
+    ∀ (c : { p // p.1 < p.2 } → Fin r),
+      ∃ S, S.card = r + 1 ∧ {j | ∃ x ∈ S, ∃ y ∈ S, ∃ (h : x < y), c ⟨(x, y), h⟩ = j}.card ≤ r - 1
+info: Result.lean:22:0: Balanced13500.cutoff : ∃ R,
+  IsLeast
+      {m |
+        3 ≤ m ∧
+          ∀ (r : ℕ),
+            m ≤ r →
+              ∀ (c : { p // p.1 < p.2 } → Fin r),
+                ∃ S, S.card = r + 1 ∧ {j | ∃ x ∈ S, ∃ y ∈ S, ∃ (h : x < y), c ⟨(x, y), h⟩ = j}.card ≤ r - 1}
+      R ∧
+    R ≤ 13500
+info: Result.lean:23:0: 'Balanced13500.erdos_617_ge_13500' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:24:0: 'Balanced13500.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:25:0: 'Balanced13500.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:26:0: 'Balanced13500.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6907 jobs).
+'Independent101.result' depends on axioms: [propext, Classical.choice, Quot.sound]

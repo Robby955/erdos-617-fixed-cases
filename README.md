@@ -1,5 +1,11 @@
 # The Erdős–Gyárfás balanced-coloring conjecture
 
+## A cutoff of 13,500 · 15 December 2026
+
+For every integer $r \ge 13{,}500$, any colouring of the edges of $K_{r^2+1}$ with $r$ available colours has $r+1$ vertices whose edges miss a colour. This extends [wanli1145’s proof for 17,000](https://github.com/wanli1145/erdos-617-cutoff-17000/tree/a25bdef7621d8f5017abedc499c74dc741a4c023). The two main changes are a sharper count of arrivals at light rows and a joint bound on two sums of loads.
+
+[Argument](cutoff-13500/Argument.md) · [Lean statements](cutoff-13500/Challenge.lean) · [Replay instructions](cutoff-13500/README.md)
+
 ## A cutoff of 20,000 · 14 December 2026
 
 The conjectured conclusion holds for every integer $r \ge 20{,}000$. Two pivot rows must account for more than $4/25$ of a unit of normalized deficit, leaving less than $0.84$ for the remaining rows. This improves the 26,500 bound below.

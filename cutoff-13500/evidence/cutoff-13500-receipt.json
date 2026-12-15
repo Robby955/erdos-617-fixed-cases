@@ -1,0 +1,49 @@
+{
+  "R": 13500,
+  "project_modules": 139,
+  "table_count": 70,
+  "roots": [
+    "Balanced13500.missing",
+    "Balanced13500.colors",
+    "Balanced13500.cutoff",
+    "Balanced13500.erdos_617_ge_13500"
+  ],
+  "warnings": [
+    "warning: Challenge.lean:11:8: declaration uses `sorry`",
+    "warning: Challenge.lean:18:8: declaration uses `sorry`",
+    "warning: Challenge.lean:24:8: declaration uses `sorry`",
+    "warning: Challenge.lean:35:8: declaration uses `sorry`"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "checkers": [
+    "Lean paranoid",
+    "lean4lean",
+    "nanoda",
+    "con-leche",
+    "con-ron",
+    "Lean default"
+  ],
+  "lean4lean_declarations": 117315,
+  "vm_exit": 0,
+  "source_archive_sha256": "6b7ee4fea3ab953ae737eb5045532c876569ca7d305a01bb55f0b4b8ba979653",
+  "compiled_source_list_sha256": "ac7ec156acb7a090d7527f3755e3e1348e925072f7824e4a40a01461f8c40664",
+  "raw_log_sha256": "ca7df2d3b55c850ace72903e111e90faa73f121017b9223bd38d7ec9f770b2e9",
+  "imports": [
+    "Mathlib.Analysis.Complex.ExponentialBounds",
+    "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+    "Mathlib.Combinatorics.SimpleGraph.Clique",
+    "Mathlib.Combinatorics.SimpleGraph.DegreeSum",
+    "Mathlib.Data.Sym.Sym2",
+    "Mathlib.Tactic"
+  ],
+  "vm_dates": [
+    "Linux (none) 7.0.14-linuxkit #1 SMP PREEMPT Sun Sep 20 16:14:09 UTC 2026 aarch64 GNU/Linux",
+    "Tue Dec 15 05:05:27 UTC 2026",
+    "Tue Dec 15 05:05:27 UTC 2026",
+    "Tue Dec 15 05:40:11 UTC 2026"
+  ]
+}

@@ -1,0 +1,6 @@
+'Independent13500.omits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent13500.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaseA.Model.Frame.State.jointLight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaseA.Model.Frame.simultaneousMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaseA.Model.Frame.state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaseA.next_rank_credit' depends on axioms: [propext, Classical.choice, Quot.sound]

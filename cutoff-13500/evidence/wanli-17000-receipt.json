@@ -1,0 +1,51 @@
+{
+  "R": 17000,
+  "project_modules": 99,
+  "table_count": 28,
+  "roots": [
+    "Balanced17000.missing",
+    "Balanced17000.colors",
+    "Balanced17000.cutoff",
+    "Balanced17000.erdos_617_ge_17000"
+  ],
+  "warnings": [
+    "warning: Challenge.lean:11:8: declaration uses `sorry`",
+    "warning: Challenge.lean:18:8: declaration uses `sorry`",
+    "warning: Challenge.lean:24:8: declaration uses `sorry`",
+    "warning: Challenge.lean:35:8: declaration uses `sorry`",
+    "warning: New617/Pair.lean:144:10: `if_pos` has been deprecated: Use `ite_eq_left` instead",
+    "warning: New617/Pair.lean:151:16: `if_neg` has been deprecated: Use `ite_eq_right` instead"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "checkers": [
+    "Lean paranoid",
+    "lean4lean",
+    "nanoda",
+    "con-leche",
+    "con-ron",
+    "Lean default"
+  ],
+  "lean4lean_declarations": 54153,
+  "vm_exit": 0,
+  "source_archive_sha256": "4ef98d420e89b5dde5a5166b69649d3eaa854c6cd09bc929cadd6157c8229362",
+  "compiled_source_list_sha256": "a4fa874b90e9875b519d159b4d2af0f94d5e237eb7a761327c18e580435abc3c",
+  "raw_log_sha256": "258efaf634d9c1cceaa54450af95effec521b5673efee0fe5bdcb7db81460ce5",
+  "imports": [
+    "Mathlib.Analysis.Complex.ExponentialBounds",
+    "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+    "Mathlib.Combinatorics.SimpleGraph.Clique",
+    "Mathlib.Combinatorics.SimpleGraph.DegreeSum",
+    "Mathlib.Data.Sym.Sym2",
+    "Mathlib.Tactic"
+  ],
+  "vm_dates": [
+    "Linux (none) 7.0.14-linuxkit #1 SMP PREEMPT Sun Sep 20 16:14:09 UTC 2026 aarch64 GNU/Linux",
+    "Tue Dec 15 04:45:31 UTC 2026",
+    "Tue Dec 15 04:45:32 UTC 2026",
+    "Tue Dec 15 05:04:46 UTC 2026"
+  ]
+}

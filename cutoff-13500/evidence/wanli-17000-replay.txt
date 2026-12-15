@@ -1,0 +1,114 @@
+104 4ef98d420e89b5dde5a5166b69649d3eaa854c6cd09bc929cadd6157c8229362
+Linux (none) 7.0.14-linuxkit #1 SMP PREEMPT Sun Sep 20 16:14:09 UTC 2026 aarch64 GNU/Linux
+Tue Dec 15 04:45:31 UTC 2026
+uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+bubblewrap 0.12.0
+4ef98d420e89b5dde5a5166b69649d3eaa854c6cd09bc929cadd6157c8229362  /opt/job/source.tar.gz
+Source checksums verified
+f92fd479c05372266b435af5178ed201ea092fa7ba0d4dc3667443ed38189d80  Challenge.lean
+3582903bf973f65e5cc5d23c9345979fb950fc64ea95bfd609a0a3f8d20355de  Bound.lean
+14b2c1c60dda1645f18a75d28c0021d35a3b9475a8c0df31a493afa83fb6a7f7  lake-manifest.json
+8ca03ab7dc05eae671c12d4b46a812a39f50911e9fe74ac61dc2b5270ab1ead3  comparator.json
+No prebuilt project modules or proof exports
+.lake/packages/Cli 50810f72af7618bee62fe9800dc26e806c188703
+.lake/packages/LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+.lake/packages/Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+.lake/packages/aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+.lake/packages/batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+.lake/packages/importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+.lake/packages/mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+.lake/packages/plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+.lake/packages/proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+Starting lake comparator --paranoid
+Tue Dec 15 04:45:32 UTC 2026
+Resolving dependencies
+Building Challenge
+warning: Challenge.lean:11:8: declaration uses `sorry`
+warning: Challenge.lean:18:8: declaration uses `sorry`
+warning: Challenge.lean:24:8: declaration uses `sorry`
+warning: Challenge.lean:35:8: declaration uses `sorry`
+Build completed successfully (2072 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Balanced17000.missing, Balanced17000.colors, Balanced17000.cutoff, Balanced17000.erdos_617_ge_17000, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Result
+info: New617/Deficit.lean:58:0: 'CaseA.Model.deficit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: New617/Deficit.lean:59:0: 'CaseA.Model.deficit_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: New617/Obstruction.lean:56:0: 'PairTemplate.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: New617/StrongPair.lean:161:0: 'CaseA.Model.deficit_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: New617/Template.lean:306:0: 'PairTemplate.greatest_for_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: New617/RankCredit.lean:53:0: 'CaseA.spent_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: New617/RankCredit.lean:54:0: 'CaseA.next_rank_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: New617/Pair.lean:144:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Hint: Replace the deprecated name:
+i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: New617/Pair.lean:151:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Hint: Replace the deprecated name:
+i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: Bound.lean:78:0: 'Balanced17000.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bound.lean:79:0: 'Balanced17000.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bound.lean:80:0: 'Balanced17000.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:26:0: Balanced17000.erdos_617_ge_17000 : ∀ (r : ℕ),
+17000 ≤ r →
+∀ {V : Type} [inst : Fintype V] [DecidableEq V],
+Fintype.card V = r ^ 2 + 1 →
+∀ (coloring : Sym2 V → Fin r), ∃ S k, S.card = r + 1 ∧ ∀ u ∈ S, ∀ v ∈ S, u ≠ v → coloring s(u, v) ≠ k
+info: Result.lean:27:0: @Balanced17000.missing : ∀ {V : Type u_1} [inst : Fintype V] {r : ℕ},
+17000 ≤ r →
+Fintype.card V = r ^ 2 + 1 →
+∀ (c : { e // ¬e.IsDiag } → Fin r), ∃ S j, S.card = r + 1 ∧ ∀ x ∈ S, ∀ y ∈ S, ∀ (h : x ≠ y), c ⟨s(x, y), ⋯⟩ ≠ j
+info: Result.lean:28:0: Balanced17000.colors : ∀ (r : ℕ),
+17000 ≤ r →
+∀ (c : { p // p.1 < p.2 } → Fin r),
+∃ S, S.card = r + 1 ∧ {j | ∃ x ∈ S, ∃ y ∈ S, ∃ (h : x < y), c ⟨(x, y), h⟩ = j}.card ≤ r - 1
+info: Result.lean:29:0: Balanced17000.cutoff : ∃ R,
+IsLeast
+{m |
+3 ≤ m ∧
+∀ (r : ℕ),
+m ≤ r →
+∀ (c : { p // p.1 < p.2 } → Fin r),
+∃ S, S.card = r + 1 ∧ {j | ∃ x ∈ S, ∃ y ∈ S, ∃ (h : x < y), c ⟨(x, y), h⟩ = j}.card ≤ r - 1}
+R ∧
+R ≤ 17000
+info: Result.lean:30:0: 'Balanced17000.erdos_617_ge_17000' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:31:0: 'Balanced17000.initial_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:32:0: 'Balanced17000.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:33:0: 'Balanced17000.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:34:0: 'Balanced17000.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:36:0: PairTemplate.greatest_for_cutoff : ∀ (R : ℕ),
+10000 ≤ R →
+R ≤ 20000 →
+IsGreatest {P | PairTemplate.Covers P (100000000 / R + 1)} (1553 + (130321 - (100000000 / R + 1)) / 1554)
+info: Result.lean:37:0: 'PairTemplate.greatest_for_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:38:0: 'CaseA.Model.Frame.deficitLoads' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:39:0: 'CaseA.Model.Frame.State.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:40:0: 'CaseA.Model.Frame.State.pairCredit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:41:0: 'CaseA.Model.rowTouch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:42:0: 'CaseA.Model.Frame.State.giRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:43:0: 'CaseA.seed_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:44:0: 'CaseA.Model.deficit_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6828 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Balanced17000.missing, Balanced17000.colors, Balanced17000.cutoff, Balanced17000.erdos_617_ge_17000, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Result
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 54153 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 54152 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 54152 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Tue Dec 15 05:04:46 UTC 2026
+AUDIT_EXIT=0
+VM stopped normally
