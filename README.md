@@ -1,5 +1,11 @@
 # The Erdős–Gyárfás balanced-coloring conjecture
 
+## A cutoff of 1,760 · 15 December 2026
+
+For every integer $r \ge 1{,}760$, every colouring of the edges of $K_{r^2+1}$ with $r$ available colours has $r+1$ vertices whose edges miss a colour. This adapts [Robert F. Tilley Jr.’s proof and Lean sources for 1,900](https://doi.org/10.5281/zenodo.25251931). The proof excludes a receiving row from the pool of senders and bounds two error terms at the same endpoint.
+
+[Argument](cutoff-1760/Argument.md) · [Lean statement](cutoff-1760/proof/Statement.lean) · [Replay instructions](cutoff-1760/README.md) · [Attribution](cutoff-1760/NOTICE.md)
+
 ## A cutoff of 9,825 · 15 December 2026
 
 For every integer $r\ge9{,}825$, every colouring of the edges of $K_{r^2+1}$ with $r$ available colours has $r+1$ vertices whose edges miss a colour. Evaluating the same fractional assignment at two scales sharpens the partition estimate in the 13,500 proof.
